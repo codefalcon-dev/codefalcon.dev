@@ -8,6 +8,7 @@
 
 [![Website](https://img.shields.io/badge/codefalcon.dev-Visit_site-4df2ff?style=flat-square)](https://codefalcon.dev/)
 [![Version](https://img.shields.io/github/v/tag/codefalcon-dev/codefalcon.dev?label=version&color=54e8b5&style=flat-square)](CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-54e8b5?style=flat-square)](LICENSE)
 ![Python](https://img.shields.io/badge/Python-3.12-5bcaff?style=flat-square)
 ![Django](https://img.shields.io/badge/Django-5.2-54e8b5?style=flat-square)
 
@@ -76,7 +77,9 @@ Open [localhost:8000](http://localhost:8000/). The development server serves loc
 
 Run `python -m unittest` for offline checks. Website versions come from [VERSION](VERSION), with release notes in [CHANGELOG.md](CHANGELOG.md) and matching annotated Git tags. The two mining projects are versioned independently.
 
-## Credits
+## License and credits
+
+Original CodeFalcon website code is released under the [MIT License](LICENSE). This license does not cover branding, logos or artwork. Third-party components retain their own licenses.
 
 CodeFalcon branding and artwork belong to CodeFalcon. Third-party names and marks belong to their respective owners. See the bundled notices for [address libraries](static/assets/address-licenses.txt), [Chakra Petch](static/assets/chakra-license.txt) and [Space Grotesk](static/assets/products/OFL.txt).
 

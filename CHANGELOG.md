@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.1](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.0.1) · 2026-12-28
+
+- Published the original website code under the MIT License and clarified the scope of third-party and brand assets.
+
 ## [1.0.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.0.0) · 2026-12-28
 
 - First standalone Django release of the CodeFalcon Signature Explorers homepage.

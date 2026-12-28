@@ -1,0 +1,61 @@
+import json
+import os
+import tempfile
+import time
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from django.test import Client
+
+import network
+
+
+class HomeTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.tmp.cleanup)
+        root = Path(cls.tmp.name)
+        (root/'secret').write_text('local-test-only')
+        with patch.dict(os.environ, CREDENTIALS_DIRECTORY=str(root), STATE_DIRECTORY=str(root)):
+            import app
+        cls.app = app
+        cls.client = Client(HTTP_HOST='localhost')
+
+    def test_pages(self):
+        for url, label in [('/', 'Signature'),('/falconlink/', 'Supported coins'),('/falconminer/', 'Connect your GPU')]:
+            response = self.client.get(url)
+            self.assertEqual(response.status_code,200)
+            self.assertIn(label,response.content.decode())
+        self.assertIn('v'+self.app.VERSION,self.client.get('/').content.decode())
+        self.assertIn('['+self.app.VERSION+']',(self.app.ROOT/'CHANGELOG.md').read_text())
+
+    def test_balance(self):
+        with patch('app.get',return_value='{"balance_sats":1234}') as get:
+            self.assertEqual(self.client.post('/api/balance/',dict(network='BTC',address='../')).status_code,400)
+            get.assert_not_called()
+            reply = self.client.post('/api/balance/',dict(network='BC3',address='bc1'+'q'*39))
+            self.assertEqual(reply.content,b'0.00001234')
+
+    def test_stale_stats(self):
+        now = int(time.time())
+        cache = Path(self.tmp.name)/'test.json'
+        pool = dict(coin='btc',name='Bitcoin',algo='SHA256D',online=True,rate=12,miners=1)
+        with patch.object(network,'STATE',cache):
+            for age,status in [(0,200),(121,503),(86401,503)]:
+                cache.write_text(json.dumps({'BTC':[now-age,1],'pools':[now-age,[pool]]}))
+                self.assertEqual(self.client.get('/health/').status_code,status)
+                data=self.client.get('/api/stats/').json()
+                self.assertEqual('btcRate' in data,age==0)
+                self.assertEqual('pools' in data,age<=86400)
+
+    def test_pool_modes(self):
+        frame=dict(coin='btc',name='Bitcoin',algo='SHA256D',now=time.time(),miners=2,rate=7,
+                   connections=[dict(mining_mode=m) for m in ['SOLO','SOLO','TIDES']],
+                   views={'TIDES':dict(miners=1,rate=3)})
+        batch=dict(visible=['btc'],frames=[])
+        self.assertEqual(network.pools(frame,batch)[0]['miners'],3)
+        batch['visible'].append('missing')
+        with self.assertRaises(KeyError):
+            network.pools(frame,batch)

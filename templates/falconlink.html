@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FalconLink · Decentralized mining | CodeFalcon</title>
+<meta name="description" content="Explore decentralized mining with local block templates, BLAKE2b and SHA3-256T coins and optional ESF merged mining with FalconLink-Gateway.">
+<link rel="canonical" href="https://codefalcon.dev/falconlink/">
+<meta property="og:url" content="https://codefalcon.dev/falconlink/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CodeFalcon">
+<meta property="og:title" content="FalconLink · Decentralized mining | CodeFalcon">
+<meta property="og:description" content="Mine XBT, XBTC, ESF or FJAR with your own node. Explore FalconLink-Gateway and see how ESF merged mining works.">
+<meta property="og:image" content="https://codefalcon.dev/assets/products/falconlink.png?v=1620">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CodeFalcon Pool — FalconLink gateway for XBT, XBTC, ESF and FJAR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FalconLink · Decentralized mining | CodeFalcon">
+<meta name="twitter:description" content="Mine XBT, XBTC, ESF or FJAR with your own node. Explore FalconLink-Gateway and see how ESF merged mining works.">
+<meta name="twitter:image" content="https://codefalcon.dev/assets/products/falconlink.png?v=1620">
+<meta name="twitter:image:alt" content="CodeFalcon Pool — FalconLink gateway for XBT, XBTC, ESF and FJAR">
+<link rel="icon" href="/assets/products/codefalcon.png?v={{ version }}">
+<link rel="stylesheet" href="/assets/products/guide.css?v={{ version }}">
+<script defer src="/assets/products/guide.js?v={{ version }}"></script>
+<link rel="stylesheet" href="/assets/products/preview.css?v={{ version }}">
+<script defer src="/assets/products/preview.js?v={{ version }}"></script>
+</head>
+<body>
+<header><nav>
+ <a class="brand" href="/"><img src="/assets/products/codefalcon.png?v={{ version }}" alt="">CODE<b>FALCON</b></a>
+ <a href="/">← Home</a>
+</nav></header>
+<main>
+ <section class="hero"><div class="wrap">
+  <small>/// Signature &nbsp; / &nbsp; BLAKE2b v2 · SHA3-256T</small>
+  <h1>Falcon<span>Link</span></h1>
+  <p><strong>Decentralized mining.</strong> Your node selects transactions. FalconLink builds your block. The pool verifies your work and calculates rewards.</p>
+  <a class="button" href="https://github.com/codefalcon-dev/falconlink-gateway">Get FalconLink-Gateway ↗</a>
+  <div class="project-info" data-project="falconlink">
+   <a id="project-version" href="https://github.com/codefalcon-dev/falconlink-gateway/tags">Latest version ↗</a>
+   <span>FalconLink is open source. <a href="https://github.com/codefalcon-dev/falconlink-gateway">View code on GitHub ↗</a></span>
+  </div>
+ </div></section>
+ <div class="wrap">
+  <section class="panel">
+   <h2>Supported coins</h2>
+   <p>Pick a primary coin to preview your setup. Choose FalconLink TIDES or FalconLink Surge in Settings.</p>
+   <div class="coins" role="group" aria-label="Primary coin">
+    <button data-coin="XBT" aria-pressed="true"><img src="/assets/products/logos/xbt.png?v={{ version }}" alt=""><strong>XBT</strong>Bitcoin Knots</button>
+    <button data-coin="XBTC" aria-pressed="false"><img src="/assets/products/logos/xbtc.png?v={{ version }}" alt=""><strong>XBTC</strong>Bitcoin Knots Cash</button>
+    <button data-coin="ESF" aria-pressed="false"><img src="/assets/products/logos/esf.png?v={{ version }}" alt=""><strong>ESF</strong>ElevenSeventyFive</button>
+    <button data-coin="FJAR" aria-pressed="false"><img src="/assets/products/logos/fjar.png?v={{ version }}" alt=""><strong>FJAR</strong>FJARCODE</button>
+   </div>
+   <div class="option">
+    <label><input id="surge" type="checkbox"><i></i>FalconLink Surge</label>
+    <label><input id="merge" type="checkbox"><i></i>Merge mine ESF</label>
+    <span id="hint">Optional · Use the same hashrate on two chains.</span>
+   </div>
+   <div aria-live="polite">
+    <div class="flow">
+     <article>
+      <svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg>
+      <small>01 / Your hardware</small><h3 id="hardware">BLAKE2b ASIC</h3>
+      <p>Connect your miner to the gateway on your local network, not directly to the pool.</p>
+     </article>
+     <article>
+      <svg viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+      <small>02 / Local gateway</small><h3 id="nodes">XBT node</h3>
+      <p id="template">FalconLink builds a block template from your synced XBT node and sends work to your miner.</p>
+     </article>
+     <article>
+      <svg viewBox="0 0 24 24"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6"/></svg>
+      <small>03 / Encrypted link</small><h3>CodeFalcon Pool</h3>
+      <p>The pool checks templates and shares, then calculates each wallet’s share of the reward.</p>
+     </article>
+    </div>
+    <div class="route"><div><small>Outbound TCP · falconlink.codefalcon.dev</small><code id="ports">XBT :28915</code></div>
+     <a class="button" id="dashboard" href="https://pool.codefalcon.dev/?coin=xbt&amp;mode=falconlink#dashboard">Open XBT dashboard →</a>
+    </div>
+   </div>
+  </section>
+  <section class="answers">
+   <h2>Dashboard preview</h2>
+   <button class="preview-open gateway" aria-label="Enlarge FalconLink dashboard" aria-haspopup="dialog" aria-controls="preview"><img src="/assets/products/dashboard.png?v={{ version }}" alt="FalconLink dashboard showing connected miners, hashrate and payouts" width="1440" height="1433"></button>
+   <h2>Before you mine</h2>
+   <details><summary>How do I connect my miners?</summary>
+    <p>Run FalconLink-Gateway and open the dashboard shown at startup. In Settings, enter your payout address and private node RPC details. Check the pool public key against the coin dashboard, then select Save &amp; connect.</p>
+    <p>Use the Stratum URL shown in Miner setup (default port 3333). Use your payout address followed by <code>.worker01</code> as the username and <code>x</code> as the password. Multiple miners can share one gateway with different worker names and one payout address per chain.</p>
+   </details>
+   <details><summary>What do I need for merged mining?</summary>
+    <p>Choose XBT or XBTC in FalconLink-Gateway. Enable Merge mine ESF and enter a separate ESF payout address and the private RPC details of your synced ESF node. Keep your ASIC on the primary coin.</p>
+    <p>Only work accepted on ESF counts toward ESF rewards. If the ESF connection drops, primary mining continues.</p>
+   </details>
+   <details><summary>How are rewards split?</summary>
+    <p><strong>TIDES</strong> (default) shares 99% by accepted work. Each coin has its own rolling window of up to 8 × network difficulty. New work replaces older work; finding a block does not reset the window. Shares are not a balance.</p>
+    <p><strong>Surge</strong> pays 45% to the finder, 20% and 12% to the top two other wallets by work, and 22% by work across the round. Ties split prizes. Unused prizes return to the shared portion. With no prior work the finder gets 99%. Each coin has its own FalconLink round, separate from Stratum. A confirmed FalconLink Surge block starts a new round.</p>
+    <p>Both plans have a 1% fee. Choose Settings → Primary payout. Surge uses a dedicated port with the same pool key. Merged ESF follows your primary mode. Rewards are calculated separately for each chain. DATUM uses TIDES.</p>
+   </details>
+   <details><summary>Can I use a DATUM gateway?</summary>
+    <p>Yes, you can use your own DATUM gateway for XBT, but we recommend <a href="https://github.com/codefalcon-dev/falconlink-gateway">FalconLink-Gateway ↗</a>. It supports XBT, XBTC, ESF and FJAR and is required for ESF merged mining.</p>
+    <p>Already using CONVOY DATUM Gateway? <a href="https://github.com/CONVOYMining/datum_gateway/releases/latest">Version v0.5.0beta or later ↗</a> is compatible with XBT. Connect to <code>falconlink.codefalcon.dev:28915</code> using the public key on the <a href="https://pool.codefalcon.dev/?coin=xbt&amp;mode=falconlink#dashboard">XBT dashboard →</a>. Both gateways share the XBT TIDES window.</p>
+   </details>
+  </section>
+ </div>
+</main>
+<dialog id="preview" class="preview-dialog" aria-labelledby="preview-title">
+ <form method="dialog"><small id="preview-title">FalconLink dashboard</small><button aria-label="Close preview" autofocus>×</button></form>
+ <div class="preview-scroll"><button class="preview-zoom" aria-label="Zoom to actual size" aria-pressed="false"></button></div>
+</dialog>
+<footer><nav><a href="https://pool.codefalcon.dev/?coin=xbt&amp;mode=falconlink#dashboard">CodeFalcon Pool</a><a href="/falconminer/">FalconMiner</a><a href="https://pool.codefalcon.dev/guide/">Pool guide →</a></nav></footer>
+</body>
+</html>

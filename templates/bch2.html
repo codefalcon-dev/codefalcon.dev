@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#05090b" />
+  <title>BCH2 — Countdown to Block 53200</title>
+
+  <!-- Tab / app icons -->
+  <link rel="icon" type="image/svg+xml" href="bch2.svg" />
+  <link rel="mask-icon" href="bch2.svg" color="#14d6b2" />
+  <link rel="apple-touch-icon" href="bch2.svg" />
+
+  <style>
+    :root{
+      --accent:  #14d6b2;
+      --accent2: #1ff0c7;
+      --accent3: #0aa684;
+
+      --bg0:#05090b;
+      --bg1:#07110f;
+      --bg2:#0b1b16;
+
+      --text:#eaf7f3;
+      --muted:#9ec7bb;
+      --muted2:#6aa59a;
+
+      --border: rgba(255,255,255,.10);
+      --border2: rgba(255,255,255,.06);
+
+      --shadow: 0 24px 80px rgba(0,0,0,.70);
+      --shadow2: 0 14px 44px rgba(0,0,0,.55);
+
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(1200px 700px at 50% -10%, rgba(20,214,178,.18), transparent 58%),
+        radial-gradient(900px 600px at 90% 10%, rgba(31,240,199,.12), transparent 55%),
+        radial-gradient(1100px 700px at 15% 85%, rgba(10,166,132,.10), transparent 60%),
+        radial-gradient(700px 500px at 70% 70%, rgba(255,255,255,.04), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1) 35%, var(--bg2));
+      overflow:hidden;
+    }
+
+    /* overlays */
+    .vignette{
+      position:fixed; inset:0; pointer-events:none;
+      background: radial-gradient(1200px 900px at 50% 42%, transparent 55%, rgba(0,0,0,.72) 100%);
+      opacity:.92;
+      z-index:1;
+    }
+    .grain{
+      position:fixed; inset:-30%;
+      pointer-events:none;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+      opacity:.08;
+      transform: rotate(4deg);
+      z-index:2;
+      animation: grainMove 10s steps(6) infinite;
+    }
+    @keyframes grainMove{
+      0%{ transform: translate3d(-2%, -2%, 0) rotate(4deg); }
+      25%{ transform: translate3d(1%, -1%, 0) rotate(4deg); }
+      50%{ transform: translate3d(2%, 1%, 0) rotate(4deg); }
+      75%{ transform: translate3d(-1%, 2%, 0) rotate(4deg); }
+      100%{ transform: translate3d(-2%, -2%, 0) rotate(4deg); }
+    }
+    .scanlines{
+      position:fixed; inset:0; pointer-events:none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0,0,0,.00) 0px,
+        rgba(0,0,0,.00) 2px,
+        rgba(0,0,0,.12) 3px
+      );
+      opacity:.13;
+      z-index:3;
+      mix-blend-mode: overlay;
+    }
+
+    /* layout */
+    .stage{
+      position:relative;
+      z-index:5;
+      height:100%;
+      width:100%;
+      display:grid;
+      place-items:center;
+      padding: 22px;
+    }
+
+    /* outer TV can stay slightly rounded */
+    .tv{
+      width: min(1200px, 92vw);
+      aspect-ratio: 16 / 9;
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+      padding: 16px;
+    }
+    .tv::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(800px 260px at 50% 0%, rgba(31,240,199,.18), transparent 60%);
+      opacity:.55;
+      pointer-events:none;
+    }
+
+    /* INSIDE PLAYER: SHARP corners */
+    .screen{
+      position:relative;
+      height:100%;
+      width:100%;
+      border-radius: 0;
+      background: #06090a;
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.55), var(--shadow2);
+      overflow:hidden;
+      display:grid;
+      place-items:center;
+    }
+
+    .picture{
+      width: 100%;
+      max-width: 100%;
+      aspect-ratio: 21 / 9;
+      position:relative;
+      border-radius: 0;
+      overflow:hidden;
+      background:
+        radial-gradient(900px 520px at 60% -20%, rgba(20,214,178,.22), transparent 60%),
+        radial-gradient(700px 520px at 20% 120%, rgba(31,240,199,.14), transparent 60%),
+        radial-gradient(700px 520px at 88% 60%, rgba(255,255,255,.05), transparent 60%),
+        linear-gradient(180deg, rgba(4,8,10,.35), rgba(4,8,10,.70));
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: 0 18px 70px rgba(0,0,0,.55);
+    }
+
+    /* watermark logo inside picture */
+    .wm{
+      position:absolute;
+      inset: 0;
+      pointer-events:none;
+      z-index: 1;
+      opacity: .50; /* ~50% transparent */
+      display:block;
+      filter: drop-shadow(0 22px 60px rgba(0,0,0,.60));
+      mix-blend-mode: screen;
+    }
+    .wm img{
+      position:absolute;
+      right: -6%;
+      top: 50%;
+      transform: translate3d(0,-50%,0) scale(1.55);
+      transform-origin: 80% 50%;
+      width: 56%;
+      max-width: 720px;
+      height:auto;
+      opacity: 0.8;
+    }
+    @media (max-width: 720px){
+      .wm{ opacity:.52; }
+      .wm img{ right:-12%; width: 70%; transform: translate3d(0,-50%,0) scale(1.30); }
+    }
+
+    .picture::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        linear-gradient(90deg, transparent, rgba(31,240,199,.20), transparent),
+        linear-gradient(0deg, rgba(0,0,0,.55), transparent 55%);
+      opacity:.55;
+      transform: translate3d(-55%,0,0);
+      animation: sweep 4.2s ease-in-out infinite;
+      mix-blend-mode: screen;
+      pointer-events:none;
+      z-index: 2;
+    }
+    @keyframes sweep{
+      0%,100%{ transform: translate3d(-55%, 0, 0); }
+      50%{ transform: translate3d(55%, 0, 0); }
+    }
+
+    /* HUD */
+    .hud{
+      position:absolute;
+      inset: 14px 14px auto 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      pointer-events:none;
+      z-index:5;
+    }
+    .hudLeft{ display:flex; align-items:center; gap:10px; opacity:.92; }
+
+    .logo{
+      width:42px;height:42px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.40);
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: 0 12px 30px rgba(0,0,0,.35);
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      position:relative;
+    }
+    .logo::before{
+      content:"";
+      position:absolute; inset:-40%;
+      background: radial-gradient(circle at 50% 50%, rgba(31,240,199,.45), transparent 58%);
+      opacity:.55;
+      animation: aura 5.8s ease-in-out infinite;
+    }
+    @keyframes aura{
+      0%,100%{ transform: translate3d(-6%, -3%, 0) scale(1); }
+      50%{ transform: translate3d(7%, 5%, 0) scale(1.08); }
+    }
+    .logo img{
+      width:28px;height:28px;
+      filter: drop-shadow(0 8px 18px rgba(0,0,0,.55));
+      position:relative; z-index:1;
+    }
+
+    .hudRight{ display:flex; align-items:center; gap:10px; opacity:.92; }
+
+    .hudPill{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.35);
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: 0 14px 32px rgba(0,0,0,.35);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 12px;
+      color: rgba(234,247,243,.88);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      white-space:nowrap;
+    }
+    .spark{
+      width:9px;height:9px;border-radius:999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(20,214,178,.12), 0 0 22px rgba(31,240,199,.20);
+      flex:none;
+    }
+    .mono{ font-family: var(--mono); }
+
+    /* countdown center */
+    .center{
+      position:absolute;
+      inset:0;
+      display:grid;
+      place-items:center;
+      z-index:4;
+      padding: 42px 18px;
+    }
+
+    .countWrap{
+      width: min(1040px, 94%);
+      border-radius: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,.38), rgba(0,0,0,.24));
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow:
+        0 26px 90px rgba(0,0,0,.55),
+        0 0 0 1px rgba(31,240,199,.06) inset;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 22px 22px 16px;
+      position:relative;
+    }
+    .countWrap::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background: radial-gradient(900px 220px at 50% 0%, rgba(31,240,199,.10), transparent 60%);
+      pointer-events:none;
+      opacity:.9;
+    }
+    .countInner{ position:relative; z-index:1; }
+
+    .units{
+      display:flex;
+      justify-content:center;
+      align-items:flex-end;
+      gap: 56px;
+      flex-wrap:wrap;
+      padding: 6px 0 10px;
+    }
+    .unit{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:12px;
+    }
+    .reels{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .reel{
+      width: 68px;
+      height: 96px;
+      border-radius: 0;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.03)),
+        radial-gradient(220px 140px at 50% -35%, rgba(31,240,199,.18), transparent 62%);
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow:
+        0 26px 52px rgba(0,0,0,.50),
+        inset 0 1px 0 rgba(255,255,255,.12),
+        inset 0 -1px 0 rgba(0,0,0,.55);
+      position:relative;
+      overflow:hidden;
+      transform: translateZ(0);
+    }
+    .reel::before{
+      content:"";
+      position:absolute; left:0; right:0; top:50%;
+      height:1px;
+      background: rgba(255,255,255,.12);
+      transform: translateY(-.5px);
+      opacity:.75;
+      pointer-events:none;
+    }
+    .reel::after{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        linear-gradient(180deg,
+          rgba(0,0,0,.58) 0%,
+          rgba(0,0,0,.08) 26%,
+          rgba(0,0,0,.00) 50%,
+          rgba(0,0,0,.08) 74%,
+          rgba(0,0,0,.58) 100%
+        );
+      pointer-events:none;
+      opacity:.92;
+    }
+
+    .strip{
+      position:absolute;
+      left:0; right:0;
+      top:50%;
+      transform: translate3d(0, -50%, 0);
+      will-change: transform;
+      transition: transform 520ms cubic-bezier(.15,.95,.12,1);
+    }
+    .strip.fast{ transition: transform 220ms cubic-bezier(.2,.9,.2,1); }
+
+    .num{
+      height: 96px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: var(--mono);
+      font-weight: 950;
+      color: rgba(234,247,243,.98);
+      font-size: 62px;
+      letter-spacing: -2px;
+      text-shadow:
+        0 12px 26px rgba(0,0,0,.62),
+        0 0 34px rgba(31,240,199,.11);
+      user-select:none;
+    }
+
+    .reel.pulse{
+      outline: 1px solid rgba(31,240,199,.26);
+      box-shadow:
+        0 26px 52px rgba(0,0,0,.50),
+        0 0 0 1px rgba(31,240,199,.14) inset,
+        0 0 34px rgba(31,240,199,.16);
+    }
+
+    .unitLabel{
+      font-size: 12px;
+      color: rgba(158,199,187,.88);
+      letter-spacing: .26em;
+      text-transform: uppercase;
+      text-align:center;
+    }
+
+    .meta{
+      margin-top: 12px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      color: rgba(158,199,187,.88);
+      font-size: 12px;
+      position:relative;
+      z-index:1;
+    }
+    .meta .mono{ color: rgba(234,247,243,.92); }
+
+    @keyframes microShake{
+      0%,100%{ transform: translate3d(0,0,0); }
+      30%{ transform: translate3d(-1px, 0,0); }
+      60%{ transform: translate3d(1px, -1px,0); }
+    }
+    .shake{ animation: microShake .22s ease-in-out 1; }
+
+    @media (max-width: 720px){
+      .tv{ padding: 12px; border-radius: 22px; }
+      .countWrap{ padding: 18px 16px 14px; }
+      .units{ gap: 34px; }
+      .reel{ width: 60px; height: 84px; }
+      .num{ height:84px; font-size: 54px; }
+    }
+    @media (max-width: 520px){
+      .hud{ inset: 10px 10px auto 10px; }
+      .hudPill{ padding: 8px 10px; font-size: 11px; }
+      .logo{ width:38px; height:38px; }
+      .logo img{ width:24px; height:24px; }
+      .units{ gap: 26px; }
+      .reel{ width: 54px; height: 76px; }
+      .num{ height:76px; font-size: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+  <div class="scanlines"></div>
+
+  <div class="stage">
+    <div class="tv" aria-label="Trailer Player Frame">
+      <div class="screen">
+        <div class="picture" aria-label="Trailer Picture Area">
+
+          <!-- watermark -->
+          <div class="wm" aria-hidden="true">
+            <img src="bch2.svg" alt="" />
+          </div>
+
+          <div class="hud">
+            <div class="hudLeft">
+              <div class="logo" aria-hidden="true">
+                <img src="bch2.svg" alt="" />
+              </div>
+            </div>
+            <div class="hudRight">
+              <div class="hudPill" title="Target block">
+                <span class="spark" aria-hidden="true"></span>
+                <span>Target Block</span>
+                <span class="mono" id="targetLabel">53,200</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="center">
+            <div class="countWrap" id="countWrap">
+              <div class="countInner">
+                <div class="units" aria-label="Countdown">
+                  <div class="unit">
+                    <div class="reels" id="rDays"></div>
+                    <div class="unitLabel">Days</div>
+                  </div>
+                  <div class="unit">
+                    <div class="reels" id="rHours"></div>
+                    <div class="unitLabel">Hours</div>
+                  </div>
+                </div>
+
+                <div class="meta">
+                  <div>ETA (UTC): <span class="mono" id="etaIso">—</span></div>
+                  <div>Blocks left: <span class="mono" id="remainingBlocks">—</span> • avg: <span class="mono" id="blocktimeHuman">—</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div><!-- /picture -->
+      </div><!-- /screen -->
+    </div><!-- /tv -->
+  </div><!-- /stage -->
+
+<script>
+(function(){
+  const qs = new URLSearchParams(location.search);
+  const target = parseInt(qs.get('target') || '53200', 10) || 53200;
+
+  const el = (id)=>document.getElementById(id);
+
+  // show target with thousands separators
+  el('targetLabel').textContent = new Intl.NumberFormat('en-US').format(target);
+
+  let snap = null;
+
+  function clamp(n,a,b){ return Math.max(a, Math.min(b,n)); }
+  function pad2(n){ return String(n).padStart(2,'0'); }
+
+  function toPartsDaysHours(totalSeconds){
+    totalSeconds = Math.max(0, Math.floor(totalSeconds));
+    const days = Math.floor(totalSeconds / 86400); totalSeconds %= 86400;
+    const hours = Math.floor(totalSeconds / 3600);
+    return {days, hours};
+  }
+
+  // avg formatting: s / min / h
+  function fmtAvg(seconds){
+    if (typeof seconds !== 'number' || !isFinite(seconds) || seconds <= 0) return '—';
+    if (seconds < 90) return `${Math.round(seconds)}s`;
+
+    const mins = seconds / 60;
+    if (mins < 90){
+      const v = Math.round(mins * 10) / 10; // 1 dec
+      return `${v} min`;
+    }
+
+    const hrs = seconds / 3600;
+    const v = Math.round(hrs * 100) / 100; // 2 dec
+    return `${v} h`;
+  }
+
+  // ETA formatting: d-m-Y HH:MM (24H), UTC
+  function fmtEtaUTC(input){
+    if (!input) return '—';
+
+    let d = null;
+
+    if (typeof input === 'number' && isFinite(input) && input > 0){
+      // unix seconds
+      d = new Date(input * 1000);
+    } else if (typeof input === 'string'){
+      // ISO or similar
+      const t = Date.parse(input);
+      if (!Number.isNaN(t)) d = new Date(t);
+    } else if (input instanceof Date){
+      d = input;
+    }
+
+    if (!d || Number.isNaN(d.getTime())) return '—';
+
+    const dd = String(d.getUTCDate()).padStart(2,'0');
+    const mm = String(d.getUTCMonth() + 1).padStart(2,'0');
+    const yy = String(d.getUTCFullYear());
+    const HH = String(d.getUTCHours()).padStart(2,'0');
+    const MM = String(d.getUTCMinutes()).padStart(2,'0');
+
+    return `${dd}-${mm}-${yy} ${HH}:${MM}`;
+  }
+
+  function makeReel(initialChar){
+    const reel = document.createElement('div');
+    reel.className = 'reel';
+    reel.dataset.val = initialChar;
+
+    const strip = document.createElement('div');
+    strip.className = 'strip';
+
+    for (let i=0;i<=10;i++){
+      const n = document.createElement('div');
+      n.className = 'num';
+      n.textContent = String(i % 10);
+      strip.appendChild(n);
+    }
+
+    reel.appendChild(strip);
+    setReel(reel, initialChar, true);
+    return reel;
+  }
+
+  function ensureReels(container, count, initial="0"){
+    while (container.children.length < count) container.appendChild(makeReel(initial));
+    while (container.children.length > count) container.removeChild(container.lastChild);
+  }
+
+  function reelHeight(reel){
+    return reel.getBoundingClientRect().height || 96;
+  }
+
+  function setReel(reelEl, newChar, immediate=false){
+    const cur = reelEl.dataset.val;
+    if (!immediate && cur === newChar) return;
+
+    const strip = reelEl.querySelector('.strip');
+    const h = reelHeight(reelEl);
+
+    const curN = parseInt(cur, 10);
+    const nextN = parseInt(newChar, 10);
+
+    let targetIndex = nextN;
+    let fast = false;
+
+    if (!immediate && curN === 9 && nextN === 0){
+      targetIndex = 10;
+      fast = true;
+    }
+
+    if (immediate || fast) strip.classList.add('fast');
+    else strip.classList.remove('fast');
+
+    const y = (-0.5 * h) - (targetIndex * h);
+    strip.style.transform = `translate3d(0, ${y}px, 0)`;
+
+    reelEl.classList.add('pulse');
+    setTimeout(()=>reelEl.classList.remove('pulse'), 220);
+
+    if (!immediate && targetIndex === 10){
+      setTimeout(()=>{
+        strip.classList.remove('fast');
+        const y0 = (-0.5 * h) - (0 * h);
+        strip.style.transform = `translate3d(0, ${y0}px, 0)`;
+      }, 230);
+    }
+
+    reelEl.dataset.val = newChar;
+  }
+
+  const rDays  = el('rDays');
+  const rHours = el('rHours');
+
+  ensureReels(rDays, 3, "0");
+  ensureReels(rHours, 2, "0");
+
+  function render(parts){
+    const dStr = String(clamp(parts.days, 0, 999)).padStart(3,'0').slice(-3);
+    const hStr = pad2(parts.hours);
+
+    [...dStr].forEach((ch,i)=> setReel(rDays.children[i], ch));
+    [...hStr].forEach((ch,i)=> setReel(rHours.children[i], ch));
+  }
+
+  async function loadOnce(){
+    const url = 'bch2_api.php?target=' + encodeURIComponent(target) + '&_=' + Date.now();
+
+    try{
+      const r = await fetch(url, {cache:'no-store'});
+      const j = await r.json();
+      if (!j || j.ok !== true) return;
+
+      const fetchedAtMs = Date.now();
+
+      const avg = (typeof j.avg_block_time_s === 'number' && isFinite(j.avg_block_time_s) && j.avg_block_time_s > 0)
+        ? j.avg_block_time_s
+        : null;
+
+      const rb = (typeof j.remaining_blocks === 'number' && isFinite(j.remaining_blocks))
+        ? j.remaining_blocks
+        : null;
+
+      let etaUnix = (typeof j.eta_unix === 'number' && isFinite(j.eta_unix) && j.eta_unix > 0)
+        ? j.eta_unix
+        : null;
+
+      if (etaUnix === null && avg !== null && rb !== null){
+        etaUnix = Math.floor(fetchedAtMs/1000) + Math.max(0, Math.floor(rb * avg));
+      }
+
+      snap = {
+        etaUnix,
+        avg,
+        remainingBlocks: rb,
+        // keep raw iso for fallback, but we will format from etaUnix if possible
+        etaIsoRaw: (typeof j.eta_iso_utc === 'string' && j.eta_iso_utc) ? j.eta_iso_utc : null,
+      };
+
+      // Prefer etaUnix for formatting (ensures UTC + consistent)
+      const etaLabel = (typeof snap.etaUnix === 'number' && isFinite(snap.etaUnix) && snap.etaUnix > 0)
+        ? fmtEtaUTC(snap.etaUnix)
+        : fmtEtaUTC(snap.etaIsoRaw);
+
+      el('etaIso').textContent = etaLabel;
+      el('remainingBlocks').textContent = (snap.remainingBlocks === null ? '—' : new Intl.NumberFormat('en-US').format(snap.remainingBlocks));
+      el('blocktimeHuman').textContent = (snap.avg === null ? '—' : fmtAvg(snap.avg));
+    } catch(e){
+      // silent
+    }
+  }
+
+  setInterval(()=>{
+    if (!snap || typeof snap.etaUnix !== 'number'){
+      render({days:0,hours:0});
+      return;
+    }
+
+    const nowS = Math.floor(Date.now()/1000);
+    const leftS = snap.etaUnix - nowS;
+
+    if (leftS <= 0){
+      render({days:0,hours:0});
+      return;
+    }
+
+    render(toPartsDaysHours(leftS));
+
+    if (leftS <= 20){
+      const cw = el('countWrap');
+      cw.classList.add('shake');
+      setTimeout(()=>cw.classList.remove('shake'), 240);
+    }
+  }, 1000);
+
+  let resizeT = null;
+  window.addEventListener('resize', ()=>{
+    clearTimeout(resizeT);
+    resizeT = setTimeout(()=>{
+      const applyImmediate = (container)=>{
+        [...container.children].forEach((reel)=>{
+          setReel(reel, reel.dataset.val || "0", true);
+        });
+      };
+      applyImmediate(rDays);
+      applyImmediate(rHours);
+    }, 120);
+  });
+
+  loadOnce();
+})();
+</script>
+</body>
+</html>

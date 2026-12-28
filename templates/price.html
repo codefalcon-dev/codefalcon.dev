@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <link rel="icon" href="/assets/cf-logo.png" sizes="48x48" />
+  <title>Prices — CodeFalcon</title>
+
+    <style>
+    :root{
+      /* sameiginleg breidd fyrir allar síður sem nota base.php */
+      --wrap-max: 1050px;
+    }
+
+    /* Sameiginlegur container */
+    .wrap{
+      max-width: var(--wrap-max);
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+    @media (max-width:600px){
+      .wrap{ padding: 22px 14px 80px; }
+    }
+
+    /* === Header (eins og í index/status) === */
+    header{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px; margin-bottom:22px
+    }
+    .brand{
+      display:flex; align-items:center; gap:14px; border-radius:14px;
+      padding:6px 6px; -webkit-tap-highlight-color:transparent;
+      text-decoration:none; color:inherit
+    }
+    .brand:active{transform:scale(.99)}
+    .brand .logo{
+      width:44px; height:44px; border-radius:12px; display:grid; place-items:center;
+      background:linear-gradient(135deg, rgba(239,68,68,.18), rgba(127,29,29,.18));
+      border:1px solid var(--ring, #1a1a1a); overflow:hidden; font-weight:800; font-size:18px
+    }
+    .brand .brandmark{width:100%; height:100%; object-fit:contain; display:block}
+    .brand h1{font-size:clamp(18px,2.2vw,20px); margin:0}
+    .tag{color:#c8c8c8; font-size:clamp(12px,1.8vw,14px)}
+
+    /* Hægri hlið: Home / Status / Coffee — allt hlið við hlið */
+    .actions{
+      display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    }
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      height:40px; padding:0 14px; min-width:84px;
+      border-radius:12px; font-weight:700; font-size:14px; line-height:1; white-space:nowrap;
+      background:transparent; color:#fff; border:1px solid #2a2a2a; cursor:pointer;
+      font-family:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+      text-decoration:none;
+    }
+    .btn:hover{border-color:#3a3a3a}
+    .btn.red{background:linear-gradient(135deg, rgba(239,68,68,.22), rgba(127,29,29,.22)); border-color:#3a1a1a}
+    .btn.red:hover{background:linear-gradient(135deg, rgba(239,68,68,.32), rgba(127,29,29,.32))}
+    .btn.coffee{border-color:#3a1a1a; background:linear-gradient(135deg, rgba(239,68,68,.30), rgba(127,29,29,.18))}
+    .btn.coffee:hover{background:linear-gradient(135deg, rgba(239,68,68,.40), rgba(127,29,29,.28))}
+    .btn.active{background:linear-gradient(135deg, rgba(239,68,68,.22), rgba(127,29,29,.22)); border-color:#3a1a1a}
+  </style>
+
+  <style>
+    :root{ --bg:#000; --card:#0b0b0b; --ring:#1a1a1a; --text:#fff; --muted:#c8c8c8; --red:#ef4444; --chip:#111; }
+    body{
+      margin:0;
+      background:
+        radial-gradient(1000px 600px at 80% -20%, rgba(239,68,68,.12), transparent 60%),
+        radial-gradient(600px 400px at -10% 30%, rgba(127,29,29,.10), transparent 60%),
+        var(--bg);
+      color:var(--text);
+      font:16px/1.5 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+    a{color:inherit; text-decoration:none}
+
+    .controls{display:flex; gap:10px; align-items:center; margin:10px 0 18px; flex-wrap:wrap}
+    .chip{font-size:12px; color:#fff; background:rgba(239,68,68,.10); border:1px solid rgba(239,68,68,.5); padding:6px 9px; border-radius:999px}
+    .sel{height:40px; border:1px solid var(--ring); border-radius:12px; background:#080808; color:#fff; padding:0 12px; font-weight:700}
+
+    .grid{display:grid; gap:16px; grid-template-columns:repeat(2, minmax(0,1fr))}
+    @media (max-width:900px){ .grid{grid-template-columns:1fr} }
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.00));
+      border:1px solid var(--ring); border-radius:18px; padding:16px; display:grid; gap:10px;
+    }
+    .head{display:flex; align-items:center; justify-content:space-between; gap:10px}
+    .title{font-weight:800; margin:0; font-size:16px; color:var(--red)}
+    .badge{font-size:12px; color:#fff; background:#0f0f0f; border:1px solid var(--ring); padding:6px 9px; border-radius:999px}
+    .canvas-wrap{width:100%; height:280px}
+    @media (max-width:520px){ .canvas-wrap{height:240px} }
+    .muted{color:var(--muted); font-size:13px}
+  </style>
+
+  <!-- Chart.js + time adapter -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+</head>
+<body>
+
+  <div class="wrap">          <header>
+    <a class="brand" href="/" aria-label="Home">
+      <div class="logo">
+                  <img class="brandmark" src="/assets/cf-logo.png" alt="CodeFalcon logo" width="44" height="44" loading="eager">
+              </div>
+      <div>
+        <h1>CodeFalcon</h1>
+        <div class="tag">Blockchain • Explorers • API • Tools</div>
+      </div>
+    </a>
+
+    <div class="actions">
+              <a class="btn active" href="/">Home</a>
+
+              <button class="btn coffee" type="button"
+                onclick="window.openDonate ? openDonate() : (location.href='/?donate=1')"
+                aria-haspopup="dialog" aria-controls="donate-modal">
+          Buy me a coffee
+        </button>
+          </div>
+  </header>
+
+    <section class="controls">
+      <span class="chip">Historical prices (USD)</span>
+      <label>Days:
+        <select id="days" class="sel" aria-label="Days lookback">
+                      <option value="7" {% if days == 7 %}selected{% endif %}>7</option>
+                      <option value="14" {% if days == 14 %}selected{% endif %}>14</option>
+                      <option value="30" {% if days == 30 %}selected{% endif %}>30</option>
+                      <option value="60" {% if days == 60 %}selected{% endif %}>60</option>
+                      <option value="90" {% if days == 90 %}selected{% endif %}>90</option>
+                      <option value="180" {% if days == 180 %}selected{% endif %}>180</option>
+                      <option value="365" {% if days == 365 %}selected{% endif %}>365</option>
+                  </select>
+      </label>
+    </section>
+
+    <section class="grid" id="grid"></section>
+
+    <footer class="muted" style="margin-top:18px">© {% now "Y" %} CodeFalcon — price charts</footer>
+  </div>
+  <script>
+    const COINS  = [{"ticker":"PEP","name":"Pepecoin"},{"ticker":"SHIC","name":"Shibacoin"},{"ticker":"BC2","name":"Bitcoin II"},{"ticker":"FIX","name":"Fixedcoin"},{"ticker":"BBLU","name":"Bitcoin Blu"},{"ticker":"NITO","name":"Nito"}];
+    const grid   = document.getElementById('grid');
+    const daysEl = document.getElementById('days');
+    const charts = {};
+
+    // ALWAYS 8 decimals + $ prefix
+    function fmtFixed8(n){
+      if (typeof n !== 'number' || !isFinite(n)) return '--';
+      return '$' + n.toFixed(8);
+    }
+
+    function cardTemplate(ticker, name){
+      const id = 'c_' + ticker;
+      return `
+        <article class="card" id="${id}">
+          <div class="head">
+            <h3 class="title">${name} <span class="muted">(${ticker})</span></h3>
+            <div class="badge" id="${id}_last">--</div>
+          </div>
+          <div class="canvas-wrap"><canvas id="${id}_canvas" aria-label="${name} price chart" role="img"></canvas></div>
+          <div class="muted" id="${id}_note"></div>
+        </article>
+      `;
+    }
+
+    function buildCards(){
+      grid.innerHTML = COINS.map(c => cardTemplate(c.ticker, c.name)).join('');
+    }
+
+    async function fetchSeries(ticker, days){
+      const url = `./price.php?data=1&ticker=${encodeURIComponent(ticker)}&days=${days}`;
+      const res = await fetch(url, {cache:'no-store'});
+      if (!res.ok) throw new Error(await res.text());
+      const j = await res.json();
+      if (!j.ok) throw new Error(j.error || 'bad_response');
+      return j.points || [];
+    }
+
+    function upsertChart(ticker, points){
+      const id  = 'c_' + ticker;
+      const ctx = document.getElementById(id + '_canvas').getContext('2d');
+
+      const labels = points.map(p => new Date(p.t));
+      const values = points.map(p => p.y);
+
+      const data = {
+        labels,
+        datasets: [{
+          label: ticker,
+          data: values,
+          tension: .35,
+          fill: false,
+          pointRadius: 0,
+          borderWidth: 2
+        }]
+      };
+      const opts = {
+        responsive:true, maintainAspectRatio:false,
+        scales: {
+          x: { type:'time', time:{ unit:'day' }, ticks:{ maxTicksLimit:8 } },
+          y: {
+            beginAtZero:false,
+            ticks: {
+              callback: (v) => {
+                const n = Number(v);
+                return isFinite(n) ? ('$' + n.toFixed(8)) : v;
+              }
+            }
+          }
+        },
+        plugins: {
+          legend: { display:false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => fmtFixed8(ctx.parsed.y)
+            }
+          }
+        }
+      };
+
+      if (charts[ticker]) {
+        charts[ticker].data = data;
+        charts[ticker].options = opts;
+        charts[ticker].update('none');
+      } else {
+        charts[ticker] = new Chart(ctx, { type:'line', data, options:opts });
+      }
+
+      const last = points.length ? points[points.length-1].y : null;
+      document.getElementById(id + '_last').textContent = (typeof last === 'number') ? fmtFixed8(last) : '--';
+      document.getElementById(id + '_note').textContent  =
+        points.length ? `Points: ${points.length}, from ${new Date(points[0].t).toLocaleDateString()}` : 'No data';
+    }
+
+    async function loadAll(){
+      const days = parseInt(daysEl.value || '{{ days }}', 10);
+      for (const c of COINS) {
+        try {
+          const pts = await fetchSeries(c.ticker, days);
+          upsertChart(c.ticker, pts);
+        } catch (e) {
+          console.error(c.ticker, e);
+          upsertChart(c.ticker, []);
+        }
+      }
+    }
+
+    daysEl.addEventListener('change', loadAll);
+
+    (async function init(){
+      buildCards();
+      await loadAll();
+    })();
+  </script>
+</body>
+</html>

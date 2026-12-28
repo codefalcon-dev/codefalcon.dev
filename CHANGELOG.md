@@ -1,0 +1,9 @@
+# Changelog
+
+## [1.0.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.0.0) · 2026-12-28
+
+- First standalone Django release of the CodeFalcon Signature Explorers homepage.
+- Open FalconLink and FalconMiner guides from the homepage, with GitHub versions, screenshots and download links.
+- Explore 11 networks, search wallet addresses, and see recent block heights and prices.
+- Browse active CodeFalcon Pool networks, miners, and hashrates without leaving the page.
+- Preserve existing links and the historical price charts. Add a health endpoint for monitoring.

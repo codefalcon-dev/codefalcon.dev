@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FalconMiner · NVIDIA GPU mining | CodeFalcon</title>
+<meta name="description" content="Mine FJAR or BC3 on Windows and Linux with FalconMiner. Pick your coin and payout mode, then copy your Stratum settings.">
+<link rel="canonical" href="https://codefalcon.dev/falconminer/">
+<meta property="og:url" content="https://codefalcon.dev/falconminer/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FalconMiner · NVIDIA GPU mining">
+<meta property="og:description" content="Mine FJAR and BC3 on Windows or Linux. Get FalconMiner and configure your connection to CodeFalcon Pool.">
+<meta property="og:image" content="https://codefalcon.dev/assets/products/desktop.png">
+<meta property="og:image:alt" content="FalconMiner desktop preview with simulated mining activity">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/products/codefalcon.png?v={{ version }}">
+<link rel="stylesheet" href="/assets/products/guide.css?v={{ version }}">
+<link rel="stylesheet" href="/assets/products/miner.css?v={{ version }}">
+<script defer src="/assets/products/miner.js?v={{ version }}"></script>
+<link rel="stylesheet" href="/assets/products/preview.css?v={{ version }}">
+<script defer src="/assets/products/preview.js?v={{ version }}"></script>
+</head>
+<body>
+<header><nav>
+ <a class="brand" href="/"><img src="/assets/products/codefalcon.png?v={{ version }}" alt="">CODE<b>FALCON</b></a>
+ <a href="/">← Home</a>
+</nav></header>
+<main>
+ <section class="hero"><div class="wrap">
+  <small>/// Signature &nbsp; / &nbsp; NVIDIA CUDA · Stratum V1</small>
+  <h1>Falcon<span>Miner</span></h1>
+  <p>Mine FJAR or BC3 on one or more NVIDIA GPUs. Use the desktop app on Windows or Linux, or run it from a Linux terminal.</p>
+  <div class="downloads">
+   <a class="button" data-asset="windows" href="https://github.com/codefalcon-dev/falconminer/releases/latest">↓ Windows x64</a>
+   <a class="button" data-asset="linux" href="https://github.com/codefalcon-dev/falconminer/releases/latest">↓ Linux x86-64</a>
+   <a data-asset="checksums" hidden href="https://github.com/codefalcon-dev/falconminer/releases/latest">SHA-256 checksums ↗</a>
+  </div>
+
+  <div class="project-info" data-project="falconminer">
+   <a id="project-version" href="https://github.com/codefalcon-dev/falconminer/releases/latest">Latest version ↗</a>
+   <span>FalconMiner is open source. <a href="https://github.com/codefalcon-dev/falconminer">View code on GitHub ↗</a></span>
+  </div>
+ </div></section>
+ <div class="wrap">
+  <section class="panel">
+   <h2>Connect your GPU</h2>
+   <p>Choose a coin and payout mode to get your connection settings.</p>
+   <div class="coins" role="group" aria-label="Coin">
+    <button data-coin="fjar" aria-pressed="true"><img src="/assets/products/logos/fjar.png?v={{ version }}" alt=""><strong>FJAR</strong>SHA3-256T</button>
+    <button data-coin="bc3" aria-pressed="false"><img src="/assets/products/logos/bc3.png?v={{ version }}" alt=""><strong>BC3</strong>BC3Hash</button>
+   </div>
+   <div class="modes" role="group" aria-label="Payout mode">
+    <button data-mode="solo" aria-pressed="true">SOLO</button>
+    <button data-mode="tides" aria-pressed="false">TIDES</button>
+    <button data-mode="surge" aria-pressed="false">Surge</button>
+    <button data-mode="falconlink" aria-pressed="false">FalconLink</button>
+    <button data-mode="falconlink-surge" aria-pressed="false">FalconLink Surge</button>
+   </div>
+   <div aria-live="polite">
+    <p id="help"></p>
+    <div class="route"><div><small>Stratum URL</small><code id="endpoint"></code></div><button data-copy="endpoint">Copy</button></div>
+    <div class="route"><div><small>Username</small><code id="worker"></code></div><button data-copy="worker">Copy</button></div>
+    <p>Replace the address with your payout address. Use a different worker name for each rig. Password: <b>x</b>.</p>
+    <p>Select your GPUs and start mining. Look for <b>Accepted</b> shares to confirm the pool is crediting your work.</p>
+    <a class="button" id="dashboard" href="https://pool.codefalcon.dev/?coin=fjar&amp;mode=solo#dashboard">Open FJAR dashboard →</a>
+   </div>
+  </section>
+  <section class="answers">
+   <h2>Desktop preview</h2>
+   <button class="preview-open" aria-label="Enlarge FalconMiner desktop" aria-haspopup="dialog" aria-controls="preview"><img src="/assets/products/desktop.png?v={{ version }}" alt="FalconMiner GPU selection, share stats and hashrate chart" width="1060" height="780"></button>
+   <p>Simulated activity, not a benchmark.</p>
+   <details><summary>What hardware do I need?</summary><p id="hardware-info">NVIDIA Turing or newer (compute capability 7.5+) and a compatible driver. The prebuilt packages do not require the CUDA Toolkit. Linux needs Python 3.10+ and glibc 2.34+.</p></details>
+   <details><summary>How do I start on Linux?</summary><p>Check your GPUs with <code>nvidia-smi -L</code>. Verify and extract the archive, then use the command line or add <code>--gui</code> for the desktop app. <a href="https://github.com/codefalcon-dev/falconminer#linux-cli">Linux instructions ↗</a></p></details>
+   <details><summary>Do I need a node?</summary><p>Not for direct pool mining. For decentralized FJAR mining, run a synced FJAR node and <a href="/falconlink/">FalconLink-Gateway →</a>. Connect FalconMiner to the gateway’s local Stratum port.</p></details>
+  </section>
+ </div>
+</main>
+<dialog id="preview" class="preview-dialog" aria-labelledby="preview-title">
+ <form method="dialog"><small id="preview-title">FalconMiner desktop</small><button aria-label="Close preview" autofocus>×</button></form>
+ <div class="preview-scroll"><button class="preview-zoom" aria-label="Zoom to actual size" aria-pressed="false"></button></div>
+</dialog>
+<footer><nav><a href="https://pool.codefalcon.dev/guide/">Pool guide</a><a href="/falconlink/">FalconLink →</a></nav></footer>
+</body>
+</html>

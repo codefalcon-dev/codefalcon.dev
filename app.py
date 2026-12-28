@@ -50,7 +50,6 @@ def networks(request):
         data = stats()
     except (OSError,ValueError):
         return JsonResponse({},status=503)
-    data.pop('blocktime',None)
     return JsonResponse(data)
 
 
@@ -132,26 +131,6 @@ def prices(request):
 
 
 @require_safe
-def countdown(request):
-    raw = request.GET.get('target','53200')
-    target = int(raw) if re.fullmatch('[0-9]{1,9}',raw) else 53200
-    try:
-        data = stats()
-        height,avg = data['BCH2'],data['blocktime']
-    except (KeyError,OSError,ValueError):
-        return JsonResponse(dict(ok=False),status=503)
-    left = target-height
-    seconds = round(max(0,left)*avg)
-    now = int(time.time())
-    eta = now+seconds
-    return JsonResponse(dict(ok=True,coin='BCH2 / Bitcoin Cash II',current_height=height,
-        target_height=target,remaining_blocks=left,remaining_blocks_clamped=max(0,left),
-        avg_block_time_s=avg,eta_seconds=seconds,eta_unix=eta,eta_iso_utc=iso(eta),
-        eta_human=f'{seconds//86400}d {seconds//3600%24}h',status='reached' if left<=0 else 'counting',
-        _ts=iso(now),_cached_at=now))
-
-
-@require_safe
 def product_cache(request, filename):
     try:
         stream = (CACHE/filename).open('rb')
@@ -169,7 +148,6 @@ urlpatterns = [
     path('',home),path('index.php',home),path('health/',health),
     path('api/stats/',networks),path('network-stats.php',networks),
     path('api/balance/',balance),path('xbtc-balance.php',balance),
-    path('bch2.php',lambda request:render(request,'bch2.html')),path('bch2_api.php',countdown),
     path('price.php',prices),
 ]
 application = get_wsgi_application()

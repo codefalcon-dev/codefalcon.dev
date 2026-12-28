@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.2](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.0.2) · 2026-12-28
+
+- Removed the retired BCH2 countdown and its dedicated API. BCH2 explorer and wallet search remain available.
+
 ## [1.0.1](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.0.1) · 2026-12-28
 
 - Published the original website code under the MIT License and clarified the scope of third-party and brand assets.

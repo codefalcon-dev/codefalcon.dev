@@ -31,6 +31,11 @@ class HomeTest(unittest.TestCase):
         self.assertIn('v'+self.app.VERSION,self.client.get('/').content.decode())
         self.assertIn('['+self.app.VERSION+']',(self.app.ROOT/'CHANGELOG.md').read_text())
 
+    def test_retired_countdown(self):
+        for url in ("/bch2.php", "/bch2_api.php"):
+            self.assertEqual(self.client.get(url).status_code, 404)
+        self.assertIn(b"BCH2", self.client.get("/").content)
+
     def test_balance(self):
         with patch('app.get',return_value='{"balance_sats":1234}') as get:
             self.assertEqual(self.client.post('/api/balance/',dict(network='BTC',address='../')).status_code,400)

@@ -61,7 +61,6 @@ def collect():
     tasks = {c:(c,'/stats/' if c in ('FJAR','PEP','XRO','ESF','XBTC') else '/api/stats/') for c in SITES}
     tasks.update({'ready:'+c:(c,'/api/v1/status/') for c in ('DOGE','BTC')})
     tasks.update({page:('pool','/stats/?page='+page+'&coin=btc&history=0') for page in ('home','frames')})
-    tasks['blocktime']=('BCH2','/api/v1/blocktime/')
     old = json.loads(STATE.read_text()) if STATE.exists() else {}
     now = int(time.time())
     def save(key,value):
@@ -74,9 +73,6 @@ def collect():
                 value = json.loads(future.result())
                 if key.startswith('ready:'):
                     save(key, value.get('address_index_ready') is True and not value.get('explorer_reindexing') and not value.get('initialblockdownload'))
-                elif key=='blocktime':
-                    if 0<float(value)<86400:
-                        save(key,float(value))
                 elif key in SITES:
                     height = value.get('blockcount') or value['best_height']
                     if isinstance(height,int) and height>0:

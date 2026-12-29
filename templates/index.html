@@ -440,7 +440,7 @@
         <div id="balances" role="group" aria-label="Balances by network" hidden></div>
         <span id="network-hint" class="network-hint">Supported networks: BTC, BCH, FJAR, XBTC, DOGE, PEP, XRO, ESF, AUR, BC3, BCH2</span>
       </form>
-      <script type="module" src="/assets/address-search.js?v=14"></script>
+      <script type="module" src="/assets/address-search.js?v=15"></script>
     </div>
     <section class="grid" aria-label="Choose a network">
       {% for name,ticker,logo,url,accent in explorers %}
@@ -732,7 +732,8 @@
         const units = BigInt(integer + decimals.padEnd(8, '0'));
         const whole = (units / 100000000n).toLocaleString('en-US');
         const fraction = String(units % 100000000n).padStart(8, '0').replace(/0+$/, '');
-        output.textContent = 'Balance: ' + whole + (fraction ? '.' + fraction : '') + ' ' + ticker;
+        const display = whole + (fraction ? '.' + fraction : '');
+        output.textContent = 'Balance: ' + (ticker === 'BTC' ? '₿' + display : display + ' ' + ticker);
       } catch {
         if (signal.aborted && signal.reason?.name === 'AbortError') return;
         output.setAttribute('data-error', '');

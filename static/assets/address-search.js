@@ -75,7 +75,7 @@ async function showBalance(network, address, output, request) {
     const [whole, fraction = ''] = amount.split('.');
     const decimals = fraction.replace(/0+$/, '');
     const formatted = BigInt(whole).toLocaleString('en-US') + (decimals ? '.' + decimals : '');
-    output.textContent = (single ? 'Balance: ' : '') + formatted + ' ' + network;
+    output.textContent = (single ? 'Balance: ' : '') + (network === 'BTC' ? '₿' + formatted : formatted + ' ' + network);
     output.classList.remove('pending');
   } catch {
     if (lookup === request) output.textContent = 'Balance unavailable';

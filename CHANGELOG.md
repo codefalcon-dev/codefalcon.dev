@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.1.2](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.1.2) · 2026-12-29
+
+- Bitcoin balances now use the ₿ symbol in address search and donation details.
+
 ## [1.1.1](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.1.1) · 2026-12-29
 
 - The Signature Pool banner now ranks up to three online, synced coins by positive hashrate. Explore Pool still lists every pool.

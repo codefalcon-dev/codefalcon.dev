@@ -235,5 +235,6 @@
   "In your miner’s settings, select Stratum V2 and Standard Channels. Copy the SV2 endpoint and authority key from the dashboard. The key lets your miner verify the pool.": "Wähle am Miner Stratum V2 und Standard Channels. Kopiere den SV2-Endpunkt und den Autoritätsschlüssel aus dem Dashboard. Damit prüft dein Miner die Identität des Pools.",
   "Enter the payout address and worker name as shown on the dashboard. Start mining and check for accepted shares. If your miner only supports SV1, select SV1 instead.": "Gib wie im Dashboard gezeigt die Auszahlungsadresse und den Worker-Namen ein. Starte das Mining und prüfe die akzeptierten Shares. Unterstützt dein Miner nur SV1, wähle SV1.",
   "Choose a coin, select a mining mode, then choose SV2 next to the Stratum address on the pool dashboard.": "Wähle einen Coin, dann einen Mining-Modus und anschließend SV2 neben der Stratum-Adresse im Pool-Dashboard.",
-  "Open SV2": "SV2 öffnen"
+  "Open SV2": "SV2 öffnen",
+  "Every coin and mining mode supports IPv4 and IPv6. Use the same hostname and port for either.": "Alle Coins und Mining-Modi unterstützen IPv4 und IPv6. Hostname und Port sind für beide gleich."
 }

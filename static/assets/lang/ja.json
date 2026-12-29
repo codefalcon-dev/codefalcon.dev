@@ -235,5 +235,6 @@
   "In your miner’s settings, select Stratum V2 and Standard Channels. Copy the SV2 endpoint and authority key from the dashboard. The key lets your miner verify the pool.": "マイナーの設定で Stratum V2 と Standard Channels を選択します。ダッシュボードから SV2 の接続先と認証公開鍵をコピーします。この鍵でマイナーがプールの身元を確認します。",
   "Enter the payout address and worker name as shown on the dashboard. Start mining and check for accepted shares. If your miner only supports SV1, select SV1 instead.": "表示に従って受取アドレスとワーカー名を入力します。マイニングを開始し、シェアが承認されることを確認します。SV1 のみに対応する場合は SV1 を選択してください。",
   "Choose a coin, select a mining mode, then choose SV2 next to the Stratum address on the pool dashboard.": "通貨、マイニングモードの順に選び、プールのダッシュボードで Stratum アドレスの横にある SV2 を選択します。",
-  "Open SV2": "SV2 を開く"
+  "Open SV2": "SV2 を開く",
+  "Every coin and mining mode supports IPv4 and IPv6. Use the same hostname and port for either.": "すべての通貨とマイニングモードで IPv4 と IPv6 に対応しています。どちらも同じホスト名とポートで接続できます。"
 }

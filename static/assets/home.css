@@ -427,3 +427,6 @@ footer{position:fixed;inset:auto 0 0;z-index:10;gap:22px;height:var(--foot);padd
 .sv2-launch{justify-content:space-between}.sv2-launch .sv2-step{margin:0}
 .sv2-launch .cta{margin:0;padding:10px 16px;font-size:15px}
 .sv2-launch .cta span{font-size:inherit}
+
+#pool .ip-support{display:flex;align-items:center;gap:10px;margin:14px 0 10px;color:#bfe9f0;font-size:15px;line-height:1.5}
+#pool .ip-support svg{flex:none;width:22px;height:22px;color:var(--cyan)}

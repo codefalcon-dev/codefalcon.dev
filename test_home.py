@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import tempfile
 import time
 import unittest
@@ -25,9 +26,12 @@ class HomeTest(unittest.TestCase):
 
     def test_languages_and_card_order(self):
         assets = Path(__file__).parent / 'static' / 'assets'
-        for flag in 'us is es de fr br cn ru jp tr dk fi no ua sa bd in pk'.split():
+        script = (assets / 'language.js').read_text()
+        self.assertEqual(re.findall(r"\['([a-z]{2})','[a-z]{2}',", script),
+                         'en is es de fr pt zh ru ja tr'.split())
+        for flag in 'us is es de fr br cn ru jp tr'.split():
             self.assertTrue((assets / 'flags' / (flag + '.svg')).is_file())
-        for lang in 'is es de fr pt zh ru ja tr da fi nb uk ar bn hi ur'.split():
+        for lang in 'is es de fr pt zh ru ja tr'.split():
             labels = json.loads((assets / 'lang' / (lang + '.json')).read_text())
             for key in ('Friends', 'Buy me a beer', 'Mining pool', 'Mining software'):
                 self.assertTrue(labels[key].strip())

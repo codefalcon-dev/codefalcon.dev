@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.5.1](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.5.1) · 2026-12-29
+
+- Match the ten languages, order and compact menu used by the pool.
+
 ## [1.5.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.5.0) · 2026-12-29
 
 - Choose from 18 languages on the homepage and product guides. Crypto-Éire now comes first in Friends.

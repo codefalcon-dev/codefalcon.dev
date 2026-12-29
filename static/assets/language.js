@@ -2,9 +2,7 @@
   const languages = [
     ['en','us','English'],['is','is','Íslenska'],['es','es','Español'],
     ['de','de','Deutsch'],['fr','fr','Français'],['pt','br','Português'],
-    ['zh','cn','简体中文'],['ru','ru','Русский'],['ja','jp','日本語'],['tr','tr','Türkçe'],
-    ['da','dk','Dansk'],['fi','fi','Suomi'],['nb','no','Norsk bokmål'],['uk','ua','Українська'],
-    ['ar','sa','العربية'],['bn','bd','বাংলা'],['hi','in','हिन्दी'],['ur','pk','اردو']
+    ['zh','cn','简体中文'],['ru','ru','Русский'],['ja','jp','日本語'],['tr','tr','Türkçe']
   ];
   const menu = document.getElementById('languages');
   const toggle = menu.querySelector('summary');
@@ -45,7 +43,6 @@
   function apply(dict) {
     const t = key => Object.hasOwn(dict,key) ? dict[key] : key;
     document.documentElement.lang = lang;
-    if (['ar','ur'].includes(lang)) document.documentElement.dir = 'rtl';
     toggle.setAttribute('aria-label',t('Language') + ': ' + name);
     for (const link of document.querySelectorAll('a[href^="/"]:not([href^="//"])')) {
       const next = new URL(link.href);

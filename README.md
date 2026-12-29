@@ -64,7 +64,8 @@ Open [localhost:8000](http://localhost:8000/). The development server serves loc
 
 ### How the data stays current
 
-- **Network data** · Run `python network.py` every 30 seconds. The collector fetches explorer and pool data concurrently and atomically replaces a local JSON snapshot. A failed upstream does not erase the previous reading. After two minutes, stale metrics disappear; pool links remain available for up to a day.
+- **Network data** · Run `python network.py` every 30 seconds. The collector fetches explorer and pool data concurrently and atomically replaces a local JSON snapshot. A failed upstream does not erase the previous reading. After two minutes, stale metrics disappear; the last confirmed pool directory stays available. Set CF_POOL_LOGOS to the pool’s local PNG logo directory to refresh thumbnails by content. No fixed coin list is required.
+- **Friends** · Every five minutes the collector reads Crypto-Éire’s public menu data and visibility settings without executing JavaScript. If their site format changes, the last good catalog remains in use. Approved image origins are fetched server-side and thumbnails are cached locally.
 - **Product data** · Run `python products.py` hourly. It reads stable FalconLink tags and FalconMiner releases, locates screenshots in the tagged READMEs and caches the images locally. A failed fetch leaves the last valid cache in place.
 - **Production** · Serve `app:application` with a WSGI server and map `/assets/` to `static/assets/`. Keep credentials and state outside the web root. Set `CF_EXTRA_HOSTS` to a comma-separated list of additional hostnames if needed. The optional `CF_ORIGINS` points to a private JSON file mapping coin tickers and `pool` to an origin URL and Host header. Public endpoints are the default.
 - **Legacy routes** · Legacy stats, balance and price links still resolve in Django. Historical price charts require an optional read-only SQLite archive, which is not included.

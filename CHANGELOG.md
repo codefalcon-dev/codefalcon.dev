@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.4.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.4.0) · 2026-12-29
+
+- Sync CodeFalcon and Crypto-Éire listings and logos automatically, keeping the last confirmed directories during outages.
+
 ## [1.3.4](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.3.4) · 2026-12-29
 
 - Explorer cards now pair each logo with the coin name and ticker. The footer stays visible while scrolling.

@@ -147,6 +147,7 @@ def product_cache(request, filename):
 
 urlpatterns = [
     path('api/home-event/',click),
+    re_path(r'^products/cache/(?P<filename>coin-[0-9a-f]{24}\.png)$', product_cache),
     re_path(r'^products/cache/(?P<filename>falcon(?:miner|link)(?:-[0-9a-f]{16}\.png|\.json))$',product_cache),
     *[path(name+'/',TemplateView.as_view(template_name=name+'.html',extra_context={'version':VERSION}))
       for name in ('falconlink','falconminer')],

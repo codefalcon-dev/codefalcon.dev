@@ -35,12 +35,18 @@ class HomeTest(unittest.TestCase):
         html = self.client.get('/').content.decode()
         for domain in ('bc3pool.org', 'crypto-eire.com'):
             self.assertIn('https://' + domain + '/', html)
-        coins = network.friend_summary('eire', {'hidden_coins':[]})['coins']
-        self.assertEqual(coins, 'XBT XBTC ESF BTC BCH BCH2 FRIO KV5 BC2 XRO BC3 FJAR B0RG'.split())
-        self.assertNotIn('ESF', network.friend_summary('eire', {'hidden_coins':['1175']})['coins'])
-        self.assertEqual(network.friend_summary('bc3pool', {'total':{'hashrate':{'5m':1337}, 'miners':0}}), {'miners':0,'rate':1337})
+        self.assertEqual(network.friend_summary('bc3pool', {'total':{'hashrate':{'5m':1337}, 'miners':0}}, {}), {'miners':0,'rate':1337})
+
+    def test_menu(self):
+        from coin_sync import parse_menu
+        source = 'const list=[{id:`one`,name:`Test`,symbol:`ABC`,algo:`A`,logo:`/coins/new.png`},{id:`two`,name:`Second`,symbol:`DEF`,algo:`B`}]'
+        self.assertEqual([r['ticker'] for r in parse_menu(source, [])], ['ABC','DEF'])
+        self.assertEqual(parse_menu(source, ['two'])[0]['url'], '/coins/new.png')
+        self.assertEqual(len(parse_menu(source, ['one'])), 1)
+        self.assertEqual(parse_menu(source, ['one','two']), [])
+        self.assertEqual(len(parse_menu(source.replace('name:`Test`','name:`Test`,active:false'), [])), 1)
         with self.assertRaises(ValueError):
-            network.friend_summary('eire', {'hidden_coins':'invalid'})
+            parse_menu(source[:-1], [])
 
     def test_pool_guide(self):
         html = self.client.get('/').content.decode().split('id="pool"', 1)[1].split('</section>', 1)[0]
@@ -91,17 +97,23 @@ class HomeTest(unittest.TestCase):
                 self.assertEqual(self.client.get('/health/').status_code,status)
                 data=self.client.get('/api/stats/').json()
                 self.assertEqual('btcRate' in data,age==0)
-                self.assertEqual('pools' in data,age<=86400)
+                self.assertIn('pools',data)
+                self.assertEqual('rate' in data['pools'][0],age<=120)
 
     def test_pool_modes(self):
         frame=dict(coin='btc',name='Bitcoin',algo='SHA256D',now=time.time(),miners=2,rate=7,
                    connections=[dict(mining_mode=m) for m in ['SOLO','SOLO','TIDES']],
                    views={'TIDES':dict(miners=1,rate=3)})
-        batch=dict(visible=['btc'],frames=[])
-        self.assertEqual(network.pools(frame,batch)[0]['miners'],3)
+        batch=dict(visible=['btc'],frames=[frame])
+        self.assertEqual(network.pools(batch)[0]['miners'],3)
+        batch['visible'] = []
+        self.assertEqual(network.pools(batch), [])
+        batch['visible'] = ['new']
+        batch['frames'] = [dict(frame,coin='new',name='New Coin')]
+        self.assertEqual(network.pools(batch)[0]['name'], 'New Coin')
         batch['visible'].append('missing')
         with self.assertRaises(KeyError):
-            network.pools(frame,batch)
+            network.pools(batch)
 
     def test_counter(self):
         import click_stats

@@ -24,18 +24,8 @@ function formatRate(rate) {
 const poolList = document.querySelector('.pool-list');
 const poolStatus = document.querySelector('#pool-status');
 const poolLink = document.querySelector('#pool-link');
-// Keep links usable even on the first visit if the stats endpoint is down.
-let directory = [
-  ['btc', 'Bitcoin', 'SHA256D'], ['bch', 'Bitcoin Cash', 'SHA256D'],
-  ['xbtc', 'Bitcoin Knots Cash', 'BLAKE2B'], ['fjar', 'FJARCODE', 'SHA3-256T'],
-  ['doge', 'Dogecoin', 'SCRYPT'], ['xro', 'XeroCoin', 'SHA256D'],
-  ['esf', 'ElevenSeventyFive', 'BLAKE2B'], ['bc3', 'Bitcoin III', 'BC3HASH'],
-  ['ltc', 'Litecoin', 'SCRYPT'], ['pep', 'Pepecoin', 'SCRYPT'],
-  ['aur', 'Auroracoin', 'SHA256D'], ['bch2', 'Bitcoin Cash II', 'SHA256D'],
-  ['dgb', 'DigiByte', 'SHA256D'],
-  ['frio', 'Friotaíoch', 'SHA256D'], ['xbt','Bitcoin Knots','BLAKE2B'],
-  ['fb','Fractal Bitcoin','SHA256D'], ['xec','eCash','SHA256D']
-].map(([coin, name, algo]) => ({coin, name, algo}));
+// Only show published coins, never a hard-coded fallback directory.
+let directory = [];
 let needsPoolRefresh = true;
 let refreshing = false;
 const coinColors = new Map([...readouts].map(el => [
@@ -45,7 +35,7 @@ for (const [ticker,color] of Object.entries({
   dgb:'#51aaff',xec:'#55cfff',fb:'#ffad35',frio:'#68e3c7',ltc:'#94bbff',xbt:'#ffa42b'
 })) coinColors.set(ticker,color);
 
-function setPoolLogo(logo, coin) {
+function setPoolLogo(logo, coin, cached) {
   logo.onerror = () => {
     // Newly listed pools may not have a local thumbnail yet.
     logo.onerror = () => {
@@ -55,7 +45,7 @@ function setPoolLogo(logo, coin) {
     logo.referrerPolicy = 'no-referrer';
     logo.src = new URL('/logos/' + coin + '.png', poolLink.href);
   };
-  logo.src = '/assets/pools/' + coin + (['fb','xec','xbt'].includes(coin) ? '.png' : '.webp?v=2');
+  logo.src = cached ? '/products/cache/' + cached : '/assets/pools/' + coin + (['fb','xec','xbt'].includes(coin) ? '.png' : '.webp?v=2');
 }
 
 function poolHashrate(pool) {
@@ -79,10 +69,10 @@ function renderPools(pools, stale = false, minersOnline = null) {
     : pools.length ? pools.length + ' mining pools · Select a coin to open its dashboard.'
     : 'No mining pools currently listed.';
   // Update figures in place so keyboard focus survives a stats refresh.
-  const key = pools.map(pool => pool.coin).join(',');
+  const key = pools.map(pool => pool.coin + ':' + (pool.logo || '')).join(',');
   if (poolList.dataset.coins !== key) {
     poolList.dataset.coins = key;
-    poolList.replaceChildren(...pools.map(({coin}) => {
+    poolList.replaceChildren(...pools.map(({coin, logo:cached}) => {
       const link = document.createElement('a');
       const url = new URL(poolLink.href);
       url.searchParams.set('coin', coin);
@@ -97,7 +87,7 @@ function renderPools(pools, stale = false, minersOnline = null) {
         <span class="pool-algo"><span class="algorithm"></span><span class="modes"></span><svg aria-hidden="true"><use href="#arrow"/></svg></span>
         <span class="pool-metrics"><strong></strong><span></span></span>`;
       const logo = link.querySelector('img');
-      setPoolLogo(logo, coin);
+      setPoolLogo(logo, coin, cached);
       link.querySelector('b').textContent = coin.toUpperCase();
       return link;
     }));
@@ -313,22 +303,26 @@ function renderFriends({bc3pool, eire}) {
   if (!document.querySelector("#friends")) return;
   document.querySelector('#bc3-rate').textContent = bc3pool ? formatRate(bc3pool.rate) : '—';
   document.querySelector('#bc3-miners').textContent = bc3pool?.miners ?? '—';
-  const coins = eire?.coins ?? [];
+  if (!eire) return;
+  const coins = eire.coins;
+  const items = new Map(eire.items?.map(item => [item.ticker,item]));
   const stack = document.querySelector('#eire .coin-stack');
-  if (stack.dataset.coins === coins.join(',')) return;
-  stack.dataset.coins = coins.join(',');
+  const signature = JSON.stringify(eire);
+  if (stack.dataset.coins === signature) return;
+  stack.dataset.coins = signature;
   document.querySelector('#eire-coins').textContent = coins.length ? coins.join(' · ') : 'See pool for current listings';
   const logos = (stack.dataset.logos || '').split(' ');
   stack.replaceChildren(...coins.map(ticker => {
     const badge = document.createElement('span');
-    badge.title = ticker;
+    const item = items.get(ticker);
+    badge.title = item ? item.name + ' · ' + ticker : ticker;
     badge.textContent = ticker;
     const file = logos.find(name => name.split('.')[0] === ticker.toLowerCase());
-    if (!file) return badge;
+    if (!item?.logo && !file) return badge;
     const img = document.createElement('img');
     img.alt = '';
     img.onload = () => badge.replaceChildren(img);
-    img.src = '/assets/pools/' + file;
+    img.src = item?.logo ? '/products/cache/' + item.logo : '/assets/pools/' + file;
     return badge;
   }));
 }

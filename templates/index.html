@@ -176,9 +176,10 @@
     .pool-coins{display:flex;align-items:center;flex-wrap:nowrap;max-width:21vw}
     .pool-coins img{min-width:0;width:clamp(18px,1.6vw,32px);aspect-ratio:1;object-fit:contain;border-radius:50%;background:#061824;box-shadow:0 0 0 1px #061824}
     .pool-coins img+img{margin-left:-.32em}
-    .pool-summary{display:grid;grid-template-columns:1fr 1.05fr 1.35fr .8fr;font:bold clamp(11px,.84vw,16px) monospace;letter-spacing:.09em;color:#afc8d7;text-transform:uppercase}
+    .pool-summary{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(max-content,1fr);font:bold clamp(11px,.84vw,16px) monospace;letter-spacing:.09em;color:#afc8d7;text-transform:uppercase}
     .pool-summary>span{border-left:1px solid #79ddef38;padding-left:1.6vw}
     .pool-summary strong{display:block;color:white;font-size:clamp(13px,1.06vw,22px);margin-top:6px;text-transform:none;letter-spacing:0;white-space:nowrap}
+    @media(min-width:951px) and (max-width:1350px){.rate-label small{display:none}}
     .rate-label{display:flex;align-items:center;gap:.45em;white-space:nowrap}
     .rate-label img{width:1.45em;aspect-ratio:1;object-fit:contain;border-radius:50%}
     .rate-label img+img{margin-left:-.8em;box-shadow:0 0 0 1px #061824}
@@ -217,11 +218,10 @@
       .pool-coins img{width:clamp(18px,5.2vw,26px)}
       .pool-coins img+img{margin:0}
       .pool-summary{grid-row:3;font-size:clamp(9px,2.5vw,12px);letter-spacing:0}
-      .pool-summary{grid-template-columns:1fr 1.18fr 1.48fr .8fr}
       .pool-summary>span{padding-left:1.2vw}
       .rate-label{gap:.25em}
       .rate-label img{width:1.25em}
-      [data-rate]:not([data-rate="xbtc"]) small{display:none}
+      [data-rate] small{display:none}
       .rate-label small{font-size:.85em;letter-spacing:0;padding:.1em .15em}
       .pool-summary strong{font-size:clamp(9px,2.55vw,13px);margin-top:4px}
       .pool-cta{grid-area:1/2;font-size:12px;padding:.55em .65em;gap:.3em}
@@ -471,12 +471,12 @@
       <span class="pool-coins"></span>
     </span>
     <span class="pool-summary">
-      {% for coin in coins %}
-        <span data-rate="{{ coin }}">
+      {% for slot in "123" %}
+        <span data-rate="" hidden>
           <span class="rate-label">
-            <img src="/assets/pools/{{ coin }}.webp?v=2" alt="">
-            {% if coin == 'xbtc' %}<img src="/assets/pools/esf.webp?v=2" alt="ESF" hidden>{% endif %}
-            {{ coin|upper }}
+            <img alt="">
+            <img src="/assets/pools/esf.webp?v=2" alt="ESF" hidden>
+            <span class="ticker"></span>
             <small hidden></small>
           </span>
           <strong>—</strong>
@@ -624,15 +624,27 @@
           return link;
         }));
       }
-      for (const label of poolLink.querySelectorAll('[data-rate]')) {
-        const pool = pools.find(pool => pool.coin === label.dataset.rate);
+      // Sort a copy: the Explore Pool directory keeps its original order.
+      const leaders = needsPoolRefresh ? [] : pools
+        .filter(p => p.online && !p.syncing && Number.isFinite(p.rate) && p.rate > 0)
+        .sort((a, b) => b.rate - a.rate || a.coin.localeCompare(b.coin))
+        .slice(0, 3);
+      for (const [index, label] of poolLink.querySelectorAll('[data-rate]').entries()) {
+        const pool = leaders[index];
+        label.hidden = !pool;
+        if (!pool) continue;
+        if (label.dataset.rate !== pool.coin) {
+          label.dataset.rate = pool.coin;
+          label.querySelector('.ticker').textContent = pool.coin.toUpperCase();
+          setPoolLogo(label.querySelector('img'), pool.coin);
+        }
         const modes = activeModes(pool);
         const badge = label.querySelector('small');
         badge.textContent = modes.length > 1 ? 'All modes' : modeName(modes[0] || '');
         badge.hidden = !modes.length || badge.textContent === 'SOLO';
         label.title = modes.map(modeName).join(' + ') || 'Pool hashrate';
         const auxiliary = label.querySelector('img[alt="ESF"]');
-        if (auxiliary) auxiliary.hidden = !modes.includes('MERGED');
+        auxiliary.hidden = pool.coin !== 'xbtc' || !modes.includes('MERGED');
         label.querySelector('strong').textContent = poolHashrate(pool);
       }
       const minerCount = poolLink.querySelector('.miners');

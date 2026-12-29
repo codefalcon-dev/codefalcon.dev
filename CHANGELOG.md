@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.1.1](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.1.1) · 2026-12-29
+
+- The Signature Pool banner now ranks up to three online, synced coins by positive hashrate. Explore Pool still lists every pool.
+
 ## [1.1.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.1.0) · 2026-12-29
 
 - Added first-party daily counters for homepage views and product, pool and explorer clicks. Search text and wallet addresses are never sent to the counter.

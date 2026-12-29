@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.3.4](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.3.4) · 2026-12-29
+
+- Explorer cards now pair each logo with the coin name and ticker. The footer stays visible while scrolling.
+
 ## [1.3.3](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.3.3) · 2026-12-29
 
 - Match the Crypto-Éire public menu, including ESF and B0RG, instead of its mining statistics list.

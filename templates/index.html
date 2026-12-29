@@ -27,7 +27,7 @@
   <meta name="twitter:image:alt" content="CodeFalcon Signature Explorers — a robotic falcon above a neon city.">
 
   <link rel="preload" href="/assets/chakra-bold.ttf" as="font" crossorigin>
-  <link rel="stylesheet" href="/assets/home.css?v=1312">
+  <link rel="stylesheet" href="/assets/home.css?v=134">
   <script type="module" src="/assets/home-events.js?v=1"></script>
 </head>
 <body>
@@ -146,13 +146,12 @@
         <a class="card" data-destination="explorer:{{ ticker }}" href="{{ url }}" style="--accent:{{ accent }}" target="_blank" rel="noopener noreferrer">
           <div class="ticker">
             <img src="/assets/{{ logo }}.png" alt="">
-            <span class="readout" data-network="{{ ticker }}">
-              {{ ticker }}
-              <span class="price" title="Latest price (USD)"></span>
-              <span class="height" title="Latest block height"></span>
-            </span>
+            <div><h3>{{ name }}</h3><span>{{ ticker }}</span></div>
           </div>
-          <h2>{{ name }}</h2>
+          <div class="readout" data-network="{{ ticker }}">
+            <span class="price" title="Latest price (USD)"></span>
+            <span class="height" title="Latest block height"></span>
+          </div>
           <div class="launch">Open explorer <svg aria-hidden="true"><use href="#arrow"/></svg></div>
         </a>
       {% endfor %}

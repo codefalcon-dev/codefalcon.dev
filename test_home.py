@@ -120,6 +120,22 @@ class HomeTest(unittest.TestCase):
                 self.assertIn('pools',data)
                 self.assertEqual('rate' in data['pools'][0],age<=120)
 
+    def test_sv2_routes(self):
+        frame = dict(coin='btc',name='Bitcoin',algo='SHA256D',now=time.time(),miners=2,rate=7,
+                     connections=[dict(mining_mode='SOLO',stratum_version='SV1'),
+                                  dict(mining_mode='SOLO',stratum_version='SV2'),
+                                  dict(mining_mode='TIDES',stratum_version='SV1'),
+                                  dict(mining_mode='MERGED',stratum_version='SV2',parent='btc',auxiliaries=['fb'])],
+                     views={'TIDES':dict(miners=1,rate=3),'MERGED':dict(miners=0,rate=0)})
+        aux = dict(frame,coin='fb',connections=frame['connections'][2:])
+        primary,secondary=network.pools(dict(visible=['btc','fb'],frames=[frame,aux]))
+        self.assertEqual(primary['sv2'],{'SOLO':[],'MERGED':['fb']})
+        self.assertEqual(primary['miners'],3)
+        self.assertEqual(secondary['sv2'],{})
+        html=self.client.get('/').content.decode()
+        self.assertIn('How to connect with SV2',html)
+        self.assertIn('Standard Channels',html)
+
     def test_pool_modes(self):
         frame=dict(coin='btc',name='Bitcoin',algo='SHA256D',now=time.time(),miners=2,rate=7,
                    connections=[dict(mining_mode=m) for m in ['SOLO','SOLO','TIDES']],

@@ -229,5 +229,10 @@
   "SHA3-256T miner": "SHA3-256T Miner",
   "as the password. Multiple miners can share one gateway with different worker names and one payout address per chain.": "als Passwort. Mehrere Miner können eine Gateway mit verschiedenen Arbeiternamen und einer Zahlungsadresse pro Kette teilen.",
   "for the desktop app.": "für die Desktop App.",
-  "using the public key on the": "mit dem öffentlichen Schlüssel auf der"
+  "using the public key on the": "mit dem öffentlichen Schlüssel auf der",
+  "On supported coins, SV2 encrypts mining jobs and shares between your miner and the pool. Your payout mode and 1% fee stay the same.": "Für unterstützte Coins verschlüsselt SV2 Aufträge und Shares zwischen Miner und Pool. Auszahlungsmodus und 1 % Gebühr bleiben gleich.",
+  "How to connect with SV2": "Mit SV2 verbinden",
+  "Choose a mode, then select a coin. The pool dashboard opens with SV2 selected.": "Wähle einen Modus und öffne einen Coin aus der Liste. Das Pool-Dashboard öffnet sich mit ausgewähltem SV2.",
+  "In your miner’s settings, select Stratum V2 and Standard Channels. Copy the SV2 endpoint and authority key from the dashboard. The key lets your miner verify the pool.": "Wähle am Miner Stratum V2 und Standard Channels. Kopiere den SV2-Endpunkt und den Autoritätsschlüssel aus dem Dashboard. Damit prüft dein Miner die Identität des Pools.",
+  "Enter the payout address and worker name as shown on the dashboard. Start mining and check for accepted shares. If your miner only supports SV1, select SV1 instead.": "Gib wie im Dashboard gezeigt die Auszahlungsadresse und den Worker-Namen ein. Starte das Mining und prüfe die akzeptierten Shares. Unterstützt dein Miner nur SV1, wähle SV1."
 }

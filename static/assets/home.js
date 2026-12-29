@@ -60,10 +60,53 @@ function activeModes(pool) {
   return needsPoolRefresh ? [] : Object.keys(pool?.modeMiners ?? {}).filter(mode => pool.modeMiners[mode] > 0);
 }
 
+const sv2Picker = document.querySelector('.sv2-picker');
+const sv2Modes = [...sv2Picker.querySelectorAll('button')];
+let sv2Mode = 'SOLO';
+
+function renderSV2() {
+  const supports = (pool, mode) => Array.isArray(pool.sv2?.[mode]);
+  const options = sv2Modes.filter(button => {
+    button.hidden = !directory.some(pool => supports(pool, button.dataset.sv2));
+    return !button.hidden;
+  });
+  sv2Picker.hidden = needsPoolRefresh || !options.length;
+  if (sv2Picker.hidden) return;
+  if (!options.some(b => b.dataset.sv2 === sv2Mode)) sv2Mode = options[0].dataset.sv2;
+  for (const button of options) button.setAttribute('aria-pressed', button.dataset.sv2 === sv2Mode);
+  const list = sv2Picker.querySelector('.sv2-coins');
+  const rows = directory.filter(pool => supports(pool, sv2Mode));
+  const key = JSON.stringify([sv2Mode, rows.map(p => [p.coin, p.logo, p.sv2[sv2Mode]])]);
+  if (list.dataset.key === key) return;
+  list.dataset.key = key;
+  list.replaceChildren(...rows.map(pool => {
+    const link = document.createElement('a');
+    const url = new URL(poolLink.href);
+    url.searchParams.set('coin', pool.coin);
+    url.searchParams.set('mode', sv2Mode.toLowerCase());
+    url.searchParams.set('protocol', 'sv2');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.dataset.destination = 'pool';
+    link.style.setProperty('--accent', coinColors.get(pool.coin) || 'var(--cyan)');
+    const logo = document.createElement('img');
+    logo.alt = '';
+    setPoolLogo(logo, pool.coin, pool.logo);
+    link.append(logo, [pool.coin, ...pool.sv2[sv2Mode]].join(' + ').toUpperCase() + ' ↗');
+    return link;
+  }));
+}
+for (const button of sv2Modes) button.addEventListener('click', () => {
+  sv2Mode = button.dataset.sv2;
+  renderSV2();
+});
+
 function renderPools(pools, stale = false, minersOnline = null) {
   needsPoolRefresh = stale || !Array.isArray(pools);
   if (Array.isArray(pools)) directory = pools;
   pools = directory;
+  renderSV2();
   poolStatus.textContent = needsPoolRefresh
     ? 'Pool statistics unavailable · Select a coin to check its dashboard.'
     : pools.length ? pools.length + ' mining pools · Select a coin to open its dashboard.'

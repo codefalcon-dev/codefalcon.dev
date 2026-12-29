@@ -404,3 +404,18 @@ footer{position:fixed;inset:auto 0 0;z-index:10;gap:22px;height:var(--foot);padd
 @media(min-width:801px) and (max-width:940px){header nav a{padding-inline:7px}}
 
 @media(max-width:550px){#explorers .grid{grid-template-columns:1fr}.ticker img{width:38px;height:38px}.ticker h3{font-size:20px}}
+
+.sv2-panel{margin-top:16px;padding:clamp(18px,2vw,32px);display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start;border:1px solid #286178;border-radius:10px;background:linear-gradient(110deg,#0b2735,#07151f 75%)}
+.sv2-panel h3{display:flex;align-items:center;gap:12px;font:700 clamp(23px,1.8vw,32px) Chakra,sans-serif;margin:0}
+.sv2-panel h3 svg{color:var(--cyan);width:1em;height:1em}
+.sv2-panel h3 em{font:700 13px monospace;letter-spacing:.06em;border:1px solid #3e8392;border-radius:5px;padding:3px 7px;color:var(--cyan)}
+.sv2-about p,.sv2-about ol{font-size:16px;line-height:1.55;color:#bad0df;margin:12px 0 0}
+.sv2-about ol{padding-left:1.35em;font-weight:400}.sv2-about li{padding:4px}.sv2-about li::marker{color:var(--cyan)}
+.sv2-picker{align-self:center;min-width:0}.sv2-picker[hidden],.sv2-modes button[hidden]{display:none}
+.sv2-modes,.sv2-coins{display:flex;flex-wrap:wrap;gap:8px}
+.sv2-modes{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.sv2-modes button,.sv2-coins a{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;font:700 14px Chakra,sans-serif;border:1px solid var(--line);border-radius:6px;background:#06111a;color:var(--accent,#cfdeea)}
+.sv2-modes button[aria-pressed=true],.sv2-modes button:hover,.sv2-coins a:hover{background:color-mix(in srgb,currentColor 12%,#05151e);border-color:currentColor}
+.sv2-modes button{color:var(--cyan)}.sv2-modes [data-sv2=SOLO]{color:#39ecc2}.sv2-modes [data-sv2=TIDES]{color:#55c6ff}.sv2-modes [data-sv2=SURGE]{color:#ffb94b}.sv2-modes [data-sv2=MERGED]{color:#b79aff}
+.sv2-coins img{width:21px;height:21px;object-fit:contain}
+@media(max-width:960px){.sv2-panel{grid-template-columns:1fr;gap:18px}.sv2-modes button,.sv2-coins a{padding:8px 10px}}

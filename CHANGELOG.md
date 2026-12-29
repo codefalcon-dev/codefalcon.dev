@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.7.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.7.0) · 2026-12-29
+
+- Explain Stratum V2 and link directly to supported coin and payout mode combinations from live pool data.
+
 ## [1.6.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.6.0) · 2026-12-29
 
 - Add the Dorkcoin proof-of-stake explorer, live height, price and address lookup.

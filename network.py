@@ -42,6 +42,12 @@ def pools(batch):
                               or (c['mining_mode']=='MERGED' and c.get('parent')==coin))
         if not modes:
             raise ValueError('missing modes')
+        # Auxiliary rows advertise the parent's endpoint, not a standalone pool.
+        sv2 = {c['mining_mode']: [x for x in (c.get('auxiliaries') or []) if x in frames]
+               for c in frame['connections']
+               if c.get('stratum_version') == 'SV2' and c['mining_mode'] in modes
+               and c['mining_mode'] in ('SOLO','TIDES','SURGE','MERGED')
+               and (c['mining_mode'] != 'MERGED' or c.get('parent') == coin)}
         primary = 'SOLO' if 'SOLO' in modes else 'FALCONLINK'
         rate = 0
         for mode in modes:
@@ -53,7 +59,7 @@ def pools(batch):
             rate += speed
         result.append(dict(coin=coin,name=frame['name'],algo=frame['algo'].upper(),
                            syncing=bool(frame.get('syncing')),online=bool(frame.get('online')),
-                           rate=rate,miners=sum(modes.values()),modeMiners=modes))
+                           rate=rate,miners=sum(modes.values()),modeMiners=modes,sv2=sv2))
     return result
 
 

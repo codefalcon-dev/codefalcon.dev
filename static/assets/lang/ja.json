@@ -229,5 +229,10 @@
   "SHA3-256T miner": "SHA3-256T 鉱山",
   "as the password. Multiple miners can share one gateway with different worker names and one payout address per chain.": "をパスワードにします。 複数の鉱業は、従業員の名前とチェーンごとに支払いアドレスを含む1つのゲートウェアを共有することができます。",
   "for the desktop app.": "デスクトップアプリに",
-  "using the public key on the": "公共の鍵を用いて、"
+  "using the public key on the": "公共の鍵を用いて、",
+  "On supported coins, SV2 encrypts mining jobs and shares between your miner and the pool. Your payout mode and 1% fee stay the same.": "対応通貨では、SV2 がマイナーとプールの間でジョブとシェアを暗号化します。支払い方式と手数料 1% は変わりません。",
+  "How to connect with SV2": "SV2 で接続する方法",
+  "Choose a mode, then select a coin. The pool dashboard opens with SV2 selected.": "モードを選択し、一覧の通貨を開きます。プールのダッシュボードで SV2 が選択されます。",
+  "In your miner’s settings, select Stratum V2 and Standard Channels. Copy the SV2 endpoint and authority key from the dashboard. The key lets your miner verify the pool.": "マイナーの設定で Stratum V2 と Standard Channels を選択します。ダッシュボードから SV2 の接続先と認証公開鍵をコピーします。この鍵でマイナーがプールの身元を確認します。",
+  "Enter the payout address and worker name as shown on the dashboard. Start mining and check for accepted shares. If your miner only supports SV1, select SV1 instead.": "表示に従って受取アドレスとワーカー名を入力します。マイニングを開始し、シェアが承認されることを確認します。SV1 のみに対応する場合は SV1 を選択してください。"
 }

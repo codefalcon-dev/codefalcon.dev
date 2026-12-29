@@ -35,9 +35,8 @@ class HomeTest(unittest.TestCase):
         html = self.client.get('/').content.decode()
         for section in ('pool', 'explorers', 'software', 'tangem'):
             self.assertEqual(html.count(f'id="{section}"'), 1)
-            self.assertIn(f'href="#{section}"', html)
-            if section != 'tangem':
-                self.assertTrue((self.app.ROOT / 'static/assets' / f'scene-{section}.svg').is_file())
+            self.assertGreaterEqual(html.count(f'href="#{section}"'), 2)
+            self.assertTrue((self.app.ROOT / 'static/assets' / f'scene-{section}.svg').is_file())
         for project in ('falconlink', 'falconminer'):
             self.assertIn(f'data-tool="{project}"', html)
             self.assertIn(f'href="/{project}/"', html)

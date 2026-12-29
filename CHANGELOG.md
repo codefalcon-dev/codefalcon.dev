@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.2.1](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.2.1) · 2026-12-29
+
+- Added a fourth homepage slide linking to the Tangem partner offer.
+
 ## [1.2.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.2.0) · 2026-12-29
 
 - Explore live mining pools, blockchain explorers and open-source software on one page.

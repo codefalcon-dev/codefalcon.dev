@@ -27,7 +27,7 @@
   <meta name="twitter:image:alt" content="CodeFalcon Signature Explorers — a robotic falcon above a neon city.">
 
   <link rel="preload" href="/assets/chakra-bold.ttf" as="font" crossorigin>
-  <link rel="stylesheet" href="/assets/home.css?v=120b">
+  <link rel="stylesheet" href="/assets/home.css?v=121">
   <script type="module" src="/assets/home-events.js?v=1"></script>
 </head>
 <body>
@@ -46,29 +46,37 @@
       <div class="showcase">
         <article style="--tone:var(--pool)">
           <img class="art" alt="" src="/assets/scene-pool.svg?v=120">
-          <div class="eyebrow">01 / 03 &nbsp; · &nbsp; CodeFalcon</div>
+          <div class="eyebrow">01 / 04 &nbsp; · &nbsp; CodeFalcon</div>
           <h2>Mining <em>pool</em></h2>
           <p>Choose your coin and payout mode. Follow your hashrate, accepted shares and blocks as you mine.</p>
           <a class="cta" href="#pool">Explore the pool <span>↓</span></a>
         </article>
         <article hidden style="--tone:var(--explorers)">
           <img class="art" alt="" src="/assets/scene-explorers.svg?v=120">
-          <div class="eyebrow">02 / 03 &nbsp; · &nbsp; CodeFalcon</div>
+          <div class="eyebrow">02 / 04 &nbsp; · &nbsp; CodeFalcon</div>
           <h2>Signature <em>explorers</em></h2>
           <p>From the latest block to a single output. Trace transactions and check wallet balances across {{ explorers|length }} chains.</p>
           <a class="cta" href="#explorers">Find an explorer <span>↓</span></a>
         </article>
         <article hidden style="--tone:var(--software)">
           <img class="art" alt="" src="/assets/scene-software.svg?v=120">
-          <div class="eyebrow">03 / 03 &nbsp; · &nbsp; CodeFalcon</div>
+          <div class="eyebrow">03 / 04 &nbsp; · &nbsp; CodeFalcon</div>
           <h2>Mining <em>software</em></h2>
           <p>Build blocks with your own node or put your GPU to work with our open-source mining tools.</p>
           <a class="cta" href="#software">Meet the software <span>↓</span></a>
+        </article>
+        <article hidden style="--tone:var(--tangem)">
+          <img class="art" alt="" src="/assets/scene-tangem.svg?v=121">
+          <div class="eyebrow">04 / 04 &nbsp; · &nbsp; Partner offer</div>
+          <h2>Tangem <em>Wallet</em></h2>
+          <p>Looking for a hardware wallet? Explore Tangem and find the CodeFalcon promo code below.</p>
+          <a class="cta" href="#tangem">View offer <span>↓</span></a>
         </article>
         <div class="controls">
           <button aria-label="Show pool" aria-pressed="true"></button>
           <button aria-label="Show explorers" aria-pressed="false"></button>
           <button aria-label="Show software" aria-pressed="false"></button>
+          <button aria-label="Show Tangem" aria-pressed="false"></button>
           <button id="pause" aria-label="Pause slideshow">Ⅱ</button>
         </div>
       </div>

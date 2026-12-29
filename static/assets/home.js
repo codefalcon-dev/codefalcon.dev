@@ -62,40 +62,52 @@ function activeModes(pool) {
 
 const sv2Picker = document.querySelector('.sv2-picker');
 const sv2Modes = [...sv2Picker.querySelectorAll('button')];
+let sv2Coin = 'btc';
 let sv2Mode = 'SOLO';
 
 function renderSV2() {
-  const supports = (pool, mode) => Array.isArray(pool.sv2?.[mode]);
+  const pools = directory.filter(pool => sv2Modes.some(button => Array.isArray(pool.sv2?.[button.dataset.sv2])));
+  sv2Picker.hidden = needsPoolRefresh || !pools.length;
+  if (sv2Picker.hidden) return;
+  const list = sv2Picker.querySelector('.sv2-coins');
+  const key = JSON.stringify(pools.map(p => [p.coin, p.logo]));
+  if (list.dataset.key !== key) {
+    list.dataset.key = key;
+    list.replaceChildren(...pools.map(({coin, logo:cached}) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.coin = coin;
+      button.style.setProperty('--accent', coinColors.get(coin) || 'var(--cyan)');
+      const logo = document.createElement('img');
+      logo.alt = '';
+      setPoolLogo(logo, coin, cached);
+      button.append(logo, coin.toUpperCase());
+      button.onclick = () => {
+        sv2Coin = coin;
+        sv2Mode = 'SOLO';
+        renderSV2();
+      };
+      return button;
+    }));
+  }
+  const selected = pools.find(pool => pool.coin === sv2Coin) || pools[0];
+  sv2Coin = selected.coin;
+  for (const button of list.children) button.setAttribute('aria-pressed', button.dataset.coin === sv2Coin);
   const options = sv2Modes.filter(button => {
-    button.hidden = !directory.some(pool => supports(pool, button.dataset.sv2));
+    button.hidden = !Array.isArray(selected.sv2[button.dataset.sv2]);
     return !button.hidden;
   });
-  sv2Picker.hidden = needsPoolRefresh || !options.length;
-  if (sv2Picker.hidden) return;
   if (!options.some(b => b.dataset.sv2 === sv2Mode)) sv2Mode = options[0].dataset.sv2;
-  for (const button of options) button.setAttribute('aria-pressed', button.dataset.sv2 === sv2Mode);
-  const list = sv2Picker.querySelector('.sv2-coins');
-  const rows = directory.filter(pool => supports(pool, sv2Mode));
-  const key = JSON.stringify([sv2Mode, rows.map(p => [p.coin, p.logo, p.sv2[sv2Mode]])]);
-  if (list.dataset.key === key) return;
-  list.dataset.key = key;
-  list.replaceChildren(...rows.map(pool => {
-    const link = document.createElement('a');
-    const url = new URL(poolLink.href);
-    url.searchParams.set('coin', pool.coin);
-    url.searchParams.set('mode', sv2Mode.toLowerCase());
-    url.searchParams.set('protocol', 'sv2');
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.dataset.destination = 'pool';
-    link.style.setProperty('--accent', coinColors.get(pool.coin) || 'var(--cyan)');
-    const logo = document.createElement('img');
-    logo.alt = '';
-    setPoolLogo(logo, pool.coin, pool.logo);
-    link.append(logo, [pool.coin, ...pool.sv2[sv2Mode]].join(' + ').toUpperCase() + ' ↗');
-    return link;
-  }));
+  for (const button of sv2Modes) button.setAttribute('aria-pressed', button.dataset.sv2 === sv2Mode);
+  const url = new URL(poolLink.href);
+  url.searchParams.set('coin', sv2Coin);
+  url.searchParams.set('mode', sv2Mode.toLowerCase());
+  url.searchParams.set('protocol', 'sv2');
+  document.querySelector('#sv2-open').href = url;
+  const pair = [sv2Coin, ...selected.sv2[sv2Mode]].join(' + ').toUpperCase();
+  const summary = document.querySelector('#sv2-selected');
+  const text = pair + ' · ' + modeName(sv2Mode);
+  if (summary.textContent !== text) summary.textContent = text;
 }
 for (const button of sv2Modes) button.addEventListener('click', () => {
   sv2Mode = button.dataset.sv2;

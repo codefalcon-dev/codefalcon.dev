@@ -135,6 +135,8 @@ class HomeTest(unittest.TestCase):
         html=self.client.get('/').content.decode()
         self.assertIn('How to connect with SV2',html)
         self.assertIn('Standard Channels',html)
+        self.assertLess(html.index('sv2-coin-label'),html.index('sv2-mode-label'))
+        self.assertLess(html.index('sv2-mode-label'),html.index('id="sv2-open"'))
 
     def test_pool_modes(self):
         frame=dict(coin='btc',name='Bitcoin',algo='SHA256D',now=time.time(),miners=2,rate=7,

@@ -27,10 +27,10 @@
   <meta name="twitter:image:alt" content="CodeFalcon Signature Explorers — a robotic falcon above a neon city.">
 
   <link rel="preload" href="/assets/chakra-bold.ttf" as="font" crossorigin>
-  <link rel="stylesheet" href="/assets/home.css?v=171">
+  <link rel="stylesheet" href="/assets/home.css?v=172">
   <script type="module" src="/assets/home-events.js?v=1"></script>
   <link rel="stylesheet" href="/assets/language.css?v=151">
-  <script defer src="/assets/language.js?v=171"></script>
+  <script defer src="/assets/language.js?v=172"></script>
 </head>
 <body>
   <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol></svg>
@@ -133,20 +133,23 @@
           <details class="payout-note">
             <summary>How to connect with SV2</summary>
             <ol>
-              <li>Choose a mode, then select a coin. The pool dashboard opens with SV2 selected.</li>
+              <li>Choose a coin, select a mining mode, then choose SV2 next to the Stratum address on the pool dashboard.</li>
               <li>In your miner’s settings, select Stratum V2 and Standard Channels. Copy the SV2 endpoint and authority key from the dashboard. The key lets your miner verify the pool.</li>
               <li>Enter the payout address and worker name as shown on the dashboard. Start mining and check for accepted shares. If your miner only supports SV1, select SV1 instead.</li>
             </ol>
           </details>
         </div>
         <div class="sv2-picker" hidden>
-          <div class="sv2-modes" role="group" aria-label="Mining modes">
+          <div class="sv2-step"><b>01</b><span id="sv2-coin-label">Choose a coin</span></div>
+          <div class="sv2-coins" role="group" aria-labelledby="sv2-coin-label" translate="no"></div>
+          <div class="sv2-step"><b>02</b><span id="sv2-mode-label">Mining modes</span></div>
+          <div class="sv2-modes" role="group" aria-labelledby="sv2-mode-label">
             <button data-sv2="SOLO" aria-pressed="true">SOLO</button>
             <button data-sv2="TIDES" aria-pressed="false">TIDES</button>
             <button data-sv2="SURGE" aria-pressed="false">Surge</button>
             <button data-sv2="MERGED" aria-pressed="false">Merged mining</button>
           </div>
-          <div class="sv2-coins" aria-live="polite" translate="no"></div>
+          <div class="sv2-launch"><div class="sv2-step"><b>03</b><strong id="sv2-selected" aria-live="polite" translate="no"></strong></div><a class="cta" data-destination="pool" target="_blank" rel="noopener noreferrer" id="sv2-open"><span>Open SV2</span> ↗</a></div>
         </div>
       </div>
       <div id="pool-coins"><div class="eyebrow">Live pool data</div><h3 data-heading="Choose a coin">Choose a <em>coin</em></h3></div>
@@ -265,6 +268,6 @@
     <p>I self-host all CodeFalcon services on my own servers. A 10 Gbit/s dark fiber connection links them to the internet through Cisco routers, switches and a Cisco firewall.</p>
     <aside><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 2 21h20Z M12 10v4m0 3v.2"/></svg><span>Downtime can happen. <b>Always configure a backup pool on every miner.</b></span></aside>
   </dialog>
-  <script type="module" src="/assets/home.js?v=170"></script>
+  <script type="module" src="/assets/home.js?v=172"></script>
 </body>
 </html>

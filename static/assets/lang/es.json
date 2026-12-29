@@ -232,7 +232,8 @@
   "using the public key on the": "Utilizando la clave pública en el",
   "On supported coins, SV2 encrypts mining jobs and shares between your miner and the pool. Your payout mode and 1% fee stay the same.": "En las monedas compatibles, SV2 cifra los trabajos y las participaciones entre tu minero y el pool. No cambian el modo de pago ni la comisión del 1%.",
   "How to connect with SV2": "Cómo conectarse con SV2",
-  "Choose a mode, then select a coin. The pool dashboard opens with SV2 selected.": "Elige un modo y abre una moneda de la lista. El panel del pool se abrirá con SV2 seleccionado.",
   "In your miner’s settings, select Stratum V2 and Standard Channels. Copy the SV2 endpoint and authority key from the dashboard. The key lets your miner verify the pool.": "Selecciona Stratum V2 y Standard Channels en el minero. Copia del panel la dirección SV2 y la clave de autoridad. Con esta clave el minero verifica la identidad del pool.",
-  "Enter the payout address and worker name as shown on the dashboard. Start mining and check for accepted shares. If your miner only supports SV1, select SV1 instead.": "Introduce la dirección de pago y el nombre del trabajador según el panel. Inicia la minería y comprueba las participaciones aceptadas. Si tu minero solo admite SV1, selecciona SV1."
+  "Enter the payout address and worker name as shown on the dashboard. Start mining and check for accepted shares. If your miner only supports SV1, select SV1 instead.": "Introduce la dirección de pago y el nombre del trabajador según el panel. Inicia la minería y comprueba las participaciones aceptadas. Si tu minero solo admite SV1, selecciona SV1.",
+  "Choose a coin, select a mining mode, then choose SV2 next to the Stratum address on the pool dashboard.": "Elige una moneda, selecciona un modo de minería y después elige SV2 junto a la dirección Stratum en el panel del pool.",
+  "Open SV2": "Abrir SV2"
 }

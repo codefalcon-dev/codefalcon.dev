@@ -31,6 +31,15 @@ class HomeTest(unittest.TestCase):
         self.assertIn('v'+self.app.VERSION,self.client.get('/').content.decode())
         self.assertIn('['+self.app.VERSION+']',(self.app.ROOT/'CHANGELOG.md').read_text())
 
+    def test_friends(self):
+        html = self.client.get('/').content.decode()
+        for domain in ('bc3pool.org', 'crypto-eire.com'):
+            self.assertIn('https://' + domain + '/', html)
+        self.assertEqual(network.friend_summary('eire', [{'coin':'knots'}, {'coin':'BTC'}])['coins'], ['XBT','BTC'])
+        self.assertEqual(network.friend_summary('bc3pool', {'total':{'hashrate':{'5m':1337}, 'miners':0}}), {'miners':0,'rate':1337})
+        with self.assertRaises(ValueError):
+            network.friend_summary('eire', [{'coin':'<script>'}])
+
     def test_pool_guide(self):
         html = self.client.get('/').content.decode().split('id="pool"', 1)[1].split('</section>', 1)[0]
         for mode in ('SOLO', 'TIDES', 'SURGE', 'MERGED', 'FALCONLINK', 'FALCONLINK-SURGE'):

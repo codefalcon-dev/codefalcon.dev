@@ -21,8 +21,8 @@ function preview(coin) {
     : merge.checked ? 'Use a separate synced ESF node and payout address. ESF follows the primary payout mode.' : optional;
   document.querySelector('#nodes').textContent = chains.join(' + ') + (merge.checked ? ' nodes' : ' node');
   document.querySelector('#template').textContent = merge.checked
-    ? 'FalconLink builds both templates locally. Your miner stays on ' + coin + ' and its work also secures ESF.'
-    : 'FalconLink builds a block template from your synced ' + coin + ' node and sends work to your miner.';
+    ? 'Your nodes build both block templates locally. Your miner stays on ' + coin + ' and its work also secures ESF.'
+    : 'Your ' + coin + ' node builds the block template. FalconLink sends work to your miner.';
   document.querySelector('#ports').textContent = chains.map(c => c + ' :' + (surge.checked ? surgePorts[c] : ports[c])).join('  +  ');
   dashboard.href = 'https://pool.codefalcon.dev/?coin=' + coin.toLowerCase() + '&mode=falconlink' + (surge.checked ? '-surge' : '') + '#dashboard';
   dashboard.textContent = 'Open ' + coin + ' dashboard →';

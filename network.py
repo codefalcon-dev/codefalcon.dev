@@ -57,6 +57,39 @@ def pools(selected, batch):
     return result
 
 
+FRIENDS = {'bc3pool':'https://bc3pool.org/api/pool.json', 'eire':'https://crypto-eire.com/api/pools'}
+
+
+def friend_summary(key, data):
+    if key == 'bc3pool':
+        total = data['total']
+        rate, miners = total['hashrate']['5m'], total['miners']
+        if not (isinstance(miners, int) and miners >= 0 and math.isfinite(rate) and rate >= 0):
+            raise ValueError('Invalid statistics')
+        return dict(rate=rate, miners=miners)
+    coins = []
+    for row in data:
+        ticker = row['coin'].upper()
+        if not re.fullmatch('[A-Z0-9]{1,12}', ticker):
+            raise ValueError('Invalid ticker')
+        coins.append('XBT' if ticker == 'KNOTS' else ticker)
+    if not 0 < len(coins) <= 100:
+        raise ValueError('Invalid coin count')
+    return dict(coins=list(dict.fromkeys(coins)))
+
+
+def friend_fetch(key):
+    with requests.get(FRIENDS[key], timeout=(2, 3), allow_redirects=False, stream=True) as response:
+        if response.status_code != 200:
+            raise ValueError(response.status_code)
+        body = bytearray()
+        for chunk in response.iter_content(16384):
+            body.extend(chunk)
+            if len(body) > 512000:
+                raise ValueError('Oversized pool response')
+        return friend_summary(key, json.loads(body))
+
+
 def collect():
     tasks = {c:(c,'/stats/' if c in ('FJAR','PEP','XRO','ESF','XBTC') else '/api/stats/') for c in SITES}
     tasks.update({'ready:'+c:(c,'/api/v1/status/') for c in ('DOGE','BTC')})
@@ -67,6 +100,8 @@ def collect():
         old[key] = [now,value]
     with ThreadPoolExecutor(16) as executor:
         pending = {key:executor.submit(get,*args) for key,args in tasks.items()}
+        friends = {key: executor.submit(friend_fetch, key) for key in FRIENDS
+                   if now - old.get('attempt:'+key, [0])[0] >= 300}
         data = {}
         for key,future in pending.items():
             try:
@@ -84,6 +119,12 @@ def collect():
                     data[key] = value
             except Exception as exc:
                 print(key,type(exc).__name__,str(exc)[:80],flush=True)
+        for key, future in friends.items():
+            save('attempt:'+key, True)
+            try:
+                save(key, future.result())
+            except Exception as exc:
+                print(key, type(exc).__name__, flush=True)
     try:
         save('pools',pools(data['home'],data['frames']))
     except (LookupError,ValueError,TypeError) as exc:
@@ -109,7 +150,10 @@ def stats():
                     if v['coin']=='btc' and v['online']:
                         out['btcRate']=v['rate']
             out['pools']=value
-        elif age<=120:
+        elif key in FRIENDS:
+            if age <= 900:
+                out[key] = value
+        elif age<=120 and not key.startswith('attempt:'):
             if key.startswith('price:'):
                 out['prices'][key[6:]]=value
             else:

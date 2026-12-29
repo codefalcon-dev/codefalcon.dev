@@ -152,6 +152,7 @@ async function refreshStats() {
     element.querySelector('.height').textContent = Number.isSafeInteger(height) ? '#' + height.toLocaleString('en-US') : '';
   }
   renderPools(stats.pools, stats.poolsStale, stats.minersOnline);
+  renderFriends(stats);
 }
 renderPools();
 poolStatus.textContent = 'Updating pool statistics…';
@@ -306,4 +307,23 @@ for (const tool of document.querySelectorAll('[data-tool]')) {
   syncRelease();
   setInterval(()=>{if (!document.hidden) syncRelease()}, 3600000);
   document.addEventListener('visibilitychange',()=>{if (!document.hidden) syncRelease()});
+}
+
+function renderFriends({bc3pool, eire}) {
+  if (!document.querySelector("#friends")) return;
+  document.querySelector('#bc3-rate').textContent = bc3pool ? formatRate(bc3pool.rate) : '—';
+  document.querySelector('#bc3-miners').textContent = bc3pool?.miners ?? '—';
+  const coins = eire?.coins ?? [];
+  const stack = document.querySelector('#eire .coin-stack');
+  if (stack.dataset.coins === coins.join(',')) return;
+  stack.dataset.coins = coins.join(',');
+  document.querySelector('#eire-coins').textContent = coins.length ? coins.join(' · ') : 'See pool for current listings';
+  const known = directory.map(pool => pool.coin);
+  stack.replaceChildren(...coins.map(c => c.toLowerCase()).filter(c => known.includes(c)).slice(0,9).map(c => {
+    const img = document.createElement('img');
+    img.src = '/assets/pools/' + c + (['fb','xec','xbt'].includes(c) ? '.png' : '.webp');
+    img.alt = '';
+    img.onerror = () => img.remove();
+    return img;
+  }));
 }

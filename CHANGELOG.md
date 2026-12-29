@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.3.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.3.0) · 2026-12-29
+
+- Meet BC3Pool and Crypto-Éire in Friends, with statistics from their public APIs.
+- Highlighted the 1% CodeFalcon pool fee and how to build your own blocks with FalconLink.
+
 ## [1.2.4](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.2.4) · 2026-12-29
 
 - Expanded the mining guide with payout examples, prize rules and decentralized mining information. Added a shortcut to the live coin directory.

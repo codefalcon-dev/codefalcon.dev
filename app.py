@@ -37,10 +37,14 @@ settings.configure(
 CONTEXT = dict(version=VERSION, explorers=EXPLORERS, btc_address=BTC_SUPPORT_ADDRESS)
 
 
+COIN_LOGOS = ' '.join(sorted(p.name for p in (ROOT/'static/assets/pools').iterdir()
+                             if p.suffix in ('.webp', '.png')))
+
+
 def home(request):
     if request.method == 'POST':
         return HttpResponse(status=303,headers={'Location':request.get_full_path(),'Cache-Control':'no-store'})
-    return render(request,'index.html',CONTEXT)
+    return render(request,'index.html',{**CONTEXT, 'coin_logos':COIN_LOGOS})
 
 
 @require_safe

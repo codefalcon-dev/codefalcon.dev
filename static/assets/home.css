@@ -386,7 +386,12 @@ footer{gap:22px;min-height:92px;padding-block:20px;flex-wrap:wrap;font:13px Chak
 .friend-grid article{display:flex;flex-direction:column;align-items:start;padding:clamp(20px,2.5vw,46px);border:1px solid color-mix(in srgb,var(--tone) 32%,#102231);border-radius:14px;background:radial-gradient(ellipse at 0 0,color-mix(in srgb,var(--tone) 11%,transparent),transparent 65%),#091520}
 .coin-stack{display:flex;min-height:44px;margin-bottom:22px}
 .coin-stack img{width:clamp(30px,3vw,44px);aspect-ratio:1;align-self:center;border:2px solid #091520;border-radius:50%;background:#091520}
-.coin-stack img+img{margin-left:-10px}
+#eire .coin-stack{width:100%;flex-wrap:wrap;align-items:center;row-gap:4px}
+#eire .coin-stack span{display:grid;place-items:center;width:clamp(28px,9%,44px);aspect-ratio:1;border-radius:50%;background:#123040;color:#89f4d4;box-shadow:inset 0 0 0 2px #091520;font:bold 10px monospace;overflow:hidden}
+#eire .coin-stack span+span{margin-left:clamp(-10px,-2%,-7px)}
+#eire .coin-stack span:hover{z-index:1}
+#eire .coin-stack img{width:100%}
+@media(max-width:400px){#eire .coin-stack span{width:9.5%;font-size:8px}#eire .coin-stack{min-height:30px}}
 .friend-grid p{margin-bottom:28px}
 .friend-data{width:100%;margin-top:auto;display:flex;gap:24px;border-block:1px solid var(--line);padding:16px 0;color:#b5c9d9;font:700 14px/1.5 Chakra,sans-serif}
 .friend-data b{display:block;color:var(--tone);font:700 16px/1.6 monospace}

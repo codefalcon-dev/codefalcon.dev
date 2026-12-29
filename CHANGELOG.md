@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.3.2](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.3.2) · 2026-12-29
+
+- Show all Crypto-Éire coins in order, including KV5 and BC2 logos from Crypto-Éire and a ticker fallback for missing artwork.
+
 ## [1.3.1](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.3.1) · 2026-12-29
 
 - Shortened the Friends heading to match the navigation.

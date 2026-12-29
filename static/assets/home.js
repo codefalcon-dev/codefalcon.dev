@@ -318,12 +318,17 @@ function renderFriends({bc3pool, eire}) {
   if (stack.dataset.coins === coins.join(',')) return;
   stack.dataset.coins = coins.join(',');
   document.querySelector('#eire-coins').textContent = coins.length ? coins.join(' · ') : 'See pool for current listings';
-  const known = directory.map(pool => pool.coin);
-  stack.replaceChildren(...coins.map(c => c.toLowerCase()).filter(c => known.includes(c)).slice(0,9).map(c => {
+  const logos = (stack.dataset.logos || '').split(' ');
+  stack.replaceChildren(...coins.map(ticker => {
+    const badge = document.createElement('span');
+    badge.title = ticker;
+    badge.textContent = ticker;
+    const file = logos.find(name => name.split('.')[0] === ticker.toLowerCase());
+    if (!file) return badge;
     const img = document.createElement('img');
-    img.src = '/assets/pools/' + c + (['fb','xec','xbt'].includes(c) ? '.png' : '.webp');
     img.alt = '';
-    img.onerror = () => img.remove();
-    return img;
+    img.onload = () => badge.replaceChildren(img);
+    img.src = '/assets/pools/' + file;
+    return badge;
   }));
 }

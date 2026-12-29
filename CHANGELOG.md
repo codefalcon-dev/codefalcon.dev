@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.3.1](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.3.1) · 2026-12-29
+
+- Shortened the Friends heading to match the navigation.
+
 ## [1.3.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.3.0) · 2026-12-29
 
 - Meet BC3Pool and Crypto-Éire in Friends, with statistics from their public APIs.

@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.2.2](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.2.2) · 2026-12-29
+
+- Pool cards now use network colors, activity indicators and mining mode badges.
+- The support dialog now features Bitcoin only, a scannable address, and a short introduction to CodeFalcon’s self-hosted infrastructure.
+
 ## [1.2.1](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.2.1) · 2026-12-29
 
 - Added a fourth homepage slide linking to the Tangem partner offer.

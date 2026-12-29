@@ -11,4 +11,4 @@ EXPLORERS = [
     ('Bitcoin III', 'BC3', 'bc3-explorer', 'https://bc3explorer.com/', '#ff982b'),
     ('Bitcoin Cash II', 'BCH2', 'bch2-explorer', 'https://bch2explorer.com/', '#22dbad'),
 ]
-DONATIONS = {'PEP': 'PoLqM6VNMaabM9Foe5P9kZH2aVbQfePfBd', 'DOGE': 'DE29RDHjDceWL17qmQUwNUr5kaRaYqUeD9', 'BTC': 'bc1qscdvfc378a959vyzgunj30yv69svz864h66nez'}
+BTC_SUPPORT_ADDRESS = 'bc1qscdvfc378a959vyzgunj30yv69svz864h66nez'

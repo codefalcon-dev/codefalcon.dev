@@ -38,6 +38,13 @@ let directory = [
 ].map(([coin, name, algo]) => ({coin, name, algo}));
 let needsPoolRefresh = true;
 let refreshing = false;
+const coinColors = new Map([...readouts].map(el => [
+  el.dataset.network.toLowerCase(), el.closest('.card').style.getPropertyValue('--accent')
+]));
+for (const [ticker,color] of Object.entries({
+  dgb:'#51aaff',xec:'#55cfff',fb:'#ffad35',frio:'#68e3c7',ltc:'#94bbff',xbt:'#ffa42b'
+})) coinColors.set(ticker,color);
+
 function setPoolLogo(logo, coin) {
   logo.onerror = () => {
     // Newly listed pools may not have a local thumbnail yet.
@@ -79,15 +86,15 @@ function renderPools(pools, stale = false, minersOnline = null) {
       const link = document.createElement('a');
       const url = new URL(poolLink.href);
       url.searchParams.set('coin', coin);
+      link.style.setProperty('--accent',coinColors.get(coin) || 'var(--cyan)');
       link.href = url;
       link.target = '_blank';
       link.dataset.destination = 'pool';
       link.rel = 'noopener noreferrer';
       link.innerHTML = `
         <span class="pool-head"><img alt=""><span><b></b><small></small></span>
-          <svg aria-hidden="true"><use href="#arrow"/></svg>
         </span>
-        <span class="pool-algo"></span>
+        <span class="pool-algo"><span class="algorithm"></span><span class="modes"></span><svg aria-hidden="true"><use href="#arrow"/></svg></span>
         <span class="pool-metrics"><strong></strong><span></span></span>`;
       const logo = link.querySelector('img');
       setPoolLogo(logo, coin);
@@ -109,9 +116,14 @@ function renderPools(pools, stale = false, minersOnline = null) {
     if (mode) url.searchParams.set('mode', mode.toLowerCase());
     else url.searchParams.delete('mode');
     link.href = url;
-    const detail = modes.map(key => modeName(key) + (modes.length > 1 ? ' ' + pool.modeMiners[key] : ''));
-    if (!modes.length && pool.modeMiners?.FALCONLINK !== undefined) detail.push('FalconLink');
-    link.querySelector('.pool-algo').textContent = [algo, ...detail].join(' · ');
+    link.querySelector('.algorithm').textContent = algo;
+    const badges = modes.length ? modes : pool.modeMiners?.FALCONLINK !== undefined ? ['FALCONLINK'] : [];
+    link.querySelector('.modes').replaceChildren(...badges.map(key => {
+      const badge = document.createElement('span');
+      badge.dataset.mode = key;
+      badge.textContent = modeName(key) + (modes.length>1 ? ' '+pool.modeMiners[key] : '');
+      return badge;
+    }));
     link.querySelector('.pool-metrics').hidden = needsPoolRefresh;
     link.querySelector('strong').textContent = poolHashrate(pool);
     link.querySelector('.pool-metrics span').textContent = !needsPoolRefresh && online && Number.isInteger(miners)
@@ -159,16 +171,7 @@ async function loadDonationBalance(row, signal) {
   output.removeAttribute('data-error');
   output.textContent = 'Checking balance…';
   try {
-    let amount;
-    if (ticker === 'PEP') {
-      const response = await fetch('https://pepecoinexplorer.com/api/v1/balance/' + address + '/', {
-        signal, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer'
-      });
-      if (!response.ok) throw new Error();
-      amount = (await response.text()).trim();
-    } else {
-      amount = await confirmedBalance(ticker, address, signal);
-    }
+    const amount = await confirmedBalance(ticker, address, signal);
     if (!/^\d+(?:\.\d{1,8})?$/.test(amount)) throw new Error();
     const [integer, decimals = ''] = amount.split('.');
     const units = BigInt(integer + decimals.padEnd(8, '0'));
@@ -207,10 +210,10 @@ dialog.onclose = () => {
 };
 for (const button of dialog.querySelectorAll('.address button')) {
   button.onclick = async () => {
-    const address = button.previousElementSibling;
+    const address = dialog.querySelector('code');
     try {
       await navigator.clipboard.writeText(address.textContent);
-      feedback.textContent = address.previousElementSibling.textContent + ' address copied.';
+      feedback.textContent = 'BTC address copied.';
     } catch {
       getSelection().selectAllChildren(address);
       feedback.textContent = 'Address selected. Copy it manually.';

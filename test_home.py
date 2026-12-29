@@ -43,6 +43,14 @@ class HomeTest(unittest.TestCase):
         self.assertEqual(html.count('data-destination="explorer:'), len(self.app.EXPLORERS))
         self.assertNotIn('pool-dialog', html)
 
+    def test_support(self):
+        modal = self.client.get("/").content.decode().split('id="donate-dialog"')[1].split("</dialog>")[0]
+        addr = self.app.BTC_SUPPORT_ADDRESS
+        self.assertIn(f"<code>{addr}</code>", modal)
+        self.assertEqual(modal.count("<code>"), 1)
+        self.assertTrue((self.app.ROOT / "static/assets" / f"support-{addr}.svg").exists())
+        self.assertIn("backup pool", modal)
+
     def test_retired_countdown(self):
         for url in ("/bch2.php", "/bch2_api.php"):
             self.assertEqual(self.client.get(url).status_code, 404)

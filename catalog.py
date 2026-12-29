@@ -10,5 +10,6 @@ EXPLORERS = [
     ('Auroracoin', 'AUR', 'auroracoin', 'https://aurexplorer.com/', '#42dfc4'),
     ('Bitcoin III', 'BC3', 'bc3-explorer', 'https://bc3explorer.com/', '#ff982b'),
     ('Bitcoin Cash II', 'BCH2', 'bch2-explorer', 'https://bch2explorer.com/', '#22dbad'),
+    ('Dorkcoin', 'DORK', 'dork', 'https://dorkexplorer.com/', '#ffda36'),
 ]
 BTC_SUPPORT_ADDRESS = 'bc1qscdvfc378a959vyzgunj30yv69svz864h66nez'

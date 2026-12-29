@@ -83,7 +83,7 @@ def friend_fetch(key, previous):
 
 
 def collect():
-    tasks = {c:(c,'/stats/' if c in ('FJAR','PEP','XRO','ESF','XBTC') else '/api/stats/') for c in SITES}
+    tasks = {c:(c,'/stats/' if c in ('FJAR','PEP','XRO','ESF','XBTC','DORK') else '/api/stats/') for c in SITES}
     tasks.update({'ready:'+c:(c,'/api/v1/status/') for c in ('DOGE','BTC')})
     # Empty selection includes every published frame, even when BTC is disabled.
     tasks['frames'] = ('pool','/stats/?page=frames&coin=&history=0')

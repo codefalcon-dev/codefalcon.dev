@@ -4,7 +4,7 @@ import {confirmedBalance} from './confirmed-balance.js?v=2';
 import {base58check, bech32, bech32m, decodeCashAddressFormat, encodeCashAddressFormat} from './address-codecs.js?v=2';
 
 const versions = new Map([
-  [0, 'legacy'], [5, 'legacy'], [56, 'PEP'], [22, 'doge-script'], [30, 'DOGE'],
+  [0, 'legacy'], [5, 'legacy'], [56, 'PEP'], [22, 'doge-script'], [30, 'DOGE'], [31, 'DORK'],
   [23, 'AUR'], [76, 'XRO'], [75, 'XRO'], [51, 'ESF'], [50, 'ESF']
 ]);
 
@@ -59,7 +59,7 @@ async function showBalance(network, address, output, request) {
     if (network === 'BTC' || network === 'DOGE') {
       amount = await confirmedBalance(network, address, signal);
     } else {
-      const proxy = ['XBTC', 'BCH', 'AUR', 'BC3', 'BCH2'].includes(network);
+      const proxy = ['XBTC', 'BCH', 'AUR', 'BC3', 'BCH2', 'DORK'].includes(network);
       const url = proxy ? '/api/balance/' : new URL('/api/v1/balance/' + address + '/', card.href);
       const response = await fetch(url, {
         method: proxy ? 'POST' : 'GET',
@@ -84,6 +84,7 @@ async function showBalance(network, address, output, request) {
 }
 
 function candidates([kind, address]) {
+  if (kind === 'DOGE') return [['DOGE', address], ['DORK', address]];
   if (kind === 'doge-script') return [['DOGE', address], ['PEP', address]];
   if (kind === 'segwit') return [['BTC', address], ['XBTC', address], ['BC3', address]];
   if (kind !== 'legacy') return [[kind, address]];

@@ -75,6 +75,7 @@ PATTERNS = {
     'BCH': r'bitcoincash:[ac-hj-np-z02-9]{42,112}',
     'AUR': r'aur1[ac-hj-np-z02-9]{11,86}|[A3][1-9A-HJ-NP-Za-km-z]{25,34}',
     'DOGE': r'[DA9][1-9A-HJ-NP-Za-km-z]{25,34}',
+    'DORK': r'[D-E][1-9A-HJ-NP-Za-km-z]{25,34}',
     **dict.fromkeys(('BTC','BC3','XBTC'),r'bc1[ac-hj-np-z02-9]{11,87}'),
 }
 
@@ -84,7 +85,7 @@ PATTERNS = {
 def balance(request):
     coin = request.POST.get('network','XBTC')
     address = request.POST.get('address','')
-    legacy = coin not in ('DOGE','AUR','BCH2') and re.fullmatch('[13][1-9A-HJ-NP-Za-km-z]{25,34}',address)
+    legacy = coin not in ('DOGE','AUR','BCH2','DORK') and re.fullmatch('[13][1-9A-HJ-NP-Za-km-z]{25,34}',address)
     if coin not in PATTERNS or not (legacy or re.fullmatch(PATTERNS[coin],address)):
         return HttpResponse(status=400)
     confirmed = coin in ('BTC','DOGE')

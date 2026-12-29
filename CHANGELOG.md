@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.6.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.6.0) · 2026-12-29
+
+- Add the Dorkcoin proof-of-stake explorer, live height, price and address lookup.
+
 ## [1.5.1](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.5.1) · 2026-12-29
 
 - Match the ten languages, order and compact menu used by the pool.

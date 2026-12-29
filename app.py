@@ -34,8 +34,7 @@ settings.configure(
     MIDDLEWARE=['django.middleware.security.SecurityMiddleware','django.middleware.common.CommonMiddleware'],
     DATA_UPLOAD_MAX_MEMORY_SIZE=4096, DATA_UPLOAD_MAX_NUMBER_FIELDS=8,
 )
-CONTEXT = dict(version=VERSION, explorers=EXPLORERS, donations=DONATIONS,
-               waves=[(25+i*4,72+i*3,100-i*3,52+i*5,53+i*3,84-i*4) for i in range(18)])
+CONTEXT = dict(version=VERSION, explorers=EXPLORERS, donations=DONATIONS)
 
 
 def home(request):

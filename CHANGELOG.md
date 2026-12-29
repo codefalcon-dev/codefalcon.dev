@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.2.0) · 2026-12-29
+
+- Explore live mining pools, blockchain explorers and open-source software on one page.
+- Find the Tangem partner offer in its own section and support the site from the top bar.
+- Bitcoin, Dogecoin and Pepecoin balances use ₿, Ð and Ᵽ.
+- Added featured slides, software previews and versioned downloads from the GitHub cache.
+
 ## [1.1.2](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.1.2) · 2026-12-29
 
 - Bitcoin balances now use the ₿ symbol in address search and donation details.

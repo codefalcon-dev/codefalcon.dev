@@ -2,9 +2,9 @@
 
 <img src="static/assets/products/codefalcon.png" width="68" alt="CodeFalcon">
 
-# CodeFalcon · Signature Explorers
+# CodeFalcon · Pool, Explorers & Software
 
-**One search across 11 block explorers. Two open-source mining tools.**
+**Live pool statistics, a single search across 11 block explorers and two open-source mining tools.**
 
 [![Website](https://img.shields.io/badge/codefalcon.dev-Visit_site-4df2ff?style=flat-square)](https://codefalcon.dev/)
 [![Version](https://img.shields.io/github/v/tag/codefalcon-dev/codefalcon.dev?label=version&color=54e8b5&style=flat-square)](CHANGELOG.md)
@@ -12,15 +12,15 @@
 ![Python](https://img.shields.io/badge/Python-3.12-5bcaff?style=flat-square)
 ![Django](https://img.shields.io/badge/Django-5.2-54e8b5?style=flat-square)
 
-[**Explorers**](https://codefalcon.dev/) · [**FalconLink**](https://codefalcon.dev/falconlink/) · [**FalconMiner**](https://codefalcon.dev/falconminer/) · [**Mining pool**](https://pool.codefalcon.dev/) · [**Changelog**](CHANGELOG.md)
+[**Pool**](https://codefalcon.dev/#pool) · [**Explorers**](https://codefalcon.dev/#explorers) · [**Software**](https://codefalcon.dev/#software) · [**Tangem**](https://codefalcon.dev/#tangem) · [**FalconLink**](https://codefalcon.dev/falconlink/) · [**FalconMiner**](https://codefalcon.dev/falconminer/) · [**Mining pool**](https://pool.codefalcon.dev/) · [**Changelog**](CHANGELOG.md)
 
-[![CodeFalcon homepage with wallet search, explorer cards and pool statistics](docs/homepage.jpg)](https://codefalcon.dev/)
+[![CodeFalcon homepage with the mining pool slide](docs/homepage.jpg)](https://codefalcon.dev/)
 
 </div>
 
 ## Find an address
 
-Paste a **public wallet address** into the search box. The browser checks its format and identifies compatible networks. Some networks share address formats, so a single address can produce several matches. Choose a result to open it in the corresponding explorer.
+Open **Explorers** and paste a **public wallet address** into the search box. The browser checks its format and identifies compatible networks. Some networks share address formats, so a single address can produce several matches. Choose a result to open it in the corresponding explorer.
 
 Balances come from explorer APIs. Some requests go directly from the browser, others through a read-only Django endpoint. BTC and DOGE may use fallback providers when an index is unavailable. Never enter a seed phrase or private key.
 

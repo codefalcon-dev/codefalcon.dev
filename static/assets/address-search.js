@@ -1,3 +1,4 @@
+import {displayBalance} from './amount.js?v=120';
 import {countDestination} from './home-events.js?v=1';
 import {confirmedBalance} from './confirmed-balance.js?v=2';
 import {base58check, bech32, bech32m, decodeCashAddressFormat, encodeCashAddressFormat} from './address-codecs.js?v=2';
@@ -75,7 +76,7 @@ async function showBalance(network, address, output, request) {
     const [whole, fraction = ''] = amount.split('.');
     const decimals = fraction.replace(/0+$/, '');
     const formatted = BigInt(whole).toLocaleString('en-US') + (decimals ? '.' + decimals : '');
-    output.textContent = (single ? 'Balance: ' : '') + (network === 'BTC' ? '₿' + formatted : formatted + ' ' + network);
+    output.textContent = (single ? 'Balance: ' : '') + displayBalance(network, formatted);
     output.classList.remove('pending');
   } catch {
     if (lookup === request) output.textContent = 'Balance unavailable';

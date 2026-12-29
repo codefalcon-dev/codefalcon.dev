@@ -31,6 +31,19 @@ class HomeTest(unittest.TestCase):
         self.assertIn('v'+self.app.VERSION,self.client.get('/').content.decode())
         self.assertIn('['+self.app.VERSION+']',(self.app.ROOT/'CHANGELOG.md').read_text())
 
+    def test_home_sections(self):
+        html = self.client.get('/').content.decode()
+        for section in ('pool', 'explorers', 'software', 'tangem'):
+            self.assertEqual(html.count(f'id="{section}"'), 1)
+            self.assertIn(f'href="#{section}"', html)
+            if section != 'tangem':
+                self.assertTrue((self.app.ROOT / 'static/assets' / f'scene-{section}.svg').is_file())
+        for project in ('falconlink', 'falconminer'):
+            self.assertIn(f'data-tool="{project}"', html)
+            self.assertIn(f'href="/{project}/"', html)
+        self.assertEqual(html.count('data-destination="explorer:'), len(self.app.EXPLORERS))
+        self.assertNotIn('pool-dialog', html)
+
     def test_retired_countdown(self):
         for url in ("/bch2.php", "/bch2_api.php"):
             self.assertEqual(self.client.get(url).status_code, 404)

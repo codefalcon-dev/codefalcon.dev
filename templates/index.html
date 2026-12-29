@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#030910">
-  <title>Signature Explorers — CodeFalcon</title>
-  <meta name="description" content="Explore blocks, transactions and addresses on Bitcoin, Bitcoin Cash, FJARCODE, Bitcoin Knots Cash (XBTC), Dogecoin, Pepecoin, XeroCoin, ElevenSeventyFive, Auroracoin, Bitcoin III and Bitcoin Cash II.">
+  <title>CodeFalcon — Mining Pool, Explorers &amp; Software</title>
+  <meta name="description" content="Explore proof-of-work chains, mine with CodeFalcon Pool and run open-source mining software with FalconLink and FalconMiner.">
   <link rel="canonical" href="https://codefalcon.dev/">
   <link rel="icon" type="image/png" sizes="180x180" href="/assets/cf-neon.png">
   <link rel="apple-touch-icon" href="/assets/cf-neon.png">
@@ -13,423 +13,80 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CodeFalcon">
   <meta property="og:url" content="https://codefalcon.dev/">
-  <meta property="og:title" content="Signature Explorers">
-  <meta property="og:description" content="Explore blocks, transactions and addresses on Bitcoin, Bitcoin Cash, FJARCODE, Bitcoin Knots Cash (XBTC), Dogecoin, Pepecoin, XeroCoin, ElevenSeventyFive, Auroracoin, Bitcoin III and Bitcoin Cash II.">
+  <meta property="og:title" content="CodeFalcon — Mining Pool, Explorers &amp; Software">
+  <meta property="og:description" content="Explore proof-of-work chains, mine with CodeFalcon Pool and run open-source mining software with FalconLink and FalconMiner.">
   <meta property="og:image" content="https://codefalcon.dev/assets/signature-eight.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="CodeFalcon Signature Explorers — a robotic falcon above a neon city.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Signature Explorers — CodeFalcon">
-  <meta name="twitter:description" content="Explore blocks, transactions and addresses on Bitcoin, Bitcoin Cash, FJARCODE, Bitcoin Knots Cash (XBTC), Dogecoin, Pepecoin, XeroCoin, ElevenSeventyFive, Auroracoin, Bitcoin III and Bitcoin Cash II.">
+  <meta name="twitter:title" content="CodeFalcon — Mining Pool, Explorers &amp; Software">
+  <meta name="twitter:description" content="Explore proof-of-work chains, mine with CodeFalcon Pool and run open-source mining software with FalconLink and FalconMiner.">
   <meta name="twitter:image" content="https://codefalcon.dev/assets/signature-eight.jpg">
   <meta name="twitter:image:alt" content="CodeFalcon Signature Explorers — a robotic falcon above a neon city.">
 
   <link rel="preload" href="/assets/chakra-bold.ttf" as="font" crossorigin>
-  <style>
-    @font-face{font-family:Chakra;src:url(/assets/chakra-bold.ttf);font-weight:700;font-display:swap}
-    *{box-sizing:border-box}
-    :root{color-scheme:dark;--cyan:#54f5ff;--edge:5.6vw;--line:#a0daf633}
-    body{margin:0;background:#030810;color:#f4fbff;font:16px Arial,sans-serif;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
-    a,button{color:inherit;text-decoration:none;cursor:pointer}
-    button{background:none;border:none;padding:0;font:inherit}
-    :focus-visible{outline:3px solid white;outline-offset:4px}
-    svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-    header,nav,.brand,nav a,nav button,footer,.label,.launch,.ticker,.clock{display:flex;align-items:center}
-    header,footer{justify-content:space-between;padding:0 var(--edge)}
-    header{height:clamp(74px,9.5vh,104px);border-bottom:1px solid var(--line);background:#040b12}
-    .brand{font:bold clamp(20px,1.8vw,30px) Chakra,sans-serif;letter-spacing:.025em;text-transform:uppercase;gap:12px}
-    .brand::before{
-      content:"";width:1.65em;aspect-ratio:1;
-      background:url(/assets/cf-neon.png) center/contain no-repeat;
-    }
-    .brand span span,.label,.clock svg,nav a:hover{color:var(--cyan)}
-    nav{gap:clamp(10px,1vw,20px);font:bold 15px Chakra,sans-serif}
-    .pool-name{color:white;font:bold 1em Chakra,sans-serif;letter-spacing:.065em;text-transform:uppercase;white-space:nowrap}
-    .pool-name b{color:var(--cyan)}
-    .pool-name em{font:700 .68em Chakra,sans-serif;letter-spacing:.09em;border:1px solid #54f5ff60;border-radius:4px;color:#9efaff;background:#54f5ff0c;padding:.1em .36em;margin-left:.55em;vertical-align:.14em}
-    .pool-identity>img,#pool-title img{filter:drop-shadow(0 0 8px #14f2ff30)}
-    nav .tangem{--tone:#54f5b1}
-    nav button{--tone:var(--cyan)}
-    nav a,nav button{
-      min-height:44px;justify-content:center;gap:10px;padding:0 12px;
-      background:linear-gradient(105deg,color-mix(in srgb,var(--tone) 8%,transparent),transparent);
-      border-bottom:1px solid color-mix(in srgb,var(--tone) 55%,transparent);
-      transition:background-color .2s,border-color .2s;
-    }
-    nav :is(a,button):hover{background-color:color-mix(in srgb,var(--tone) 9%,transparent);border-color:var(--tone)}
-    nav :is(a,button):hover :is(img,svg){filter:drop-shadow(0 0 7px color-mix(in srgb,var(--tone) 55%,transparent))}
-    nav a img{width:1.8em;height:auto}
-    nav a svg{width:16px}
-    nav .tangem img{width:76px}
-    nav svg,nav button b{color:var(--tone)}
-    nav button span{color:#fff;text-transform:uppercase;letter-spacing:.045em;transform:skewX(-10deg);white-space:nowrap;font-size:16px}
-    .divider{width:1px;height:24px;background:#ffffff36;transform:skewX(-22deg)}
-    .offer{background:#09241e;color:#99ffda;border:1px solid #54f5b166;border-radius:4px;font:bold 11px/1.25 monospace;padding:3px 7px;white-space:nowrap}
-    dialog button{border:1px solid #54f5ff80;color:var(--cyan);border-radius:5px;background:#54f5ff09}
-    dialog button:hover{background:#54f5ff20}
-    main{position:relative;isolation:isolate;flex:1;display:flex;flex-direction:column;padding:0 var(--edge)}
-    main:before{content:"";position:absolute;inset:0 0 5%;mask-image:linear-gradient(transparent,#000 38px);z-index:-1;background:
-      linear-gradient(0deg,#030810 1%,transparent 51%),
-      linear-gradient(90deg,#02081299,transparent 65%),
-      url(/assets/falcon-night.webp) 63% top/cover no-repeat}
-    .hero{flex:1;display:flex;flex-direction:column;justify-content:center;padding:3vh 0}
-    .label,.launch,.ticker,footer{font: bold 12px 'Courier New',monospace;text-transform:uppercase;letter-spacing:.14em}
-    .label{gap:15px}
-    .label:before,footer:after{content:"";width:30px;height:13px;transform:skew(-26deg);background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 11px)}
-    h1{font:700 clamp(60px,min(8.25vw,12.5vh),185px)/.91 Chakra,sans-serif;letter-spacing:-.045em;text-transform:uppercase;margin: .23em 0 .21em -.035em}
-    h1 span{display:block;color:var(--cyan);text-shadow:0 0 40px #00d9ff38}
-    #address-search{--accent:var(--cyan);display:flex;align-items:center;position:relative;width:min(47vw,600px);margin-top:clamp(14px,2.5vh,28px);padding:5px 5px 5px 16px;gap:12px;background:#04111cee;border:1px solid #54f5ff66;border-radius:7px;color:var(--accent)}
-    #address-search:focus-within,#address-search.detected{border-color:currentColor;box-shadow:0 0 22px color-mix(in srgb,currentColor 16%,transparent)}
-    .search-icon{display:grid;place-items:center;flex:0 0 20px;height:20px}
-    .search-icon img{position:absolute;width:26px;height:26px;border-radius:50%;box-shadow:0 0 12px color-mix(in srgb,var(--accent) 35%,transparent)}
-    @media(max-width:650px){.search-icon img{width:22px;height:22px}}
-    #address-search.detected .search-icon svg{visibility:hidden}
-    #address-search.detected input{color:var(--accent)}
-    @media(prefers-reduced-motion:no-preference){
-      #address-search.detected::after{
-        content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
-        animation:address-puff .6s ease-out forwards;
-      }
-      @keyframes address-puff{
-        from{box-shadow:0 0 4px currentColor,inset 0 0 10px currentColor;opacity:.7}
-        to{box-shadow:0 0 32px 9px currentColor,inset 0 0 20px currentColor;opacity:0}
-      }
-    }
-    #address-search input{flex:1;min-width:0;border:0;background:none;color:white;font:16px Arial,sans-serif;outline:none;padding:0}
-    #address-search input::placeholder{color:#a5bac8}
-    #address-search button{display:flex;align-items:center;justify-content:center;background:var(--accent);color:#04121e;border-radius:4px;height:40px;padding:0 24px;font:bold 16px Chakra,sans-serif}
-    #address-search button:hover{background:color-mix(in srgb,var(--accent) 78%,white)}
-    #address-feedback,.network-hint{position:absolute;top:calc(100% + 7px);left:0;font:13px/1.2 Arial,sans-serif;color:#ffb5bd;text-shadow:0 1px 3px black}
-    .network-hint{color:#a5bac8;font-size:clamp(12px,1vw,14px)}
-    #address-feedback:not(:empty) ~ .network-hint,#balances:not([hidden]) + .network-hint{display:none}
-    #address-search.detected [role=status]{top:calc(100% + 7px);color:var(--accent);font:600 14px/1.2 monospace}
-    @media(max-width:950px){ #address-search{width:min(100%,480px)}.hero:has([aria-invalid]){padding-bottom:42px}}
-    @media(max-width:650px){ #address-search{gap:8px;padding:4px 4px 4px 10px;margin-top:12px}#address-search button{height:36px;padding:0 14px;font-size:14px}}
-    #address-search{z-index:2}
-    #balances{
-      position:absolute;top:calc(100% + 8px);left:-1px;right:-1px;padding:5px;
-      border:1px solid #54f5ff55;border-radius:9px;background:#07131efc;
-      box-shadow:0 18px 40px #000a;max-height:48dvh;overflow-y:auto;overscroll-behavior:contain;
-    }
-    #balances a{display:flex;align-items:center;gap:10px;padding:12px;border-radius:5px;color:var(--coin);font:bold 15px Chakra,sans-serif}
-    #balances a+a{border-top:1px solid var(--line)}
-    #balances a:is(:hover,:focus-visible){background:color-mix(in srgb,var(--coin) 12%,transparent);outline-offset:-2px}
-    #balances img{width:28px;height:28px;border-radius:50%}
-    #balances .amount{margin-left:auto;font:600 14px monospace;color:white;overflow-wrap:anywhere;text-align:right}
-    #balances .amount.pending{color:#a5bac8;font-weight:400}
-    #balances svg{flex:none;width:16px}
-    @media(max-width:650px){
-      #balances a{gap:6px;padding:10px 6px;font-size:13px}
-      #balances img{width:23px;height:23px}
-      #balances .amount{font-size:12px}
-    }
-    .grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:min(1vw,1.4vh)}
-    @media(min-width:951px){
-      .grid .card{grid-column:span 2}
-      .grid .card:nth-child(4n+1):nth-last-child(3){grid-column:2/span 2}
-    }
-    .card{position:relative;isolation:isolate;overflow:hidden;padding:clamp(12px,1.25vw,32px);border:1px solid #899cb649;border-radius:10px;background:radial-gradient(ellipse at 10% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 76%),#09121df2;transition:transform .2s,border-color .2s}
-    .card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:25px 25px;mask-image:linear-gradient(#000,transparent 82%)}
-    .card:after{content:"";position:absolute;top:0;left:9%;height:2px;width:19%;background:var(--accent);box-shadow:0 0 15px var(--accent)}
-    .card:hover,.card:focus-visible{transform:translateY(-5px);border-color:var(--accent)}
-    .ticker{justify-content:space-between;color:var(--accent)}
-    .readout{text-align:right;line-height:1.1}
-    .price{display:block;font:bold clamp(13px,1vw,17px)/1.2 monospace;letter-spacing:0;color:#f4fbff;margin-top:3px}
-    .height{opacity:.8}
-    .price:empty{display:none}
-    .height{display:block;font:normal 12px/1.25 monospace;letter-spacing:0;color:#bfd2df;margin-top:5px}
-    .height:empty{display:none}
-    @media(min-width:651px) and (max-width:1100px){nav a,nav button{padding:0 8px}nav{gap:8px}}
-    @media(max-width:960px){nav button span{display:none}nav button{padding:0 12px}}
-    @media(max-width:800px){nav a svg{display:none}}
-    @media(max-width:650px){.price{font-size:11px;margin-top:1px}.height{font-size:10px;margin-top:1px}}
-    .ticker img{width:clamp(38px,3.5vw,80px);aspect-ratio:1;border-radius:50%}
-    h2{font:bold 1.44vw/1.2 Chakra,sans-serif;letter-spacing:-.025em;margin:.75em 0}
-    .launch{justify-content:space-between;border-top:1px solid var(--line);padding-top:1.1em;font-size:clamp(11px,.85vw,16px);letter-spacing:.09em;color:#d3dfea}
-    .launch svg{font-size:16px;color:var(--accent)}
-    footer{height:clamp(66px,10vh,120px);color:#91a5b5;font-size:11px;gap:22px}
-    footer .version{color:var(--cyan);text-transform:none;letter-spacing:0;text-decoration:none}
-    footer .version:hover{text-decoration:underline}
-    @media(max-width:390px){footer span{letter-spacing:0}.clock svg{display:none}}
-    footer:before{content:"";height:1px;background:var(--line);flex:1;order:1}
-    footer:after{order:3;height:10px;color:var(--cyan)}
-    .clock{order:2;gap:10px}
-    dialog{background:#091520;color:white;border:1px solid #54f5ff66;border-radius:10px;width:min(680px,94vw);max-width:94vw;padding:28px}
-    dialog::backdrop{background:#010512ca;backdrop-filter:blur(6px)}
-    dialog h2{font-size:24px;margin-top:0}
-    dialog form{float:right}
-    .pool{
-      position:relative;isolation:isolate;overflow:hidden;flex:none;
-      display:grid;grid-template-columns:auto 1fr auto;align-items:center;
-      gap:clamp(16px,3vw,72px);margin:min(1.4vh,1vw) var(--edge) 0;padding:clamp(11px,1.6vh,24px) 1.6vw;
-      background:radial-gradient(ellipse at 8% 115%,#097c9577,transparent 42%),linear-gradient(115deg,#082535f7,#050f1dfc 55%,#063145f7);
-      border:1px solid #43d9ee80;border-radius:10px;box-shadow:inset 0 1px #8efaff21,0 0 25px #00dcff0e;
-      transition:border-color .2s,box-shadow .2s;
-    }
-    .pool:hover,.pool:focus-visible{border-color:var(--cyan);box-shadow:0 0 24px #00eaff26}
-    .terrain{position:absolute;inset:0;width:100%;height:100%;stroke:#31dffb;stroke-width:.85;opacity:.23;z-index:-1;mask-image:linear-gradient(90deg,#000,transparent 45%,#000)}
-    .pool-identity{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 1vw;font-size:clamp(16px,1.38vw,30px)}
-    .pool-identity .pool-name{letter-spacing:.015em;font-size:1.1em}
-    .pool-identity>img{grid-row:span 2;width:2.6em}
-    .pool-coins{display:flex;align-items:center;flex-wrap:nowrap;max-width:21vw}
-    .pool-coins img{min-width:0;width:clamp(18px,1.6vw,32px);aspect-ratio:1;object-fit:contain;border-radius:50%;background:#061824;box-shadow:0 0 0 1px #061824}
-    .pool-coins img+img{margin-left:-.32em}
-    .pool-summary{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(max-content,1fr);font:bold clamp(11px,.84vw,16px) monospace;letter-spacing:.09em;color:#afc8d7;text-transform:uppercase}
-    .pool-summary>span{border-left:1px solid #79ddef38;padding-left:1.6vw}
-    .pool-summary strong{display:block;color:white;font-size:clamp(13px,1.06vw,22px);margin-top:6px;text-transform:none;letter-spacing:0;white-space:nowrap}
-    @media(min-width:951px) and (max-width:1350px){.rate-label small{display:none}}
-    .rate-label{display:flex;align-items:center;gap:.45em;white-space:nowrap}
-    .rate-label img{width:1.45em;aspect-ratio:1;object-fit:contain;border-radius:50%}
-    .rate-label img+img{margin-left:-.8em;box-shadow:0 0 0 1px #061824}
-    .rate-label small{font-size:.83em;letter-spacing:.04em;color:var(--cyan);border:1px solid #54f5ff50;border-radius:3px;padding:.15em .32em;background:#54f5ff0c}
-    .miners strong{color:var(--cyan)}
-    .miners{line-height:1.45;white-space:nowrap}.miners strong{line-height:normal}
-    .miners.active:before{content:"";display:inline-block;width:6px;height:6px;background:#56ffba;box-shadow:0 0 8px #56ffba;border-radius:50%;margin:0 6px 2px 0}
-    .pool-cta{display:flex;align-items:center;gap:.7em;background:var(--cyan);color:#03141e;padding:.75em 1.1em;font:bold clamp(14px,1.05vw,21px) Chakra,sans-serif;border-radius:5px;box-shadow:0 0 20px #2deeff30}
-    .pool:hover .pool-cta{background:#99faff}
-    @media(min-width:951px) and (max-width:1100px){
-      .pool-cta{white-space:nowrap;padding:.7em;gap:.4em;font-size:13px}
-      .pool-summary strong{font-size:12px}
-      .pool-summary{font-size:10px}
-      .pool-identity .pool-coins{max-width:20vw}
-    }
-    @media(max-width:1150px){
-      .pool{gap:14px}
-      .pool-summary>span{padding-left:1vw}
-      .pool-coins{max-width:210px}
-      .pool-identity>img{width:2em}
-    }
-    @media(max-width:950px){
-      .pool{grid-template-columns:1fr auto;padding:14px;margin-top:14px}
-      .pool-summary{grid-column:1/-1;grid-row:2;padding-top:11px;border-top:1px solid var(--line)}
-      .pool-summary>span{padding-left:2vw}
-      .pool-summary>span:first-child{border:none;padding:0}
-      .pool-coins{max-width:100%}
-      .hero{padding-bottom:48px}
-    }
-    @media(max-width:550px){
-      .pool{gap:10px;padding:11px;margin-top:10px}
-      .pool-identity{display:contents}
-      .pool-identity>img{display:none}
-      .pool-identity .pool-name{font-size:clamp(14px,4.4vw,19px)}
-      .pool-coins{grid-column:1/-1;justify-content:space-between}
-      .pool-coins img{width:clamp(18px,5.2vw,26px)}
-      .pool-coins img+img{margin:0}
-      .pool-summary{grid-row:3;font-size:clamp(9px,2.5vw,12px);letter-spacing:0}
-      .pool-summary>span{padding-left:1.2vw}
-      .rate-label{gap:.25em}
-      .rate-label img{width:1.25em}
-      [data-rate] small{display:none}
-      .rate-label small{font-size:.85em;letter-spacing:0;padding:.1em .15em}
-      .pool-summary strong{font-size:clamp(9px,2.55vw,13px);margin-top:4px}
-      .pool-cta{grid-area:1/2;font-size:12px;padding:.55em .65em;gap:.3em}
-      .miners.active:before{width:4px;height:4px;margin-right:3px}
-    }
-    #pool-dialog{
-      width:min(1040px,94vw);max-height:92dvh;padding:clamp(15px,3vw,30px);
-      background:radial-gradient(ellipse at 0 0,#093745,transparent 52%),#060e17;
-      border:1px solid #237a89;box-shadow:0 16px 80px #000a,0 0 38px #27f3ff18;
-      scrollbar-color:#236476 #060e17;overscroll-behavior:contain;
-    }
-    #pool-dialog[open]{display:flex;flex-direction:column}
-    #pool-dialog form{position:absolute;right:clamp(15px,3vw,30px);top:clamp(15px,3vw,30px)}
-    #pool-dialog .pool-list{overflow-y:auto;padding:4px;margin:-4px}
-    #pool-dialog .pool-open{flex-shrink:0}
-    #pool-dialog::backdrop{background:#010810cc;backdrop-filter:blur(7px)}
-    #pool-dialog :focus-visible{outline-color:var(--cyan)}
-    #pool-dialog h2,.pool-open,.pool-head,.pool-metrics{display:flex;align-items:center;gap:10px}
-    #pool-dialog h2{font-size:27px;margin:0}
-    #pool-dialog h2 img{width:37px}
-    #pool-dialog p{color:#aac8d6;font-size:14px;margin:10px 0 20px}
-    .pool-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-    .pool-list a{padding:16px;border:1px solid #ffffff1c;border-radius:10px;background:#0d1c29;transition:border-color .2s,background-color .2s}
-    .pool-list a:hover{border-color:var(--cyan);background-color:#103342}
-    .pool-head img{width:39px;height:39px;object-fit:contain;border-radius:50%}
-    .pool-head b{font:bold 18px Chakra,sans-serif;display:block;line-height:1.15}
-    .pool-head small{font-size:12px;color:#acc5d3;overflow-wrap:anywhere}
-    .pool-head svg{margin-left:auto;flex:none;width:17px;color:var(--cyan)}
-    .pool-algo{display:block;margin:16px 0 8px;color:#83efff;font:bold 11px monospace;letter-spacing:.07em}
-    .pool-metrics{border-top:1px solid #ffffff1c;padding-top:10px;justify-content:space-between;font:12px monospace;color:#acc5d3;flex-wrap:wrap;gap:5px}
-    .pool-metrics[hidden]{display:none}
-    .pool-metrics strong{color:#fff;font-size:13px}
-    .pool-open{justify-content:center;margin-top:20px;padding:13px;border-radius:7px;background:linear-gradient(110deg,#54f5ff,#20cfe6);color:#03131c;font:bold 16px Chakra,sans-serif;box-shadow:inset 0 1px #b7fbff}
-    .pool-open:hover{filter:brightness(1.16)}
-    @media(max-width:990px){
-      .pool-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-      .pool-list a{padding:11px}
-    }
-    @media(max-width:540px){
-      #pool-dialog h2{font-size:clamp(16px,5vw,22px);gap:6px}#pool-dialog h2 img{width:29px}
-      #pool-dialog p{font-size:13px;margin-bottom:13px}
-      .pool-head{gap:6px}
-      .pool-head img{width:28px;height:28px}
-      .pool-head b{font-size:15px}
-      .pool-head small{display:none}
-      .pool-head svg{width:14px}
-      .pool-algo{margin:9px 0 6px}
-      .pool-metrics{padding-top:6px;align-items:start;flex-direction:column;font-size:11px}
-      .pool-open{margin-top:12px}
-    }
-    dialog button{padding:6px 10px}
-    .address{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:4px 12px;border-top:1px solid var(--line);padding:15px 0}
-    .address strong,.address button{grid-row:1/3}
-    .address button{grid-column:3}
-    .address small{grid-column:2;color:var(--cyan);font:13px/1.4 monospace}
-    .address small[data-error]{color:#ffb5bd}
-    .address code{flex:1;min-width:0;white-space:nowrap;overflow-x:auto;font:15px/1.6 monospace;color:#bacddb;user-select:all}
-    @media(max-width:640px){
-      dialog{padding:16px}
-      .address{grid-template-columns:1fr auto;gap:5px}
-      .address strong,.address button{grid-row:1;grid-column:auto}
-      .address small{grid-column:1/-1;grid-row:3}
-      .address code{grid-column:1/-1;grid-row:2;font-size:clamp(12px,3.35vw,15px)}
-    }
-    @media(min-width:951px){
-      .card{padding:clamp(9px,1.2vh,24px) clamp(15px,1.25vw,36px)}
-      .card h2{font-size:clamp(16px,min(1.55vw,2.3vh),36px);margin:.22em 0}
-      .ticker img{width:clamp(38px,min(3.6vw,5vh),84px)}
-      .price{font-size:clamp(13px,1vw,21px)}
-      .launch{padding-top:clamp(6px,.8vh,16px);font-size:clamp(11px,.76vw,16px)}
-      .hero{padding:12px 0 36px}
-      h1{font-size:min(7vw,8.5vh)}
-      footer{height:5vh}
-      #address-search{margin-top:1.5vh}
-    }
-    @media(min-width:951px) and (max-height:1240px){
-      .card{display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:8px}
-      .ticker{display:contents}
-      .ticker img{grid-area:1/1}
-      .readout{grid-area:1/2}
-      .card h2{grid-area:2/1/3/3;margin:0}
-      .card .launch{grid-area:2/2;border:0;padding:0;font-size:0}
-      .card .launch svg{width:17px;height:17px}
-    }
-    @media(min-width:951px) and (max-width:1150px){
-      .hero{padding-bottom:48px}
-    }
-    @media(min-width:951px) and (max-height:940px){
-      header{height:8vh}
-      .card{padding-block:.95vh;row-gap:4px}
-      .grid{gap:1vh 1vw}
-      .pool{margin-top:1vh;padding-block:1.2vh}
-      h1{font-size:8vh;margin-block:.18em .12em}
-      #address-search{margin-top:1vh}
-      .hero{padding-top:9px}
-    }
-    @media(min-width:951px) and (max-height:740px){
-      .card{padding-block:6px;row-gap:2px}
-      .card .height{margin-top:2px}
-      .card .price{font-size:13px}
-      .hero{padding-top:8px}
-      footer{height:4vh}
-    }
-    @media(max-width:950px){
-      .grid{grid-template-columns:repeat(2,1fr);gap:14px}
-      .grid .card:last-child:nth-child(odd){grid-column:1/-1}
-      h2{font-size:clamp(16px,3.3vw,26px)}
-      main:before{bottom:25%}
-      .hero{min-height:44vw}
-    }
-    @media(max-width:650px){
-      :root{--edge:4.5vw}
-      header{height:64px}
-      .brand{font-size:16px;gap:6px}
-      nav{font-size:13px;gap:12px}
-      nav a,nav button{gap:6px;padding:0 5px;min-height:40px}
-      nav .tangem img{width:65px}
-      .offer{font-size:10px;padding:4px 5px}
-      .divider{display:none}
-      nav button{min-width:34px}
-      nav button span,footer:after{display:none}
-      main:before{bottom:auto;height:88vw;background-position:76% top; background-image:linear-gradient(0deg,#030810,transparent 64%),linear-gradient(90deg,#030810aa,transparent 85%),url(/assets/falcon-night.webp)}
-      #address-search.detected [role=status]{font-size:12px}
-      .hero{padding:24vw 0 34px}
-      .label{font-size:10px}
-      h1{font-size:12.6vw}
-      .grid{gap:10px}
-      .network-hint{font-size:11px}
-      .hero:has(.network-hint){padding-bottom:42px}
-      .hero{padding-bottom:42px}
-      .readout .price{font-size:clamp(10px,2.75vw,13px)}
-      .ticker img{max-width:9vw}
-      .card{padding:10px}
-      .card h2{margin:.5em 0 0}
-      .card .launch{display:none}
-      .ticker{font-size:10px}
-      .ticker img{width:38px}
-      h2{font-size:4vw}
-      .launch{font-size:10px;letter-spacing:.04em}
-      .launch svg{font-size:12px}
-      footer{font-size:10px;gap:10px}
-    }
-    @media(max-width:350px){ #address-search{gap:5px;padding-left:7px}#address-search button{padding:0 9px}#address-search input::placeholder{font-size:14px}}
-    @media(min-width:390px) and (max-width:445px){.brand{font-size:14px}nav{gap:5px}}
-    @media(max-width:389px){.brand>span{display:none}.brand::before{width:34px}nav{gap:4vw}}
-    @media(max-width:360px){.launch{font-size:9px}.brand{font-size:14px}nav{gap:10px}}
-    @media(max-width:650px) and (max-height:760px){
-      header,footer{height:50px}
-      .hero{padding:18vw 0 42px}
-      .card{padding:10px}
-      .ticker img{width:32px}
-      .card h2{margin:.35em 0 0}
-      .launch{padding-top:8px}
-    }
-    @media(max-width:650px) and (max-height:690px){
-      footer{height:36px}
-      .grid{gap:7px}
-      .card{padding:8px 10px}
-      .hero{padding-top:16vw}
-    }
-    @media(max-width:360px){
-      .card{padding:6px 7px}
-      .card h2{margin:3px 0 0}
-      .ticker img{max-width:8vw}
-      .hero{padding-bottom:39px}
-    }
-    @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
-    footer .source{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;text-decoration:none;color:var(--cyan);letter-spacing:.04em}
-    footer .source:hover{text-decoration:underline;color:white}
-    @media(max-width:540px){footer{gap:8px;letter-spacing:0}footer .source{gap:4px;letter-spacing:0}footer:before{display:none}}
-    @media(max-width:420px){footer{flex-wrap:wrap;justify-content:space-between;gap:5px;height:auto;min-height:52px;padding-block:9px}footer .clock{width:100%;justify-content:center}}
-    .products{--tone:var(--cyan);margin-left:clamp(12px,3vw,56px);margin-right:auto}
-    .products a{gap:8px;white-space:nowrap}
-    .products b,.products svg{color:var(--cyan)}
-    .products a:hover{background:#103341}
-    @media(max-width:1000px){
-      header{flex-wrap:wrap;height:auto;padding-top:7px}
-      .products{order:3;width:100%;margin:5px 0 0;gap:8px}
-      .products a{flex:1;min-height:36px;font-size:14px}
-    }
-  </style>
+  <link rel="stylesheet" href="/assets/home.css?v=120b">
   <script type="module" src="/assets/home-events.js?v=1"></script>
 </head>
 <body>
   <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol></svg>
   <header>
-    <a class="brand" href="/" aria-label="CodeFalcon home"><span>Code<span>Falcon</span></span></a>
-    <nav class="products" aria-label="Mining software">
-      <a data-destination="falconlink" href="/falconlink/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m10 13 4-4m-5 1 5-5a4 4 0 0 1 6 6l-3 3m-2 0-5 5a4 4 0 0 1-6-6l3-3"/></svg><span>Falcon<b>Link</b></span></a>
-      <a data-destination="falconminer" href="/falconminer/"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9zM9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3"/></svg><span>Falcon<b>Miner</b></span></a>
-    </nav>
-    <nav aria-label="Main">
-      <a class="tangem" href="https://tangem.com/en/pricing/?promocode=XWYH3Z" target="_blank" rel="sponsored noopener noreferrer">
-        <img src="/assets/tangem.svg" alt="Tangem">
-        <span class="offer">10% OFF</span>
-        <svg aria-hidden="true"><use href="#arrow"/></svg>
-      </a>
-      <span class="divider" aria-hidden="true"></span>
+    <a class="brand" href="#home" aria-label="CodeFalcon home"><span>Code<span>Falcon</span></span></a>
+    <nav aria-label="Sections"><a href="#pool">Pool</a><a href="#explorers">Explorers</a><a href="#software">Software</a><a href="#tangem">Tangem</a></nav>
       <button id="support" aria-label="Buy me a beer" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8v12q0 2 2 2h9q2 0 2-2V8M17 10h3q2 0 2 2v4q0 2-2 2h-3M8 11v7m5-7v7M5 8a3 3 0 1 1 1-5.8 4 4 0 0 1 7 0A3.5 3.5 0 1 1 16 8Z"/></svg>
         <span>Buy me a <b>beer</b></span>
       </button>
-    </nav>
   </header>
   <main>
-    <div class="hero">
-      <div class="label">Blockchain tools</div>
-      <h1>Signature <span>Explorers</span></h1>
+    <section id="home" aria-label="CodeFalcon highlights" aria-roledescription="carousel">
+      <h1 class="sr">CodeFalcon — Mining pool, explorers and software</h1>
+      <div class="showcase">
+        <article style="--tone:var(--pool)">
+          <img class="art" alt="" src="/assets/scene-pool.svg?v=120">
+          <div class="eyebrow">01 / 03 &nbsp; · &nbsp; CodeFalcon</div>
+          <h2>Mining <em>pool</em></h2>
+          <p>Choose your coin and payout mode. Follow your hashrate, accepted shares and blocks as you mine.</p>
+          <a class="cta" href="#pool">Explore the pool <span>↓</span></a>
+        </article>
+        <article hidden style="--tone:var(--explorers)">
+          <img class="art" alt="" src="/assets/scene-explorers.svg?v=120">
+          <div class="eyebrow">02 / 03 &nbsp; · &nbsp; CodeFalcon</div>
+          <h2>Signature <em>explorers</em></h2>
+          <p>From the latest block to a single output. Trace transactions and check wallet balances across {{ explorers|length }} chains.</p>
+          <a class="cta" href="#explorers">Find an explorer <span>↓</span></a>
+        </article>
+        <article hidden style="--tone:var(--software)">
+          <img class="art" alt="" src="/assets/scene-software.svg?v=120">
+          <div class="eyebrow">03 / 03 &nbsp; · &nbsp; CodeFalcon</div>
+          <h2>Mining <em>software</em></h2>
+          <p>Build blocks with your own node or put your GPU to work with our open-source mining tools.</p>
+          <a class="cta" href="#software">Meet the software <span>↓</span></a>
+        </article>
+        <div class="controls">
+          <button aria-label="Show pool" aria-pressed="true"></button>
+          <button aria-label="Show explorers" aria-pressed="false"></button>
+          <button aria-label="Show software" aria-pressed="false"></button>
+          <button id="pause" aria-label="Pause slideshow">Ⅱ</button>
+        </div>
+      </div>
+      <a class="scroll" href="#pool">Scroll to explore <span>↓</span></a>
+    </section>
+    <section id="pool" class="chapter">
+      <div class="eyebrow">01 / Mining pool</div>
+      <div class="intro"><div><h2>CodeFalcon <em>Pool</em></h2>
+        <p>Mine solo, share rewards by work with TIDES, or compete for round prizes with Surge. On supported chains, FalconLink lets your own node select transactions.</p></div>
+        <a class="cta" id="pool-link" href="https://pool.codefalcon.dev/" data-destination="pool" target="_blank" rel="noopener">Open pool ↗</a>
+      </div>
+      <div class="metrics"><span id="pool-status" role="status">Updating pool statistics…</span><span>Miners online <b id="miners">—</b></span><span>Mining now <b id="active">—</b></span></div>
+      <div class="pool-list"></div>
+    </section>
+    <section id="explorers" class="chapter">
+      <div class="eyebrow">02 / Blockchain data</div>
+      <div class="intro"><div><h2>Signature <em>Explorers</em></h2>
+      <p>Follow a payment from the mempool to its first confirmation. Search a public wallet address or open a chain to inspect its latest blocks.</p></div>
       <form id="address-search" role="search" autocomplete="off">
         <span class="search-icon" aria-live="polite">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -440,7 +97,7 @@
         <div id="balances" role="group" aria-label="Balances by network" hidden></div>
         <span id="network-hint" class="network-hint">Supported networks: BTC, BCH, FJAR, XBTC, DOGE, PEP, XRO, ESF, AUR, BC3, BCH2</span>
       </form>
-      <script type="module" src="/assets/address-search.js?v=15"></script>
+      <script type="module" src="/assets/address-search.js?v=16"></script>
     </div>
     <section class="grid" aria-label="Choose a network">
       {% for name,ticker,logo,url,accent in explorers %}
@@ -458,48 +115,48 @@
         </a>
       {% endfor %}
     </section>
+    </section>
+    <section id="software" class="chapter">
+      <div class="eyebrow">03 / Open source</div>
+      <h2>Mining <em>software</em></h2>
+      <p>Choose where your work begins. FalconLink connects your node to the pool. FalconMiner runs on your NVIDIA GPU.</p>
+      <div class="tools">
+        <article data-tool="falconlink">
+          <div class="tool-title"><h3>Falcon<em>Link</em></h3><a class="release" href="https://github.com/codefalcon-dev/falconlink-gateway/tags">Latest version ↗</a></div>
+          <p>Decentralized mining with local block templates. Connect your miners to a gateway on your own network and verify the payouts before you mine.</p>
+          <button class="preview" aria-haspopup="dialog" aria-label="Enlarge FalconLink screenshot"><img loading="lazy" src="/assets/products/dashboard.png" alt="FalconLink dashboard"><span>⤢</span></button>
+          <div class="actions"><a class="cta" href="/falconlink/" data-destination="falconlink">Setup guide →</a><a data-download="source" hidden>Source ZIP ↓</a><a class="repo" href="https://github.com/codefalcon-dev/falconlink-gateway">GitHub ↗</a></div>
+        </article>
+        <article data-tool="falconminer">
+          <div class="tool-title"><h3>Falcon<em>Miner</em></h3><a class="release" href="https://github.com/codefalcon-dev/falconminer/releases/latest">Latest version ↗</a></div>
+          <p>Mine FJAR or BC3 with CUDA on Linux or Windows. Select your GPUs, choose a pool and watch hashrate and accepted shares in real time.</p>
+          <button class="preview" aria-haspopup="dialog" aria-label="Enlarge FalconMiner screenshot"><img loading="lazy" src="/assets/products/desktop.png" alt="FalconMiner desktop"><span>⤢</span></button>
+          <div class="actions"><a class="cta" href="/falconminer/" data-destination="falconminer">Setup guide →</a><a data-download="windows" hidden>Windows ↓</a><a data-download="linux" hidden>Linux ↓</a><a class="repo" href="https://github.com/codefalcon-dev/falconminer">GitHub ↗</a></div>
+        </article>
+      </div>
+    </section>
+    <section id="tangem" class="chapter">
+      <div class="partner-copy">
+        <div class="eyebrow">04 / Hardware wallet · Partner offer</div>
+        <h2>Tangem <em>Wallet</em></h2>
+        <p>Mining and storage are separate decisions. Before choosing a wallet for your payouts, check that it supports your coin and the exact network you mine on.</p>
+        <div class="coupon"><span>Promo code</span> <code>XWYH3Z</code></div>
+      <a class="cta" href="https://tangem.com/en/pricing/?promocode=XWYH3Z" target="_blank" rel="sponsored noopener noreferrer">
+          Explore Tangem <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <small>Sponsored link · Check the discount at checkout.</small>
+      </div>
+      <div class="wallet-art" aria-hidden="true">
+        <div></div><div></div><div><img src="/assets/tangem.svg" alt=""></div>
+      </div>
+    </section>
   </main>
-  <a class="pool" href="https://pool.codefalcon.dev/" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-controls="pool-dialog">
-    <svg class="terrain" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
-      {% for wave in waves %}
-        <path d="M0 {{ wave.0 }} Q150 140 260 {{ wave.1 }} T470 {{ wave.2 }} Q580 {{ wave.3 }} 720 100 T980 {{ wave.4 }} T1200 {{ wave.5 }}"/>
-      {% endfor %}
-    </svg>
-    <span class="pool-identity">
-      <img src="/assets/cf-neon.png" alt="">
-      <span class="pool-name">Signature <b>Pool</b></span>
-      <span class="pool-coins"></span>
-    </span>
-    <span class="pool-summary">
-      {% for slot in "123" %}
-        <span data-rate="" hidden>
-          <span class="rate-label">
-            <img alt="">
-            <img src="/assets/pools/esf.webp?v=2" alt="ESF" hidden>
-            <span class="ticker"></span>
-            <small hidden></small>
-          </span>
-          <strong>—</strong>
-        </span>
-      {% endfor %}
-      <span class="miners">Miners<strong>—</strong></span>
-    </span>
-    <span class="pool-cta">Explore Pool <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
-  </a>
+  <dialog id="zoom" aria-label="Software preview"><form method="dialog"><button aria-label="Close preview">✕</button></form><img alt=""></dialog>
   <footer>
     <span>© {% now "Y" %} CodeFalcon <a class="version" href="https://github.com/codefalcon-dev/codefalcon.dev/blob/v{{ version }}/CHANGELOG.md" title="Changelog">v{{ version }}</a></span>
     <a class="source" href="https://github.com/codefalcon-dev/codefalcon.dev" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>Open source ↗</a>
     <span class="clock"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><time></time></span>
   </footer>
-  <dialog id="pool-dialog" aria-labelledby="pool-title">
-    <form method="dialog"><button aria-label="Close">✕</button></form>
-    <h2 id="pool-title"><img src="/assets/cf-neon.png" alt=""><span class="pool-name"><span>Code<b>Falcon</b></span><em>Pool</em></span></h2>
-    <p role="status">Loading mining pools…</p>
-    <div class="pool-list"></div>
-    <a class="pool-open" data-destination="pool" href="https://pool.codefalcon.dev/" target="_blank" rel="noopener noreferrer">
-      Open CodeFalcon Pool <svg aria-hidden="true"><use href="#arrow"/></svg>
-    </a>
-  </dialog>
   <dialog id="donate-dialog" aria-labelledby="donate-title">
     <form method="dialog"><button aria-label="Close">✕</button></form>
     <h2 id="donate-title">Buy me a beer</h2>
@@ -514,267 +171,6 @@
     {% endfor %}
     <div role="status"></div>
   </dialog>
-  <script type="module">
-    import {confirmedBalance} from "/assets/confirmed-balance.js?v=2";
-    const clock = document.querySelector('time');
-    function updateClock() {
-      clock.textContent = new Date().toISOString().slice(11, 19) + ' UTC';
-    }
-    updateClock();
-    setInterval(updateClock, 1000);
-
-    const usd = new Intl.NumberFormat('en-US', {
-      style: 'currency', currency: 'USD', minimumFractionDigits: 8, maximumFractionDigits: 8
-    });
-    const readouts = document.querySelectorAll('[data-network]');
-    const units = ['H/s', 'kH/s', 'MH/s', 'GH/s', 'TH/s', 'PH/s', 'EH/s'];
-    function formatRate(rate) {
-      let unit = 0;
-      while (rate >= 1000 && unit < units.length - 1) {
-        rate /= 1000;
-        unit++;
-      }
-      return rate.toFixed(2) + ' ' + units[unit];
-    }
-
-    const poolDialog = document.querySelector('#pool-dialog');
-    const poolList = poolDialog.querySelector('.pool-list');
-    const poolStatus = poolDialog.querySelector('p');
-    const poolLink = document.querySelector('a.pool');
-    // Keep links usable even on the first visit if the stats endpoint is down.
-    let directory = [
-      ['btc', 'Bitcoin', 'SHA256D'], ['bch', 'Bitcoin Cash', 'SHA256D'],
-      ['xbtc', 'Bitcoin Knots Cash', 'BLAKE2B'], ['fjar', 'FJARCODE', 'SHA3-256T'],
-      ['doge', 'Dogecoin', 'SCRYPT'], ['xro', 'XeroCoin', 'SHA256D'],
-      ['esf', 'ElevenSeventyFive', 'BLAKE2B'], ['bc3', 'Bitcoin III', 'BC3HASH'],
-      ['ltc', 'Litecoin', 'SCRYPT'], ['pep', 'Pepecoin', 'SCRYPT'],
-      ['aur', 'Auroracoin', 'SHA256D'], ['bch2', 'Bitcoin Cash II', 'SHA256D'],
-      ['dgb', 'DigiByte', 'SHA256D'],
-      ['frio', 'Friotaíoch', 'SHA256D']
-    ].map(([coin, name, algo]) => ({coin, name, algo}));
-    let needsPoolRefresh = true;
-    let refreshing = false;
-    poolLink.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      poolDialog.showModal();
-      if (needsPoolRefresh) refreshStats();
-    });
-
-    function setPoolLogo(logo, coin) {
-      logo.onerror = () => {
-        // Newly listed pools may not have a local thumbnail yet.
-        logo.onerror = () => {
-          logo.onerror = null;
-          logo.src = '/assets/cf-neon.png';
-        };
-        logo.referrerPolicy = 'no-referrer';
-        logo.src = new URL('/logos/' + coin + '.png', poolLink.href);
-      };
-      logo.src = '/assets/pools/' + coin + (['fb','xec','xbt'].includes(coin) ? '.png' : '.webp?v=2');
-    }
-
-    function poolHashrate(pool) {
-      if (needsPoolRefresh || !pool) return '—';
-      if (pool.syncing) return 'Syncing';
-      if (!pool.online) return 'Offline';
-      return Number.isFinite(pool.rate) ? formatRate(pool.rate) : '—';
-    }
-
-    const modeName = mode => mode === 'FALCONLINK' ? 'FalconLink' : mode === 'FALCONLINK-SURGE' ? 'FalconLink Surge' : mode;
-    function activeModes(pool) {
-      return needsPoolRefresh ? [] : Object.keys(pool?.modeMiners ?? {}).filter(mode => pool.modeMiners[mode] > 0);
-    }
-
-    function renderPools(pools, stale = false, minersOnline = null) {
-      needsPoolRefresh = stale || !Array.isArray(pools);
-      if (Array.isArray(pools)) directory = pools;
-      pools = directory;
-      poolStatus.textContent = needsPoolRefresh
-        ? 'Pool statistics unavailable · Select a coin to check its dashboard.'
-        : pools.length ? pools.length + ' mining pools · Select a coin to open its dashboard.'
-        : 'No mining pools currently listed.';
-      // Update figures in place so keyboard focus survives a stats refresh.
-      const key = pools.map(pool => pool.coin).join(',');
-      if (poolList.dataset.coins !== key) {
-        poolList.dataset.coins = key;
-        poolLink.querySelector('.pool-coins').replaceChildren(...pools.map(({coin, name}) => {
-          const logo = new Image();
-          logo.title = name;
-          logo.alt = coin.toUpperCase();
-          setPoolLogo(logo, coin);
-          return logo;
-        }));
-        poolList.replaceChildren(...pools.map(({coin}) => {
-          const link = document.createElement('a');
-          const url = new URL(poolLink.href);
-          url.searchParams.set('coin', coin);
-          link.href = url;
-          link.target = '_blank';
-          link.rel = 'noopener noreferrer';
-          link.innerHTML = `
-            <span class="pool-head"><img alt=""><span><b></b><small></small></span>
-              <svg aria-hidden="true"><use href="#arrow"/></svg>
-            </span>
-            <span class="pool-algo"></span>
-            <span class="pool-metrics"><strong></strong><span></span></span>`;
-          const logo = link.querySelector('img');
-          setPoolLogo(logo, coin);
-          link.querySelector('b').textContent = coin.toUpperCase();
-          return link;
-        }));
-      }
-      // Sort a copy: the Explore Pool directory keeps its original order.
-      const leaders = needsPoolRefresh ? [] : pools
-        .filter(p => p.online && !p.syncing && Number.isFinite(p.rate) && p.rate > 0)
-        .sort((a, b) => b.rate - a.rate || a.coin.localeCompare(b.coin))
-        .slice(0, 3);
-      for (const [index, label] of poolLink.querySelectorAll('[data-rate]').entries()) {
-        const pool = leaders[index];
-        label.hidden = !pool;
-        if (!pool) continue;
-        if (label.dataset.rate !== pool.coin) {
-          label.dataset.rate = pool.coin;
-          label.querySelector('.ticker').textContent = pool.coin.toUpperCase();
-          setPoolLogo(label.querySelector('img'), pool.coin);
-        }
-        const modes = activeModes(pool);
-        const badge = label.querySelector('small');
-        badge.textContent = modes.length > 1 ? 'All modes' : modeName(modes[0] || '');
-        badge.hidden = !modes.length || badge.textContent === 'SOLO';
-        label.title = modes.map(modeName).join(' + ') || 'Pool hashrate';
-        const auxiliary = label.querySelector('img[alt="ESF"]');
-        auxiliary.hidden = pool.coin !== 'xbtc' || !modes.includes('MERGED');
-        label.querySelector('strong').textContent = poolHashrate(pool);
-      }
-      const minerCount = poolLink.querySelector('.miners');
-      const total = !needsPoolRefresh && Number.isInteger(minersOnline) ? minersOnline : null;
-      minerCount.querySelector('strong').textContent = total === null ? '—' : total.toLocaleString('en-US');
-      minerCount.classList.toggle('active', total > 0);
-      const breakdown = {};
-      for (const pool of pools) {
-        for (const mode of activeModes(pool)) breakdown[mode] = (breakdown[mode] || 0) + pool.modeMiners[mode];
-      }
-      minerCount.title = Object.entries(breakdown).map(([mode, count]) => modeName(mode) + ': ' + count).join(' · ');
-      pools.forEach((pool, index) => {
-        const {name, algo, online, miners} = pool;
-        const link = poolList.children[index];
-        link.title = name;
-        link.querySelector('small').textContent = name;
-        const modes = activeModes(pool);
-        const mode = modes.length === 1 ? modes[0] : null;
-        const url = new URL(link.href);
-        if (mode) url.searchParams.set('mode', mode);
-        else url.searchParams.delete('mode');
-        link.href = url;
-        const detail = modes.map(key => modeName(key) + (modes.length > 1 ? ' ' + pool.modeMiners[key] : ''));
-        if (!modes.length && pool.modeMiners?.FALCONLINK !== undefined) detail.push('FalconLink');
-        link.querySelector('.pool-algo').textContent = [algo, ...detail].join(' · ');
-        link.querySelector('.pool-metrics').hidden = needsPoolRefresh;
-        link.querySelector('strong').textContent = poolHashrate(pool);
-        link.querySelector('.pool-metrics span').textContent = !needsPoolRefresh && online && Number.isInteger(miners)
-          ? miners + (miners === 1 ? ' miner' : ' miners') : '';
-      });
-    }
-
-    async function refreshStats() {
-      if (refreshing) return;
-      refreshing = true;
-      let stats = {};
-      try {
-        const response = await fetch('/api/stats/', {cache: 'no-store', signal: AbortSignal.timeout(8000)});
-        if (response.ok) stats = await response.json() ?? {};
-      } catch {
-        // The explorer links remain usable without telemetry.
-      } finally {
-        refreshing = false;
-      }
-      for (const element of readouts) {
-        const network = element.dataset.network;
-        const price = stats.prices?.[network];
-        const height = stats[network];
-        element.querySelector('.price').textContent = Number.isFinite(price) && price > 0
-          ? (price < 1e-8 ? '<$0.00000001' : usd.format(price)) : '';
-        element.querySelector('.height').textContent = Number.isSafeInteger(height) ? '#' + height.toLocaleString('en-US') : '';
-      }
-      renderPools(stats.pools, stats.poolsStale, stats.minersOnline);
-    }
-    renderPools();
-    poolStatus.textContent = 'Updating pool statistics…';
-    refreshStats();
-    setInterval(() => {
-      if (!document.hidden) refreshStats();
-    }, 30000);
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) refreshStats();
-    });
-
-    const dialog = document.querySelector('#donate-dialog');
-    async function loadDonationBalance(row, signal) {
-      const ticker = row.querySelector('strong').textContent;
-      const address = row.querySelector('code').textContent;
-      const output = row.querySelector('small');
-      output.removeAttribute('data-error');
-      output.textContent = 'Checking balance…';
-      try {
-        let amount;
-        if (ticker === 'PEP') {
-          const response = await fetch('https://pepecoinexplorer.com/api/v1/balance/' + address + '/', {
-            signal, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer'
-          });
-          if (!response.ok) throw new Error();
-          amount = (await response.text()).trim();
-        } else {
-          amount = await confirmedBalance(ticker, address, signal);
-        }
-        if (!/^\d+(?:\.\d{1,8})?$/.test(amount)) throw new Error();
-        const [integer, decimals = ''] = amount.split('.');
-        const units = BigInt(integer + decimals.padEnd(8, '0'));
-        const whole = (units / 100000000n).toLocaleString('en-US');
-        const fraction = String(units % 100000000n).padStart(8, '0').replace(/0+$/, '');
-        const display = whole + (fraction ? '.' + fraction : '');
-        output.textContent = 'Balance: ' + (ticker === 'BTC' ? '₿' + display : display + ' ' + ticker);
-      } catch {
-        if (signal.aborted && signal.reason?.name === 'AbortError') return;
-        output.setAttribute('data-error', '');
-        output.textContent = 'Balance unavailable';
-      }
-    }
-
-    let balances;
-    function openDonations() {
-      dialog.showModal();
-      balances = new AbortController();
-      const signal = AbortSignal.any([balances.signal, AbortSignal.timeout(8000)]);
-      for (const row of dialog.querySelectorAll('.address')) loadDonationBalance(row, signal);
-    }
-    document.querySelector('#support').onclick = openDonations;
-    if (new URLSearchParams(location.search).get('donate') === '1') openDonations();
-    for (const modal of [dialog, poolDialog]) {
-      modal.onclick = event => {
-        if (event.target !== modal) return;
-        const rect = modal.getBoundingClientRect();
-        if (event.clientX < rect.left || event.clientX > rect.right ||
-            event.clientY < rect.top || event.clientY > rect.bottom) modal.close();
-      };
-    }
-    const feedback = dialog.querySelector('[role=status]');
-    dialog.onclose = () => {
-      balances.abort();
-      feedback.textContent = '';
-    };
-    for (const button of dialog.querySelectorAll('.address button')) {
-      button.onclick = async () => {
-        const address = button.previousElementSibling;
-        try {
-          await navigator.clipboard.writeText(address.textContent);
-          feedback.textContent = address.previousElementSibling.textContent + ' address copied.';
-        } catch {
-          getSelection().selectAllChildren(address);
-          feedback.textContent = 'Address selected. Copy it manually.';
-        }
-      };
-    }
-  </script>
+  <script type="module" src="/assets/home.js?v=120b"></script>
 </body>
 </html>

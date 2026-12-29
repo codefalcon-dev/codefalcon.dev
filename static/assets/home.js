@@ -1,0 +1,306 @@
+import {displayBalance} from './amount.js?v=120';
+import {confirmedBalance} from "/assets/confirmed-balance.js?v=2";
+const clock = document.querySelector('time');
+function updateClock() {
+  clock.textContent = new Date().toISOString().slice(11, 19) + ' UTC';
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+const usd = new Intl.NumberFormat('en-US', {
+  style: 'currency', currency: 'USD', minimumFractionDigits: 8, maximumFractionDigits: 8
+});
+const readouts = document.querySelectorAll('[data-network]');
+const units = ['H/s', 'kH/s', 'MH/s', 'GH/s', 'TH/s', 'PH/s', 'EH/s'];
+function formatRate(rate) {
+  let unit = 0;
+  while (rate >= 1000 && unit < units.length - 1) {
+    rate /= 1000;
+    unit++;
+  }
+  return rate.toFixed(2) + ' ' + units[unit];
+}
+
+const poolList = document.querySelector('.pool-list');
+const poolStatus = document.querySelector('#pool-status');
+const poolLink = document.querySelector('#pool-link');
+// Keep links usable even on the first visit if the stats endpoint is down.
+let directory = [
+  ['btc', 'Bitcoin', 'SHA256D'], ['bch', 'Bitcoin Cash', 'SHA256D'],
+  ['xbtc', 'Bitcoin Knots Cash', 'BLAKE2B'], ['fjar', 'FJARCODE', 'SHA3-256T'],
+  ['doge', 'Dogecoin', 'SCRYPT'], ['xro', 'XeroCoin', 'SHA256D'],
+  ['esf', 'ElevenSeventyFive', 'BLAKE2B'], ['bc3', 'Bitcoin III', 'BC3HASH'],
+  ['ltc', 'Litecoin', 'SCRYPT'], ['pep', 'Pepecoin', 'SCRYPT'],
+  ['aur', 'Auroracoin', 'SHA256D'], ['bch2', 'Bitcoin Cash II', 'SHA256D'],
+  ['dgb', 'DigiByte', 'SHA256D'],
+  ['frio', 'Friotaíoch', 'SHA256D'], ['xbt','Bitcoin Knots','BLAKE2B'],
+  ['fb','Fractal Bitcoin','SHA256D'], ['xec','eCash','SHA256D']
+].map(([coin, name, algo]) => ({coin, name, algo}));
+let needsPoolRefresh = true;
+let refreshing = false;
+function setPoolLogo(logo, coin) {
+  logo.onerror = () => {
+    // Newly listed pools may not have a local thumbnail yet.
+    logo.onerror = () => {
+      logo.onerror = null;
+      logo.src = '/assets/cf-neon.png';
+    };
+    logo.referrerPolicy = 'no-referrer';
+    logo.src = new URL('/logos/' + coin + '.png', poolLink.href);
+  };
+  logo.src = '/assets/pools/' + coin + (['fb','xec','xbt'].includes(coin) ? '.png' : '.webp?v=2');
+}
+
+function poolHashrate(pool) {
+  if (needsPoolRefresh || !pool) return '—';
+  if (pool.syncing) return 'Syncing';
+  if (!pool.online) return 'Offline';
+  return Number.isFinite(pool.rate) ? formatRate(pool.rate) : '—';
+}
+
+const modeName = mode => mode === 'FALCONLINK' ? 'FalconLink' : mode === 'FALCONLINK-SURGE' ? 'FalconLink Surge' : mode;
+function activeModes(pool) {
+  return needsPoolRefresh ? [] : Object.keys(pool?.modeMiners ?? {}).filter(mode => pool.modeMiners[mode] > 0);
+}
+
+function renderPools(pools, stale = false, minersOnline = null) {
+  needsPoolRefresh = stale || !Array.isArray(pools);
+  if (Array.isArray(pools)) directory = pools;
+  pools = directory;
+  poolStatus.textContent = needsPoolRefresh
+    ? 'Pool statistics unavailable · Select a coin to check its dashboard.'
+    : pools.length ? pools.length + ' mining pools · Select a coin to open its dashboard.'
+    : 'No mining pools currently listed.';
+  // Update figures in place so keyboard focus survives a stats refresh.
+  const key = pools.map(pool => pool.coin).join(',');
+  if (poolList.dataset.coins !== key) {
+    poolList.dataset.coins = key;
+    poolList.replaceChildren(...pools.map(({coin}) => {
+      const link = document.createElement('a');
+      const url = new URL(poolLink.href);
+      url.searchParams.set('coin', coin);
+      link.href = url;
+      link.target = '_blank';
+      link.dataset.destination = 'pool';
+      link.rel = 'noopener noreferrer';
+      link.innerHTML = `
+        <span class="pool-head"><img alt=""><span><b></b><small></small></span>
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </span>
+        <span class="pool-algo"></span>
+        <span class="pool-metrics"><strong></strong><span></span></span>`;
+      const logo = link.querySelector('img');
+      setPoolLogo(logo, coin);
+      link.querySelector('b').textContent = coin.toUpperCase();
+      return link;
+    }));
+  }
+  document.querySelector('#miners').textContent = !needsPoolRefresh && Number.isInteger(minersOnline) ? minersOnline : '—';
+  document.querySelector('#active').textContent = needsPoolRefresh ? '—' : pools.filter(p=>p.online && !p.syncing && p.rate>0).length;
+  pools.forEach((pool, index) => {
+    const {name, algo, online, miners} = pool;
+    const link = poolList.children[index];
+    link.title = name;
+    link.toggleAttribute("data-idle", needsPoolRefresh || !online || !pool.rate);
+    link.querySelector('small').textContent = name;
+    const modes = activeModes(pool);
+    const mode = modes.length === 1 ? modes[0] : null;
+    const url = new URL(link.href);
+    if (mode) url.searchParams.set('mode', mode.toLowerCase());
+    else url.searchParams.delete('mode');
+    link.href = url;
+    const detail = modes.map(key => modeName(key) + (modes.length > 1 ? ' ' + pool.modeMiners[key] : ''));
+    if (!modes.length && pool.modeMiners?.FALCONLINK !== undefined) detail.push('FalconLink');
+    link.querySelector('.pool-algo').textContent = [algo, ...detail].join(' · ');
+    link.querySelector('.pool-metrics').hidden = needsPoolRefresh;
+    link.querySelector('strong').textContent = poolHashrate(pool);
+    link.querySelector('.pool-metrics span').textContent = !needsPoolRefresh && online && Number.isInteger(miners)
+      ? miners + (miners === 1 ? ' miner' : ' miners') : '';
+  });
+}
+
+async function refreshStats() {
+  if (refreshing) return;
+  refreshing = true;
+  let stats = {};
+  try {
+    const response = await fetch('/api/stats/', {cache: 'no-store', signal: AbortSignal.timeout(8000)});
+    if (response.ok) stats = await response.json() ?? {};
+  } catch {
+    // The explorer links remain usable without telemetry.
+  } finally {
+    refreshing = false;
+  }
+  for (const element of readouts) {
+    const network = element.dataset.network;
+    const price = stats.prices?.[network];
+    const height = stats[network];
+    element.querySelector('.price').textContent = Number.isFinite(price) && price > 0
+      ? (price < 1e-8 ? '<$0.00000001' : usd.format(price)) : '';
+    element.querySelector('.height').textContent = Number.isSafeInteger(height) ? '#' + height.toLocaleString('en-US') : '';
+  }
+  renderPools(stats.pools, stats.poolsStale, stats.minersOnline);
+}
+renderPools();
+poolStatus.textContent = 'Updating pool statistics…';
+refreshStats();
+setInterval(() => {
+  if (!document.hidden) refreshStats();
+}, 30000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) refreshStats();
+});
+
+const dialog = document.querySelector('#donate-dialog');
+async function loadDonationBalance(row, signal) {
+  const ticker = row.querySelector('strong').textContent;
+  const address = row.querySelector('code').textContent;
+  const output = row.querySelector('small');
+  output.removeAttribute('data-error');
+  output.textContent = 'Checking balance…';
+  try {
+    let amount;
+    if (ticker === 'PEP') {
+      const response = await fetch('https://pepecoinexplorer.com/api/v1/balance/' + address + '/', {
+        signal, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer'
+      });
+      if (!response.ok) throw new Error();
+      amount = (await response.text()).trim();
+    } else {
+      amount = await confirmedBalance(ticker, address, signal);
+    }
+    if (!/^\d+(?:\.\d{1,8})?$/.test(amount)) throw new Error();
+    const [integer, decimals = ''] = amount.split('.');
+    const units = BigInt(integer + decimals.padEnd(8, '0'));
+    const whole = (units / 100000000n).toLocaleString('en-US');
+    const fraction = String(units % 100000000n).padStart(8, '0').replace(/0+$/, '');
+    const display = whole + (fraction ? '.' + fraction : '');
+    output.textContent = 'Balance: ' + displayBalance(ticker, display);
+  } catch {
+    if (signal.aborted && signal.reason?.name === 'AbortError') return;
+    output.setAttribute('data-error', '');
+    output.textContent = 'Balance unavailable';
+  }
+}
+
+let balances;
+function openDonations() {
+  dialog.showModal();
+  balances = new AbortController();
+  const signal = AbortSignal.any([balances.signal, AbortSignal.timeout(8000)]);
+  for (const row of dialog.querySelectorAll('.address')) loadDonationBalance(row, signal);
+}
+document.querySelector('#support').onclick = openDonations;
+if (new URLSearchParams(location.search).get('donate') === '1') openDonations();
+for (const modal of [dialog, document.querySelector('#zoom')]) {
+  modal.onclick = event => {
+    if (event.target !== modal) return;
+    const rect = modal.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) modal.close();
+  };
+}
+const feedback = dialog.querySelector('[role=status]');
+dialog.onclose = () => {
+  balances.abort();
+  feedback.textContent = '';
+};
+for (const button of dialog.querySelectorAll('.address button')) {
+  button.onclick = async () => {
+    const address = button.previousElementSibling;
+    try {
+      await navigator.clipboard.writeText(address.textContent);
+      feedback.textContent = address.previousElementSibling.textContent + ' address copied.';
+    } catch {
+      getSelection().selectAllChildren(address);
+      feedback.textContent = 'Address selected. Copy it manually.';
+    }
+  };
+}
+
+const slides = [...document.querySelectorAll('.showcase article')];
+const controls = [...document.querySelectorAll('.controls [aria-pressed]')];
+const pause = document.querySelector('#pause');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+let current = 0, paused = motion.matches, timer;
+function schedule() {
+  clearTimeout(timer);
+  pause.textContent = paused ? '▶' : 'Ⅱ';
+  pause.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+  if (!paused && !document.hidden && visible?.id === 'home') {
+    timer = setTimeout(() => selectSlide((current+1)%slides.length), 7000);
+  }
+}
+function selectSlide(index) {
+  current = index;
+  slides.forEach((slide, i) => {
+    slide.hidden = i !== index;
+    controls[i].setAttribute('aria-pressed',String(i === index));
+  });
+  schedule();
+}
+controls.forEach((button,i) => button.onclick = () => selectSlide(i));
+pause.onclick = () => { paused = !paused; schedule(); };
+motion.onchange = () => { paused = motion.matches; schedule(); };
+document.addEventListener('visibilitychange',schedule);
+const showcase = document.querySelector('.showcase');
+showcase.addEventListener('pointerenter', e=>{ if (e.pointerType==='mouse') clearTimeout(timer); });
+showcase.addEventListener('pointerleave', schedule);
+showcase.addEventListener('focusin',e=>{
+  if (e.target.matches('a')) { paused=true; schedule(); }
+});
+const sections = [...document.querySelectorAll('main > section')];
+const links = document.querySelectorAll('header nav a');
+let visible;
+function markSection() {
+  const section = sections.filter(s=>s.getBoundingClientRect().top <= innerHeight*.38).pop();
+  if (section === visible) return;
+  visible = section;
+  links.forEach(a=>{
+    if (a.hash === '#'+section?.id) a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  });
+  schedule();
+}
+addEventListener('scroll',markSection,{passive:true});
+addEventListener('resize',markSection);
+markSection();
+
+const zoom = document.querySelector('#zoom');
+for (const tool of document.querySelectorAll('[data-tool]')) {
+  const img = tool.querySelector('img');
+  tool.querySelector('.preview').onclick = () => {
+    zoom.querySelector('img').src = img.src;
+    zoom.querySelector('img').alt = img.alt;
+    zoom.showModal();
+  };
+  const project = tool.dataset.tool;
+  const repo = tool.querySelector('.repo').href;
+  async function syncRelease() {
+    try {
+      const response = await fetch('/products/cache/'+project+'.json',{cache:'no-cache',signal:AbortSignal.timeout(8000)});
+      if (!response.ok) return;
+      const data = await response.json();
+      if (!/^v\d+\.\d+\.\d+$/.test(data.version)) return;
+      const release = tool.querySelector('.release');
+      release.textContent = data.version+' ↗';
+      release.href = repo+(project==='falconlink'?'/tree/':'/releases/tag/')+data.version;
+      for (const a of tool.querySelectorAll('[data-download]')) {
+        const file = data[a.dataset.download];
+        if (a.dataset.download==='source') a.href = repo+'/archive/refs/tags/'+data.version+'.zip';
+        else if (file && /^[\w.+-]+$/.test(file)) a.href = repo+'/releases/download/'+data.version+'/'+file;
+        else { a.hidden=true; a.removeAttribute('href'); continue; }
+        a.hidden=false;
+      }
+      if (new RegExp('^'+project+'-[a-f0-9]{16}\\.png$').test(data.image)) {
+        const next = new Image();
+        next.src='/products/cache/'+data.image;
+        await next.decode();
+        img.src=next.src;
+      }
+    } catch { /* Keep working links and bundled previews while offline. */ }
+  }
+  syncRelease();
+  setInterval(()=>{if (!document.hidden) syncRelease()}, 3600000);
+  document.addEventListener('visibilitychange',()=>{if (!document.hidden) syncRelease()});
+}

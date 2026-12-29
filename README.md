@@ -69,10 +69,13 @@ Open [localhost:8000](http://localhost:8000/). The development server serves loc
 - **Production** · Serve `app:application` with a WSGI server and map `/assets/` to `static/assets/`. Keep credentials and state outside the web root. Set `CF_EXTRA_HOSTS` to a comma-separated list of additional hostnames if needed. The optional `CF_ORIGINS` points to a private JSON file mapping coin tickers and `pool` to an origin URL and Host header. Public endpoints are the default.
 - **Legacy routes** · Legacy stats, balance and price links still resolve in Django. Historical price charts require an optional read-only SQLite archive, which is not included.
 
+- **Homepage counters** · Only fixed destination labels are counted. DNT and Global Privacy Control opt out. Counts use a daily keyed digest of the client IP to estimate distinct visitors per destination. Shared networks may undercount visitors. Old digests are removed on the next day’s activity; daily totals remain. No cookies, addresses or full URLs are stored by this counter. Give the application write access to its private state directory. A local reverse proxy must overwrite `X-Home-Client` with a trusted client address and rate-limit the endpoint.
+
 | Endpoint | Purpose |
 | --- | --- |
 | `GET /health/` | Version, fresh explorer count and pool availability. Returns 503 if the snapshot is unusable. |
 | `GET /api/stats/` | Latest network heights, prices and pool statistics. |
+| `POST /api/home-event/` | Count a predefined homepage event; no public reporting endpoint. |
 | `POST /api/balance/` | Read a balance for a supported network using form fields `network` and `address`. |
 
 Run `python -m unittest` for offline checks. Website versions come from [VERSION](VERSION), with release notes in [CHANGELOG.md](CHANGELOG.md) and matching annotated Git tags. The two mining projects are versioned independently.

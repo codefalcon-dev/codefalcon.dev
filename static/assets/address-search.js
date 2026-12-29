@@ -1,3 +1,4 @@
+import {countDestination} from './home-events.js?v=1';
 import {confirmedBalance} from './confirmed-balance.js?v=2';
 import {base58check, bech32, bech32m, decodeCashAddressFormat, encodeCashAddressFormat} from './address-codecs.js?v=2';
 
@@ -45,7 +46,7 @@ const explorers = new Map(Array.from(document.querySelectorAll('.card'), card =>
 ));
 
 let lookup;
-let destination;
+let destination, destinationTicker;
 
 async function showBalance(network, address, output, request) {
   const card = explorers.get(network);
@@ -138,6 +139,7 @@ function updateNetwork() {
     icon.append(logo);
     form.style.setProperty('--accent', card.style.getPropertyValue('--accent'));
     form.classList.add('detected');
+    destinationTicker = network;
     destination = addressUrl(network, address);
     showBalance(network, address, feedback, lookup);
     return;
@@ -146,6 +148,7 @@ function updateNetwork() {
   for (const [network, address] of matches) {
     const card = explorers.get(network);
     const link = document.createElement('a');
+    link.dataset.destination = 'explorer:' + network;
     link.href = addressUrl(network, address);
     link.title = 'Open ' + card.querySelector('h2').textContent + ' explorer';
     link.style.setProperty('--coin', card.style.getPropertyValue('--accent'));
@@ -184,6 +187,7 @@ form.addEventListener('keydown', event => {
 form.addEventListener('submit', event => {
   event.preventDefault();
   if (destination) {
+    countDestination('explorer:' + destinationTicker);
     location.assign(destination);
   } else if (results.childElementCount) {
     toggleResults(true);

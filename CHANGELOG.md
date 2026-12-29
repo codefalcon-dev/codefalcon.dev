@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.1.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.1.0) · 2026-12-29
+
+- Added first-party daily counters for homepage views and product, pool and explorer clicks. Search text and wallet addresses are never sent to the counter.
+
 ## [1.0.2](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.0.2) · 2026-12-28
 
 - Removed the retired BCH2 countdown and its dedicated API. BCH2 explorer and wallet search remain available.

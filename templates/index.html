@@ -403,14 +403,15 @@
       .products a{flex:1;min-height:36px;font-size:14px}
     }
   </style>
+  <script type="module" src="/assets/home-events.js?v=1"></script>
 </head>
 <body>
   <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol></svg>
   <header>
     <a class="brand" href="/" aria-label="CodeFalcon home"><span>Code<span>Falcon</span></span></a>
     <nav class="products" aria-label="Mining software">
-      <a href="/falconlink/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m10 13 4-4m-5 1 5-5a4 4 0 0 1 6 6l-3 3m-2 0-5 5a4 4 0 0 1-6-6l3-3"/></svg><span>Falcon<b>Link</b></span></a>
-      <a href="/falconminer/"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9zM9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3"/></svg><span>Falcon<b>Miner</b></span></a>
+      <a data-destination="falconlink" href="/falconlink/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m10 13 4-4m-5 1 5-5a4 4 0 0 1 6 6l-3 3m-2 0-5 5a4 4 0 0 1-6-6l3-3"/></svg><span>Falcon<b>Link</b></span></a>
+      <a data-destination="falconminer" href="/falconminer/"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9zM9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3"/></svg><span>Falcon<b>Miner</b></span></a>
     </nav>
     <nav aria-label="Main">
       <a class="tangem" href="https://tangem.com/en/pricing/?promocode=XWYH3Z" target="_blank" rel="sponsored noopener noreferrer">
@@ -439,11 +440,11 @@
         <div id="balances" role="group" aria-label="Balances by network" hidden></div>
         <span id="network-hint" class="network-hint">Supported networks: BTC, BCH, FJAR, XBTC, DOGE, PEP, XRO, ESF, AUR, BC3, BCH2</span>
       </form>
-      <script type="module" src="/assets/address-search.js?v=13"></script>
+      <script type="module" src="/assets/address-search.js?v=14"></script>
     </div>
     <section class="grid" aria-label="Choose a network">
       {% for name,ticker,logo,url,accent in explorers %}
-        <a class="card" href="{{ url }}" style="--accent:{{ accent }}" target="_blank" rel="noopener noreferrer">
+        <a class="card" data-destination="explorer:{{ ticker }}" href="{{ url }}" style="--accent:{{ accent }}" target="_blank" rel="noopener noreferrer">
           <div class="ticker">
             <img src="/assets/{{ logo }}.png" alt="">
             <span class="readout" data-network="{{ ticker }}">
@@ -495,7 +496,7 @@
     <h2 id="pool-title"><img src="/assets/cf-neon.png" alt=""><span class="pool-name"><span>Code<b>Falcon</b></span><em>Pool</em></span></h2>
     <p role="status">Loading mining pools…</p>
     <div class="pool-list"></div>
-    <a class="pool-open" href="https://pool.codefalcon.dev/" target="_blank" rel="noopener noreferrer">
+    <a class="pool-open" data-destination="pool" href="https://pool.codefalcon.dev/" target="_blank" rel="noopener noreferrer">
       Open CodeFalcon Pool <svg aria-hidden="true"><use href="#arrow"/></svg>
     </a>
   </dialog>

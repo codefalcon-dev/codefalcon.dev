@@ -64,3 +64,23 @@ class HomeTest(unittest.TestCase):
         batch['visible'].append('missing')
         with self.assertRaises(KeyError):
             network.pools(frame,batch)
+
+    def test_counter(self):
+        import click_stats
+        import sqlite3
+        from contextlib import closing
+        from ipaddress import ip_address
+        with tempfile.TemporaryDirectory() as td, patch.object(click_stats,'DB',Path(td)/'c.db'):
+            def event(name,**headers):
+                return self.client.post('/api/home-event/',name,content_type='text/plain',
+                                        HTTP_X_HOME_EVENT='1',**headers).status_code
+            self.assertEqual(event('explorer:secret-address'),400)
+            self.assertEqual(event('falconlink',HTTP_SEC_GPC='1'),204)
+            self.assertFalse(click_stats.DB.exists())
+            for name in ('home','falconlink','falconlink','falconminer','explorer:BTC','explorer:ESF'):
+                self.assertEqual(event(name),204)
+            with closing(sqlite3.connect(click_stats.DB)) as db:
+                self.assertEqual(db.execute("select hits,visitors from totals where event='falconlink'").fetchone(),(2,1))
+                self.assertEqual(db.execute("select hits,visitors from totals where event='explorers'").fetchone(),(2,1))
+                click_stats.count('home',ip_address('192.0.2.1'),'2099-01-01')
+                self.assertEqual(db.execute('select count(*) from seen').fetchone(),(1,))

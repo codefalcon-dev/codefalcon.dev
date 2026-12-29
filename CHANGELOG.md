@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.5.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.5.0) · 2026-12-29
+
+- Choose from 18 languages on the homepage and product guides. Crypto-Éire now comes first in Friends.
+- Restore address detection after the explorer card redesign.
+
 ## [1.4.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.4.0) · 2026-12-29
 
 - Sync CodeFalcon and Crypto-Éire listings and logos automatically, keeping the last confirmed directories during outages.

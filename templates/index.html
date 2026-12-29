@@ -29,16 +29,21 @@
   <link rel="preload" href="/assets/chakra-bold.ttf" as="font" crossorigin>
   <link rel="stylesheet" href="/assets/home.css?v=134">
   <script type="module" src="/assets/home-events.js?v=1"></script>
+  <link rel="stylesheet" href="/assets/language.css?v=150">
+  <script defer src="/assets/language.js?v=150"></script>
 </head>
 <body>
   <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol></svg>
   <header>
     <a class="brand" href="#home" aria-label="CodeFalcon home"><span>Code<span>Falcon</span></span></a>
     <nav aria-label="Sections"><a href="#pool">Pool</a><a href="#explorers">Explorers</a><a href="#software">Software</a><a href="#tangem">Tangem</a><a href="#friends">Friends</a></nav>
+    <div class="header-tools">
       <button id="support" aria-label="Buy me a beer" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8v12q0 2 2 2h9q2 0 2-2V8M17 10h3q2 0 2 2v4q0 2-2 2h-3M8 11v7m5-7v7M5 8a3 3 0 1 1 1-5.8 4 4 0 0 1 7 0A3.5 3.5 0 1 1 16 8Z"/></svg>
-        <span>Buy me a <b>beer</b></span>
+        <span data-heading="Buy me a beer">Buy me a <b>beer</b></span>
       </button>
+      {% include 'languages.html' %}
+    </div>
   </header>
   <main>
     <section id="home" aria-label="CodeFalcon highlights" aria-roledescription="carousel">
@@ -47,7 +52,7 @@
         <article style="--tone:var(--pool)">
           <img class="art" alt="" src="/assets/scene-pool.svg?v=120">
           <div class="eyebrow">01 / 04 &nbsp; · &nbsp; CodeFalcon</div>
-          <h2>Mining <em>pool</em></h2>
+          <h2 data-heading="Mining pool">Mining <em>pool</em></h2>
           <p>Choose your coin and payout mode. Follow your hashrate, accepted shares and blocks as you mine.</p>
           <a class="cta" href="#pool">Explore the pool <span>↓</span></a>
         </article>
@@ -61,7 +66,7 @@
         <article hidden style="--tone:var(--software)">
           <img class="art" alt="" src="/assets/scene-software.svg?v=120">
           <div class="eyebrow">03 / 04 &nbsp; · &nbsp; CodeFalcon</div>
-          <h2>Mining <em>software</em></h2>
+          <h2 data-heading="Mining software">Mining <em>software</em></h2>
           <p>Build blocks with your own node or put your GPU to work with our open-source mining tools.</p>
           <a class="cta" href="#software">Meet the software <span>↓</span></a>
         </article>
@@ -121,7 +126,7 @@
         </div>
       </dl>
       <div class="gateway-strip"><a href="/falconlink/">How FalconLink works →</a><p>Available on XBT, XBTC, ESF and FJAR. Merge mine ESF with XBT or XBTC using your own ESF node. ESF follows your payout mode and pays separately.</p></div>
-      <div id="pool-coins"><div class="eyebrow">Live pool data</div><h3>Choose a <em>coin</em></h3></div>
+      <div id="pool-coins"><div class="eyebrow">Live pool data</div><h3 data-heading="Choose a coin">Choose a <em>coin</em></h3></div>
       <div class="metrics"><span id="pool-status" role="status">Updating pool statistics…</span><span>Miners online <b id="miners">—</b></span><span>Mining now <b id="active">—</b></span></div>
       <div class="pool-list"></div>
     </section>
@@ -139,7 +144,7 @@
         <div id="balances" role="group" aria-label="Balances by network" hidden></div>
         <span id="network-hint" class="network-hint">Supported networks: BTC, BCH, FJAR, XBTC, DOGE, PEP, XRO, ESF, AUR, BC3, BCH2</span>
       </form>
-      <script type="module" src="/assets/address-search.js?v=16"></script>
+      <script type="module" src="/assets/address-search.js?v=150"></script>
     </div>
     <section class="grid" aria-label="Choose a network">
       {% for name,ticker,logo,url,accent in explorers %}
@@ -159,7 +164,7 @@
     </section>
     <section id="software" class="chapter">
       <div class="eyebrow">03 / Open source</div>
-      <h2>Mining <em>software</em></h2>
+      <h2 data-heading="Mining software">Mining <em>software</em></h2>
       <p>Choose where your work begins. FalconLink connects your node to the pool. FalconMiner runs on your NVIDIA GPU.</p>
       <div class="tools">
         <article data-tool="falconlink">
@@ -196,19 +201,19 @@
       <h2>Friends</h2>
       <p>Two independent mining pools worth exploring. Each sets its own fees, payout rules and connection settings.</p>
       <div class="friend-grid">
-        <article id="bc3pool">
-          <div class="coin-stack"><img src="/assets/pools/bc3.webp" alt="BitcoinIII"></div>
-          <h3>BC3Pool</h3>
-          <p>A dedicated BitcoinIII pool for CPU and GPU miners. Mine solo for the chance to earn a full block, or share rewards with other miners through cPPLNS.</p>
-          <div class="friend-data"><span>BC3Hash · 5 min <b id="bc3-rate">—</b></span><span>Miners <b id="bc3-miners">—</b></span></div>
-          <a class="cta" href="https://bc3pool.org/" target="_blank" rel="noopener noreferrer">Visit BC3Pool ↗</a>
-        </article>
         <article id="eire">
           <div class="coin-stack" data-logos="{{ coin_logos }}" aria-hidden="true"></div>
           <h3>Crypto-Éire</h3>
           <p>Explore multiple coins in one place. Compare network difficulty and pool hashrate, then check recent blocks and miner statistics for your chosen coin.</p>
           <div class="friend-data"><span>Coins <b id="eire-coins">See pool for current listings</b></span></div>
           <a class="cta" href="https://crypto-eire.com/" target="_blank" rel="noopener noreferrer">Visit Crypto-Éire ↗</a>
+        </article>
+        <article id="bc3pool">
+          <div class="coin-stack"><img src="/assets/pools/bc3.webp" alt="BitcoinIII"></div>
+          <h3>BC3Pool</h3>
+          <p>A dedicated BitcoinIII pool for CPU and GPU miners. Mine solo for the chance to earn a full block, or share rewards with other miners through cPPLNS.</p>
+          <div class="friend-data"><span>BC3Hash · 5 min <b id="bc3-rate">—</b></span><span>Miners <b id="bc3-miners">—</b></span></div>
+          <a class="cta" href="https://bc3pool.org/" target="_blank" rel="noopener noreferrer">Visit BC3Pool ↗</a>
         </article>
       </div>
     </section>
@@ -222,7 +227,7 @@
   <dialog id="donate-dialog" aria-labelledby="donate-title">
     <form method="dialog"><button aria-label="Close">✕</button></form>
     <div class="eyebrow">Support CodeFalcon</div>
-    <h2 id="donate-title">Buy me a <em>beer</em></h2>
+    <h2 id="donate-title" data-heading="Buy me a beer">Buy me a <em>beer</em></h2>
     <p>Thanks for helping cover the servers and internet connection that keep CodeFalcon running.</p>
     <div class="address">
       <img class="qr" src="/assets/support-{{ btc_address }}.svg" alt="Bitcoin donation address QR code" loading="lazy">

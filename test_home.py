@@ -23,6 +23,22 @@ class HomeTest(unittest.TestCase):
         cls.app = app
         cls.client = Client(HTTP_HOST='localhost')
 
+    def test_languages_and_card_order(self):
+        assets = Path(__file__).parent / 'static' / 'assets'
+        for flag in 'us is es de fr br cn ru jp tr dk fi no ua sa bd in pk'.split():
+            self.assertTrue((assets / 'flags' / (flag + '.svg')).is_file())
+        for lang in 'is es de fr pt zh ru ja tr da fi nb uk ar bn hi ur'.split():
+            labels = json.loads((assets / 'lang' / (lang + '.json')).read_text())
+            for key in ('Friends', 'Buy me a beer', 'Mining pool', 'Mining software'):
+                self.assertTrue(labels[key].strip())
+        for url in ('/', '/falconlink/', '/falconminer/', '/price.php'):
+            html = self.client.get(url).content.decode()
+            self.assertEqual(html.count('id="languages"'), 1)
+            self.assertIn('/assets/language.js', html)
+        home = self.client.get('/').content.decode()
+        self.assertLess(home.index('id="support"'), home.index('id="languages"'))
+        self.assertLess(home.index('id="eire"'), home.index('id="bc3pool"'))
+
     def test_pages(self):
         for url, label in [('/', 'Signature'),('/falconlink/', 'Supported coins'),('/falconminer/', 'Connect your GPU')]:
             response = self.client.get(url)

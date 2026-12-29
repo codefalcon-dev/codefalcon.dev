@@ -136,7 +136,7 @@ function updateNetwork() {
     const [network, address] = matches[0];
     const card = explorers.get(network);
     logo.src = card.querySelector('img').src;
-    logo.alt = logo.title = card.querySelector('h2').textContent;
+    logo.alt = logo.title = card.querySelector('.ticker h3').textContent;
     icon.append(logo);
     form.style.setProperty('--accent', card.style.getPropertyValue('--accent'));
     form.classList.add('detected');
@@ -151,7 +151,7 @@ function updateNetwork() {
     const link = document.createElement('a');
     link.dataset.destination = 'explorer:' + network;
     link.href = addressUrl(network, address);
-    link.title = 'Open ' + card.querySelector('h2').textContent + ' explorer';
+    link.title = 'Open ' + card.querySelector('.ticker h3').textContent + ' explorer';
     link.style.setProperty('--coin', card.style.getPropertyValue('--accent'));
     const amount = document.createElement('span');
     amount.className = 'amount pending';

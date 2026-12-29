@@ -31,6 +31,13 @@ class HomeTest(unittest.TestCase):
         self.assertIn('v'+self.app.VERSION,self.client.get('/').content.decode())
         self.assertIn('['+self.app.VERSION+']',(self.app.ROOT/'CHANGELOG.md').read_text())
 
+    def test_pool_guide(self):
+        html = self.client.get('/').content.decode().split('id="pool"', 1)[1].split('</section>', 1)[0]
+        for mode in ('SOLO', 'TIDES', 'SURGE', 'MERGED', 'FALCONLINK', 'FALCONLINK-SURGE'):
+            self.assertEqual(html.count(f'data-mode="{mode}"'), 1)
+        self.assertIn('Direct payouts', html)
+        self.assertIn('Older DATUM', html)
+
     def test_home_sections(self):
         html = self.client.get('/').content.decode()
         for section in ('pool', 'explorers', 'software', 'tangem'):

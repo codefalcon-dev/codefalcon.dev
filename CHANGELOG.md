@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.2.3](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.2.3) · 2026-12-29
+
+- Added a color-coded guide to all six mining modes, direct block payouts and DATUM gateway limits.
+
 ## [1.2.2](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.2.2) · 2026-12-29
 
 - Pool cards now use network colors, activity indicators and mining mode badges.

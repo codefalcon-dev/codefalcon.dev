@@ -57,7 +57,7 @@ def pools(selected, batch):
     return result
 
 
-FRIENDS = {'bc3pool':'https://bc3pool.org/api/pool.json', 'eire':'https://crypto-eire.com/api/pools'}
+FRIENDS = {'bc3pool':'https://bc3pool.org/api/pool.json', 'eire':'https://crypto-eire.com/public/settings'}
 
 
 def friend_summary(key, data):
@@ -67,15 +67,14 @@ def friend_summary(key, data):
         if not (isinstance(miners, int) and miners >= 0 and math.isfinite(rate) and rate >= 0):
             raise ValueError('Invalid statistics')
         return dict(rate=rate, miners=miners)
-    coins = []
-    for row in data:
-        ticker = row['coin'].upper()
-        if not re.fullmatch('[A-Z0-9]{1,12}', ticker):
-            raise ValueError('Invalid ticker')
-        coins.append('XBT' if ticker == 'KNOTS' else ticker)
-    if not 0 < len(coins) <= 100:
-        raise ValueError('Invalid coin count')
-    return dict(coins=list(dict.fromkeys(coins)))
+    # The public menu uses its own catalog, not the /api/pools statistics rows.
+    menu = 'knots xbtc 1175 btc bch bch2 frio kv5 bc2 xro bc3 fjar b0rg'.split()
+    symbols = {'knots':'XBT', '1175':'ESF'}
+    hidden = data['hidden_coins']
+    if not isinstance(hidden, list) or not all(isinstance(c, str) for c in hidden):
+        raise ValueError('Invalid hidden coins')
+    return dict(menu=True, coins=[symbols.get(c, c.upper()) for c in menu if c not in hidden])
+
 
 
 def friend_fetch(key):
@@ -98,6 +97,9 @@ def collect():
     now = int(time.time())
     def save(key,value):
         old[key] = [now,value]
+    if 'eire' in old and not old['eire'][1].get('menu'):
+        old.pop('eire')
+        old.pop('attempt:eire', None)
     with ThreadPoolExecutor(16) as executor:
         pending = {key:executor.submit(get,*args) for key,args in tasks.items()}
         friends = {key: executor.submit(friend_fetch, key) for key in FRIENDS

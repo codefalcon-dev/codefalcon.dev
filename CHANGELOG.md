@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.3.3](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.3.3) · 2026-12-29
+
+- Match the Crypto-Éire public menu, including ESF and B0RG, instead of its mining statistics list.
+
 ## [1.3.2](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.3.2) · 2026-12-29
 
 - Show all Crypto-Éire coins in order, including KV5 and BC2 logos from Crypto-Éire and a ticker fallback for missing artwork.

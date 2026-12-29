@@ -35,10 +35,12 @@ class HomeTest(unittest.TestCase):
         html = self.client.get('/').content.decode()
         for domain in ('bc3pool.org', 'crypto-eire.com'):
             self.assertIn('https://' + domain + '/', html)
-        self.assertEqual(network.friend_summary('eire', [{'coin':'knots'}, {'coin':'BTC'}])['coins'], ['XBT','BTC'])
+        coins = network.friend_summary('eire', {'hidden_coins':[]})['coins']
+        self.assertEqual(coins, 'XBT XBTC ESF BTC BCH BCH2 FRIO KV5 BC2 XRO BC3 FJAR B0RG'.split())
+        self.assertNotIn('ESF', network.friend_summary('eire', {'hidden_coins':['1175']})['coins'])
         self.assertEqual(network.friend_summary('bc3pool', {'total':{'hashrate':{'5m':1337}, 'miners':0}}), {'miners':0,'rate':1337})
         with self.assertRaises(ValueError):
-            network.friend_summary('eire', [{'coin':'<script>'}])
+            network.friend_summary('eire', {'hidden_coins':'invalid'})
 
     def test_pool_guide(self):
         html = self.client.get('/').content.decode().split('id="pool"', 1)[1].split('</section>', 1)[0]

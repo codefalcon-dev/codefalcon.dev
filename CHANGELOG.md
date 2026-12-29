@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.2.4](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.2.4) · 2026-12-29
+
+- Expanded the mining guide with payout examples, prize rules and decentralized mining information. Added a shortcut to the live coin directory.
+
 ## [1.2.3](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.2.3) · 2026-12-29
 
 - Added a color-coded guide to all six mining modes, direct block payouts and DATUM gateway limits.

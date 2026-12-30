@@ -45,7 +45,7 @@
   "Decentralized mining · Round rewards": "分散型マイニング · ラウンド",
   "Build your own blocks locally with your node and compete for the same prizes as in Surge. Each coin runs its own FalconLink round, separate from regular Surge. A confirmed FalconLink Surge block starts the next round.": "自分のノードでブロックを構築できます。 FalconLink Surge · ブロック発見者: 45% · 発見者以外で作業量が上位の2ウォレット: 20% / 12% · 全ウォレット (作業量に応じて): 22% · プール手数料: 1%.",
   "How FalconLink works →": "FalconLink がどのように機能するか",
-  "Available on XBT, XBTC, ESF and FJAR. Merge mine ESF with XBT or XBTC using your own ESF node. ESF follows your payout mode and pays separately.": "対応通貨: XBT, XBTC, ESF, FJAR. XBT + ESF / XBTC + ESF · 同じハッシュレートで複数の対応チェーンを採掘できます。報酬はチェーンごとに支払われます。",
+  "Available on XBT, XBTC, ESF, FJAR and BC3. Merge mine ESF with XBT or XBTC using your own ESF node. ESF follows your payout mode and pays separately.": "対応通貨: XBT, XBTC, ESF, FJAR, BC3. XBT + ESF / XBTC + ESF · 同じハッシュレートで複数の対応チェーンを採掘できます。報酬はチェーンごとに支払われます。",
   "Live pool data": "リアルタイム情報",
   "Updating pool statistics…": "プール統計の更新...",
   "Miners online": "マイナー",

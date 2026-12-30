@@ -1,6 +1,6 @@
 const surge = document.querySelector('#surge');
-const surgePorts = { FJAR: 28926, XBT: 28925, XBTC: 28927, ESF: 28928 };
-const ports = { FJAR: 28916, XBT: 28915, XBTC: 28917, ESF: 28918 };
+const surgePorts = { BC3: 28929, FJAR: 28926, XBT: 28925, XBTC: 28927, ESF: 28928 };
+const ports = { BC3: 28919, FJAR: 28916, XBT: 28915, XBTC: 28917, ESF: 28918 };
 const coins = document.querySelectorAll('[data-coin]');
 const merge = document.querySelector('#merge');
 const dashboard = document.querySelector('#dashboard');
@@ -11,12 +11,12 @@ function preview(coin) {
   for (const button of coins) {
     button.setAttribute('aria-pressed', String(button.dataset.coin === coin));
   }
-  const fjar = coin === 'FJAR';
-  document.querySelector('#hardware').textContent = fjar ? 'SHA3-256T miner' : 'BLAKE2b ASIC';
-  merge.disabled = fjar || coin === 'ESF';
+  const fjar = coin === 'FJAR', bc3 = coin === 'BC3';
+  document.querySelector('#hardware').textContent = bc3 ? 'BC3Hash miner' : fjar ? 'SHA3-256T miner' : 'BLAKE2b ASIC';
+  merge.disabled = bc3 || fjar || coin === 'ESF';
   if (merge.disabled) merge.checked = false;
   const chains = merge.checked ? [coin, 'ESF'] : [coin];
-  hint.textContent = fjar ? "Use FalconLink-Gateway v0.14.3 or newer with a FJAR CashAddr or CodeQuantum address." : merge.disabled
+  hint.textContent = bc3 ? "Use FalconLink-Gateway v0.16.0 or newer with the BC3Hash library and a synced BitcoinIII node." : fjar ? "Use FalconLink-Gateway v0.14.3 or newer with a FJAR CashAddr or CodeQuantum address." : merge.disabled
     ? 'ESF is standalone here. Choose XBT or XBTC to add ESF as an auxiliary chain.'
     : merge.checked ? 'Use a separate synced ESF node and payout address. ESF follows the primary payout mode.' : optional;
   document.querySelector('#nodes').textContent = chains.join(' + ') + (merge.checked ? ' nodes' : ' node');

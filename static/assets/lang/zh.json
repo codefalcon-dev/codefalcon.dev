@@ -45,7 +45,7 @@
   "Decentralized mining · Round rewards": "去中心化挖矿 · 轮次",
   "Build your own blocks locally with your node and compete for the same prizes as in Surge. Each coin runs its own FalconLink round, separate from regular Surge. A confirmed FalconLink Surge block starts the next round.": "使用自己的节点构建区块。 FalconLink Surge · 出块者: 45% · 其余钱包中工作量最高的两个: 20% / 12% · 所有钱包 (按工作量): 22% · 矿池费率: 1%.",
   "How FalconLink works →": "如何使用 FalconLink",
-  "Available on XBT, XBTC, ESF and FJAR. Merge mine ESF with XBT or XBTC using your own ESF node. ESF follows your payout mode and pays separately.": "支持: XBT, XBTC, ESF, FJAR. XBT + ESF / XBTC + ESF · 同一份算力可以用于多条兼容链，各链单独支付。",
+  "Available on XBT, XBTC, ESF, FJAR and BC3. Merge mine ESF with XBT or XBTC using your own ESF node. ESF follows your payout mode and pays separately.": "支持: XBT, XBTC, ESF, FJAR, BC3. XBT + ESF / XBTC + ESF · 同一份算力可以用于多条兼容链，各链单独支付。",
   "Live pool data": "实时数据",
   "Updating pool statistics…": "最新矿池统计...",
   "Miners online": "矿工",

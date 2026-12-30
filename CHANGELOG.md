@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.10.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.10.0) · 2026-12-30
+
+- Added BitcoinIII (BC3) to the FalconLink guide with TIDES and Surge ports.
+
 ## [1.9.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.9.0) · 2026-12-30
 
 - Browse 14 illustrated highlights covering pool modes, secure connections, explorers, mining tools and Tangem. Navigate with arrows, swipes or the keyboard.

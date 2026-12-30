@@ -34,7 +34,7 @@ p{margin:10px 0 0}
 h2{font-size:26px;letter-spacing:-.04em}
 h2:before{content:"// ";color:var(--ice);letter-spacing:-.1em;margin-right:6px}
 .coins,.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
-.coins{grid-template-columns:repeat(4,1fr)}
+.coins{grid-template-columns:repeat(5,1fr)}
 @media(max-width:1040px){.coins{grid-template-columns:repeat(2,1fr)}}
 button{display:grid;grid-template-columns:auto 1fr;align-items:center;text-align:left;background:#09131d;border:1px solid #314555;border-radius:6px;color:inherit;font:inherit;font-size:14px;padding:16px;column-gap:14px}
 button img{width:40px;grid-row:span 2}

@@ -45,7 +45,7 @@
   "Decentralized mining · Round rewards": "Minage décentralisé · Manche",
   "Build your own blocks locally with your node and compete for the same prizes as in Surge. Each coin runs its own FalconLink round, separate from regular Surge. A confirmed FalconLink Surge block starts the next round.": "Construisez vos propres blocs avec votre nœud. FalconLink Surge · Découvreur du bloc: 45% · Les deux autres portefeuilles ayant fourni le plus de travail: 20% / 12% · Tous les portefeuilles (Selon le travail): 22% · Frais du pool: 1%.",
   "How FalconLink works →": "Comment fonctionne FalconLink",
-  "Available on XBT, XBTC, ESF and FJAR. Merge mine ESF with XBT or XBTC using your own ESF node. ESF follows your payout mode and pays separately.": "Disponible pour: XBT, XBTC, ESF, FJAR. XBT + ESF / XBTC + ESF · Utilisez la même puissance de calcul sur des chaînes compatibles. Chaque chaîne paie séparément.",
+  "Available on XBT, XBTC, ESF, FJAR and BC3. Merge mine ESF with XBT or XBTC using your own ESF node. ESF follows your payout mode and pays separately.": "Disponible pour: XBT, XBTC, ESF, FJAR, BC3. XBT + ESF / XBTC + ESF · Utilisez la même puissance de calcul sur des chaînes compatibles. Chaque chaîne paie séparément.",
   "Live pool data": "Données en direct",
   "Updating pool statistics…": "Mise à jour des statistiques de la Pool...",
   "Miners online": "Mineurs",

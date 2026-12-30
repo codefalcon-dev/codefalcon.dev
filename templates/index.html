@@ -27,10 +27,10 @@
   <meta name="twitter:image:alt" content="CodeFalcon Signature Explorers — a robotic falcon above a neon city.">
 
   <link rel="preload" href="/assets/chakra-bold.ttf" as="font" crossorigin>
-  <link rel="stylesheet" href="/assets/home.css?v=181">
+  <link rel="stylesheet" href="/assets/home.css?v=190">
   <script type="module" src="/assets/home-events.js?v=1"></script>
   <link rel="stylesheet" href="/assets/language.css?v=151">
-  <script defer src="/assets/language.js?v=182"></script>
+  <script defer src="/assets/language.js?v=190"></script>
 </head>
 <body>
   <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol></svg>
@@ -49,41 +49,21 @@
     <section id="home" aria-label="CodeFalcon highlights" aria-roledescription="carousel">
       <h1 class="sr">CodeFalcon — Mining pool, explorers and software</h1>
       <div class="showcase">
-        <article style="--tone:var(--pool)">
-          <img class="art" alt="" src="/assets/scene-pool.svg?v=120">
-          <div class="eyebrow">01 / 04 &nbsp; · &nbsp; CodeFalcon</div>
-          <h2 data-heading="Mining pool">Mining <em>pool</em></h2>
-          <p>Choose your coin and payout mode. Follow your hashrate, accepted shares and blocks as you mine.</p>
-          <a class="cta" href="#pool">Explore the pool <span>↓</span></a>
+        {% for slide in slides %}
+        <article {% if not forloop.first %}hidden {% endif %}style="--tone:{{ slide.tone }}" aria-label="{{ forloop.counter }} / {{ slides|length }}">
+          <img class="art" alt="" src="/assets/scene-{{ slide.scene }}.svg?v=190">
+          <div class="eyebrow">{{ forloop.counter|stringformat:"02d" }} / {{ slides|length }} &nbsp; · &nbsp; <span>{% if slide.scene == 'tangem' %}Partner offer{% else %}CodeFalcon{% endif %}</span></div>
+          <h2{% if slide.scene != 'secure' and slide.scene != 'gateway' and slide.scene != 'gpu' and slide.scene != 'tangem' and slide.scene != 'explorers' %} data-heading="{{ slide.title }} {{ slide.accent }}"{% endif %}>{{ slide.title }} <em>{{ slide.accent }}</em></h2>
+          <p>{{ slide.copy }}</p>
+          <a class="cta" href="{{ slide.href }}"{% if slide.destination %} data-destination="{{ slide.destination }}"{% endif %}{% if slide.destination == 'pool' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ slide.action }}{% if not slide.destination %} <span>↓</span>{% elif slide.destination == 'pool' %} <span>↗</span>{% endif %}</a>
         </article>
-        <article hidden style="--tone:var(--explorers)">
-          <img class="art" alt="" src="/assets/scene-explorers.svg?v=120">
-          <div class="eyebrow">02 / 04 &nbsp; · &nbsp; CodeFalcon</div>
-          <h2>Signature <em>explorers</em></h2>
-          <p>From the latest block to a single output. Trace transactions and check wallet balances across {{ explorers|length }} chains.</p>
-          <a class="cta" href="#explorers">Find an explorer <span>↓</span></a>
-        </article>
-        <article hidden style="--tone:var(--software)">
-          <img class="art" alt="" src="/assets/scene-software.svg?v=120">
-          <div class="eyebrow">03 / 04 &nbsp; · &nbsp; CodeFalcon</div>
-          <h2 data-heading="Mining software">Mining <em>software</em></h2>
-          <p>Build blocks with your own node or put your GPU to work with our open-source mining tools.</p>
-          <a class="cta" href="#software">Meet the software <span>↓</span></a>
-        </article>
-        <article hidden style="--tone:var(--tangem)">
-          <img class="art" alt="" src="/assets/scene-tangem.svg?v=121">
-          <div class="eyebrow">04 / 04 &nbsp; · &nbsp; Partner offer</div>
-          <h2>Tangem <em>Wallet</em></h2>
-          <p>Looking for a hardware wallet? Explore Tangem and find the CodeFalcon promo code below.</p>
-          <a class="cta" href="#tangem">View offer <span>↓</span></a>
-        </article>
+        {% endfor %}
         <div class="controls">
-          <button aria-label="Show pool" aria-pressed="true"></button>
-          <button aria-label="Show explorers" aria-pressed="false"></button>
-          <button aria-label="Show software" aria-pressed="false"></button>
-          <button aria-label="Show Tangem" aria-pressed="false"></button>
+          <button id="previousSlide" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
           <button id="pause" aria-label="Pause slideshow">Ⅱ</button>
+          <button id="nextSlide" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
         </div>
+        <div class="slide-progress" aria-hidden="true">{% for slide in slides %}<i{% if forloop.first %} class="current"{% endif %}></i>{% endfor %}</div>
       </div>
       <a class="scroll" href="#pool">Scroll to explore <span>↓</span></a>
     </section>
@@ -101,7 +81,7 @@
           <a class="cta" id="pool-link" href="https://pool.codefalcon.dev/" data-destination="pool" target="_blank" rel="noopener">Open pool ↗</a>
         </div>
       </div>
-      <dl class="mode-guide modes" aria-label="Mining modes">
+      <dl id="pool-modes" class="mode-guide modes" aria-label="Mining modes">
         <div data-mode="SOLO">
           <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 22 7.5v9L12 22 2 16.5v-9zM2 7.5 12 13l10-5.5M12 13v9"/></svg>SOLO</dt>
           <dd><b>99% to the finder</b>Only the miner who finds the block gets paid. Accepted shares show your miner is working, but don’t earn partial rewards. The pool takes 1%.</dd>
@@ -271,6 +251,6 @@
     <p>I self-host all CodeFalcon services on my own servers. A 10 Gbit/s dark fiber connection links them to the internet through Cisco routers, switches and a Cisco firewall.</p>
     <aside><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 2 21h20Z M12 10v4m0 3v.2"/></svg><span>Downtime can happen. <b>Always configure a backup pool on every miner.</b></span></aside>
   </dialog>
-  <script type="module" src="/assets/home.js?v=172"></script>
+  <script type="module" src="/assets/home.js?v=190"></script>
 </body>
 </html>

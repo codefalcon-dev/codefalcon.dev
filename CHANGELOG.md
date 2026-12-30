@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.9.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.9.0) · 2026-12-30
+
+- Browse 14 illustrated highlights covering pool modes, secure connections, explorers, mining tools and Tangem. Navigate with arrows, swipes or the keyboard.
+
 ## [1.8.2](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.8.2) · 2026-12-30
 
 - Explain both SV2 channel types and link to the Stratum guide.

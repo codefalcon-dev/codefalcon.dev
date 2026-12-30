@@ -20,6 +20,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST, require_safe
 
 from click_stats import click
+from slides import stories
 from catalog import EXPLORERS, BTC_SUPPORT_ADDRESS
 from network import get, stats, SITES
 from products import CACHE
@@ -44,7 +45,7 @@ COIN_LOGOS = ' '.join(sorted(p.name for p in (ROOT/'static/assets/pools').iterdi
 def home(request):
     if request.method == 'POST':
         return HttpResponse(status=303,headers={'Location':request.get_full_path(),'Cache-Control':'no-store'})
-    return render(request,'index.html',{**CONTEXT, 'coin_logos':COIN_LOGOS})
+    return render(request,'index.html',{**CONTEXT, 'coin_logos':COIN_LOGOS, 'slides':stories(len(EXPLORERS))})
 
 
 @require_safe

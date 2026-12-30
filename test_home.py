@@ -172,3 +172,17 @@ class HomeTest(unittest.TestCase):
                 self.assertEqual(db.execute("select hits,visitors from totals where event='explorers'").fetchone(),(2,1))
                 click_stats.count('home',ip_address('192.0.2.1'),'2099-01-01')
                 self.assertEqual(db.execute('select count(*) from seen').fetchone(),(1,))
+
+class SlideTests(unittest.TestCase):
+    def test_stories(self):
+        from slides import stories
+        from xml.etree import ElementTree
+        assets=Path(__file__).parent/'static/assets'
+        cards=stories(12)
+        self.assertEqual(len({s.scene for s in cards}),14)
+        for s in cards:
+            ElementTree.parse(assets/('scene-'+s.scene+'.svg'))
+            for lang in (assets/'lang').glob('*.json'):
+                labels=json.loads(lang.read_text())
+                self.assertIn(s.action,labels)
+                self.assertIn(s.copy.replace('12 chains.', '{n} chains.'),labels)

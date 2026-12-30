@@ -103,7 +103,7 @@
     const observe = () => observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributeFilter:attrs});
     observe();
   }
-  fetch('/assets/lang/'+lang+'.json?v=182').then(r => {
+  fetch('/assets/lang/'+lang+'.json?v=190').then(r => {
     if (!r.ok) throw new Error('Dictionary unavailable');
     return r.json();
   }).then(apply).catch(() => {

@@ -268,7 +268,7 @@ for (const button of dialog.querySelectorAll('.address button')) {
 }
 
 const slides = [...document.querySelectorAll('.showcase article')];
-const controls = [...document.querySelectorAll('.controls [aria-pressed]')];
+const markers = [...document.querySelectorAll('.slide-progress i')];
 const pause = document.querySelector('#pause');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 let current = 0, paused = motion.matches, timer;
@@ -282,17 +282,40 @@ function schedule() {
 }
 function selectSlide(index) {
   current = index;
+  showcase.style.setProperty('--accent',slides[index].style.getPropertyValue('--tone'));
   slides.forEach((slide, i) => {
     slide.hidden = i !== index;
-    controls[i].setAttribute('aria-pressed',String(i === index));
+    markers[i].classList.toggle('current', i === index);
   });
   schedule();
 }
-controls.forEach((button,i) => button.onclick = () => selectSlide(i));
+function stepSlide(delta) {
+  selectSlide((current + delta + slides.length) % slides.length);
+}
+document.querySelector('#previousSlide').onclick = () => stepSlide(-1);
+document.querySelector('#nextSlide').onclick = () => stepSlide(1);
 pause.onclick = () => { paused = !paused; schedule(); };
 motion.onchange = () => { paused = motion.matches; schedule(); };
 document.addEventListener('visibilitychange',schedule);
 const showcase = document.querySelector('.showcase');
+showcase.addEventListener('keydown', event => {
+  if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  const link = event.target.matches('a');
+  stepSlide(event.key === 'ArrowLeft' ? -1 : 1);
+  if (link) slides[current].querySelector('a').focus({preventScroll:true});
+});
+let touch;
+showcase.addEventListener('touchstart', event => {
+  touch = event.touches.length === 1 ? event.touches[0] : null;
+}, {passive:true});
+showcase.addEventListener('touchend', event => {
+  if (!touch) return;
+  const dx = event.changedTouches[0].clientX - touch.clientX;
+  const dy = event.changedTouches[0].clientY - touch.clientY;
+  touch = null;
+  if (Math.abs(dx) > Math.max(48, 1.5 * Math.abs(dy))) stepSlide(dx < 0 ? 1 : -1);
+}, {passive:true});
 showcase.addEventListener('pointerenter', e=>{ if (e.pointerType==='mouse') clearTimeout(timer); });
 showcase.addEventListener('pointerleave', schedule);
 showcase.addEventListener('focusin',e=>{

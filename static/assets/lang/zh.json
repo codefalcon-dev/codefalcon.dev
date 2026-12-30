@@ -167,7 +167,7 @@
   "Check your GPUs with": "查看您的GPU",
   "Linux instructions ↗": "Linux 指示",
   "Do I need a node?": "我需要一个节点吗?",
-  "Not for direct pool mining. For decentralized FJAR mining, run a synced FJAR node and": "非直接矿池采矿,非分散的FJAR采矿,运行合成FJAR节点。",
+  "Not for direct pool mining. For decentralized FJAR/BC3 mining, run a synced FJAR/BC3 node and": "非直接矿池采矿,非分散的FJAR/BC3采矿,运行合成FJAR/BC3节点。",
   ". Connect FalconMiner to the gateway’s local Stratum port.": "将 FalconMiner 连接到门口的当地 Stratum 港口。",
   "Pool guide": "矿池指南",
   "Home": "家",

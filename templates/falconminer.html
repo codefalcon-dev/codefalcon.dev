@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="FalconMiner · NVIDIA GPU mining">
 <meta property="og:description" content="Mine FJAR and BC3 on Windows or Linux. Get FalconMiner and configure your connection to CodeFalcon Pool.">
-<meta property="og:image" content="https://codefalcon.dev/assets/products/desktop.png">
+<meta property="og:image" content="https://codefalcon.dev/assets/products/desktop.png?v={{ version }}">
 <meta property="og:image:alt" content="FalconMiner desktop preview with simulated mining activity">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/products/codefalcon.png?v={{ version }}">
@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="/assets/products/preview.css?v={{ version }}">
 <script defer src="/assets/products/preview.js?v={{ version }}"></script>
   <link rel="stylesheet" href="/assets/language.css?v=151">
-  <script defer src="/assets/language.js?v=151"></script>
+  <script defer src="/assets/language.js?v=1110"></script>
 </head>
 <body>
 <header><nav>
@@ -56,7 +56,7 @@
     <button data-mode="solo" aria-pressed="true">SOLO</button>
     <button data-mode="tides" aria-pressed="false">TIDES</button>
     <button data-mode="surge" aria-pressed="false">Surge</button>
-    <button data-mode="falconlink" aria-pressed="false">FalconLink</button>
+    <button data-mode="falconlink" aria-pressed="false">FalconLink TIDES</button>
     <button data-mode="falconlink-surge" aria-pressed="false">FalconLink Surge</button>
    </div>
    <div aria-live="polite">
@@ -74,7 +74,7 @@
    <p>Simulated activity, not a benchmark.</p>
    <details><summary>What hardware do I need?</summary><p id="hardware-info">NVIDIA Turing or newer (compute capability 7.5+) and a compatible driver. The prebuilt packages do not require the CUDA Toolkit. Linux needs Python 3.10+ and glibc 2.34+.</p></details>
    <details><summary>How do I start on Linux?</summary><p>Check your GPUs with <code>nvidia-smi -L</code>. Verify and extract the archive, then use the command line or add <code>--gui</code> for the desktop app. <a href="https://github.com/codefalcon-dev/falconminer#linux-cli">Linux instructions ↗</a></p></details>
-   <details><summary>Do I need a node?</summary><p>Not for direct pool mining. For decentralized FJAR mining, run a synced FJAR node and <a href="/falconlink/">FalconLink-Gateway →</a>. Connect FalconMiner to the gateway’s local Stratum port.</p></details>
+   <details><summary>Do I need a node?</summary><p>Not for direct pool mining. For decentralized FJAR/BC3 mining, run a synced FJAR/BC3 node and <a href="/falconlink/">FalconLink-Gateway →</a>. Connect FalconMiner to the gateway’s local Stratum port.</p></details>
   </section>
  </div>
 </main>

@@ -8,11 +8,9 @@ const hints={
 const byId=id=>document.getElementById(id);
 let coin='fjar',mode='solo';
 function update(){
- if(coin==='bc3' && mode.startsWith('falconlink'))mode='solo';
  const gateway=mode.startsWith('falconlink'),symbol=coin.toUpperCase();
  for(const button of document.querySelectorAll('[data-coin]'))button.setAttribute('aria-pressed',button.dataset.coin===coin);
  for(const button of document.querySelectorAll('[data-mode]')){
-  button.hidden=coin==='bc3' && button.dataset.mode.startsWith('falconlink');
   button.setAttribute('aria-pressed',button.dataset.mode===mode);
  }
  byId('help').textContent=gateway?'Choose FalconLink '+(mode==='falconlink'?'TIDES':'Surge')+' in your gateway. Use its actual LAN IP and local port below.':hints[mode];

@@ -167,7 +167,7 @@
   "Check your GPUs with": "Athugaðu skjákortin með",
   "Linux instructions ↗": "Leiðbeiningar fyrir Linux ↗",
   "Do I need a node?": "Þarf ég nóðu?",
-  "Not for direct pool mining. For decentralized FJAR mining, run a synced FJAR node and": "Ekki fyrir beina tengingu við poolið. Fyrir dreifstýrt FJAR-nám þarftu samstillta FJAR-nóðu og",
+  "Not for direct pool mining. For decentralized FJAR/BC3 mining, run a synced FJAR/BC3 node and": "Ekki fyrir beina tengingu við poolið. Fyrir dreifstýrt FJAR/BC3-nám þarftu samstillta FJAR/BC3-nóðu og",
   ". Connect FalconMiner to the gateway’s local Stratum port.": ". Tengdu FalconMiner við staðbundið Stratum-port gáttarinnar.",
   "Pool guide": "Leiðbeiningar",
   "Home": "Forsíða",

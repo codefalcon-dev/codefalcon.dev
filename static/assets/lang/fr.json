@@ -167,7 +167,7 @@
   "Check your GPUs with": "Vérifiez vos GPU",
   "Linux instructions ↗": "Les instructions Linux",
   "Do I need a node?": "Avez-vous besoin d’un node ?",
-  "Not for direct pool mining. For decentralized FJAR mining, run a synced FJAR node and": "Non pour la minéralisation directe de la Pool. Pour la minérisation FJAR décentralisée, exécutez un node FJAR synthétique et",
+  "Not for direct pool mining. For decentralized FJAR/BC3 mining, run a synced FJAR/BC3 node and": "Non pour la minéralisation directe de la Pool. Pour la minérisation FJAR/BC3 décentralisée, exécutez un node FJAR/BC3 synthétique et",
   ". Connect FalconMiner to the gateway’s local Stratum port.": "Connectez FalconMiner au port Stratum local de la porte.",
   "Pool guide": "Guide de Pool",
   "Home": "Maison",

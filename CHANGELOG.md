@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.11.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.11.0) · 2026-12-30
+
+- Choose FalconLink TIDES or Surge for BC3 and FJAR in the FalconMiner connection guide. Updated both product previews.
+
 ## [1.10.1](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.10.1) · 2026-12-30
 
 - Show BC3Hash and the BitcoinIII logo in the FalconLink social preview.

@@ -232,7 +232,7 @@
   "using the public key on the": "Halk anahtarını kullanarak,",
   "On supported coins, SV2 encrypts mining jobs and shares between your miner and the pool. Your payout mode and 1% fee stay the same.": "Desteklenen coinlerde SV2, madenciniz ile havuz arasındaki işleri ve payları şifreler. Ödeme modu ve %1 ücret değişmez.",
   "How to connect with SV2": "SV2 ile bağlantı",
-  "In your miner’s settings, select Stratum V2 and Standard Channels. Copy the SV2 endpoint and authority key from the dashboard. The key lets your miner verify the pool.": "Madenci ayarlarında Stratum V2 ve Standard Channels seçeneklerini seçin. Panelden SV2 adresini ve yetki anahtarını kopyalayın. Madenciniz bu anahtarla havuzun kimliğini doğrular.",
+  "In your miner’s settings, select Stratum V2 and Standard Channels or Extended Channels. Copy the SV2 endpoint and authority key from the dashboard. The key lets your miner verify the pool.": "Madenci ayarlarında Stratum V2 ve Standard Channels veya Extended Channels seçeneklerini seçin. Panelden SV2 adresini ve yetki anahtarını kopyalayın. Madenciniz bu anahtarla havuzun kimliğini doğrular.",
   "Enter the payout address and worker name as shown on the dashboard. Start mining and check for accepted shares. If your miner only supports SV1, select SV1 instead.": "Ödeme adresini ve işçi adını panelde gösterildiği gibi girin. Madenciliği başlatıp kabul edilen payları kontrol edin. Madenciniz yalnızca SV1 destekliyorsa SV1 seçin.",
   "Choose a coin, select a mining mode, then choose SV2 next to the Stratum address on the pool dashboard.": "Önce coini, ardından madencilik modunu seçin. Son olarak havuz panelinde Stratum adresinin yanındaki SV2 seçeneğine basın.",
   "Open SV2": "SV2’yi aç",

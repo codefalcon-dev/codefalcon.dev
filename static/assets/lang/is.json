@@ -232,7 +232,7 @@
   "Price charts": "Verðrit",
   "On supported coins, SV2 encrypts mining jobs and shares between your miner and the pool. Your payout mode and 1% fee stay the same.": "Á studdum myntum dulkóðar SV2 verkefni og vinnusönnur milli námutækisins og poolsins. Útgreiðsluleiðin og 1% gjaldið haldast óbreytt.",
   "How to connect with SV2": "Tenging með SV2",
-  "In your miner’s settings, select Stratum V2 and Standard Channels. Copy the SV2 endpoint and authority key from the dashboard. The key lets your miner verify the pool.": "Veldu Stratum V2 og Standard Channels í stillingum námutækisins. Afritaðu SV2-tengislóðina og auðkennislykilinn af stjórnborðinu. Tækið notar lykilinn til að staðfesta að það sé tengt réttu pooli.",
+  "In your miner’s settings, select Stratum V2 and Standard Channels or Extended Channels. Copy the SV2 endpoint and authority key from the dashboard. The key lets your miner verify the pool.": "Veldu Stratum V2 og Standard Channels eða Extended Channels í stillingum námutækisins. Afritaðu SV2-tengislóðina og auðkennislykilinn af stjórnborðinu. Tækið notar lykilinn til að staðfesta að það sé tengt réttu pooli.",
   "Enter the payout address and worker name as shown on the dashboard. Start mining and check for accepted shares. If your miner only supports SV1, select SV1 instead.": "Sláðu inn útgreiðsluheimilisfang og heiti tækis eins og sýnt er á stjórnborðinu. Ræstu nám og athugaðu hvort vinnusönnur séu samþykktar. Veldu SV1 ef tækið styður aðeins SV1.",
   "Choose a coin, select a mining mode, then choose SV2 next to the Stratum address on the pool dashboard.": "Veldu mynt, síðan námuleið og loks SV2 við hliðina á Stratum-slóðinni á stjórnborði poolsins.",
   "Open SV2": "Opna SV2",

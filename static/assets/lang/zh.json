@@ -232,7 +232,7 @@
   "using the public key on the": "使用公共钥匙在",
   "On supported coins, SV2 encrypts mining jobs and shares between your miner and the pool. Your payout mode and 1% fee stay the same.": "对于支持的币种，SV2 会加密矿机与矿池之间的挖矿任务和工作份额。支付模式和 1% 的费率保持不变。",
   "How to connect with SV2": "如何使用 SV2 连接",
-  "In your miner’s settings, select Stratum V2 and Standard Channels. Copy the SV2 endpoint and authority key from the dashboard. The key lets your miner verify the pool.": "在矿机设置中选择 Stratum V2 和 Standard Channels。从面板复制 SV2 连接地址和认证公钥。矿机可用此公钥验证矿池身份。",
+  "In your miner’s settings, select Stratum V2 and Standard Channels or Extended Channels. Copy the SV2 endpoint and authority key from the dashboard. The key lets your miner verify the pool.": "在矿机设置中选择 Stratum V2 和 Standard Channels 或 Extended Channels。从面板复制 SV2 连接地址和认证公钥。矿机可用此公钥验证矿池身份。",
   "Enter the payout address and worker name as shown on the dashboard. Start mining and check for accepted shares. If your miner only supports SV1, select SV1 instead.": "按面板提示输入收款地址和矿工名。启动挖矿，确认工作份额已被接受。如果矿机仅支持 SV1，请选择 SV1。",
   "Choose a coin, select a mining mode, then choose SV2 next to the Stratum address on the pool dashboard.": "先选择币种，再选择挖矿模式，最后在矿池面板的 Stratum 地址旁选择 SV2。",
   "Open SV2": "打开 SV2",

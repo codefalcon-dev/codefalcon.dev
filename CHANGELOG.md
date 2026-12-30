@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.8.2](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.8.2) · 2026-12-30
+
+- Explain both SV2 channel types and link to the Stratum guide.
+
 ## [1.8.1](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.8.1) · 2026-12-30
 
 - Link to Stratum SSL setup for TLS-capable Stratum V1 miners.

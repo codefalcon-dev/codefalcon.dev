@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="/assets/home.css?v=181">
   <script type="module" src="/assets/home-events.js?v=1"></script>
   <link rel="stylesheet" href="/assets/language.css?v=151">
-  <script defer src="/assets/language.js?v=181"></script>
+  <script defer src="/assets/language.js?v=182"></script>
 </head>
 <body>
   <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol></svg>
@@ -131,12 +131,13 @@
       <div class="sv2-panel" id="sv2">
         <div class="sv2-about">
           <h3><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>Stratum V2 <em>SV2</em></h3>
+          <a href="https://pool.codefalcon.dev/stratum/" class="protocol-guide">SV1 · SV1 SSL · SV2 ↗</a>
           <p>On supported coins, SV2 encrypts mining jobs and shares between your miner and the pool. Your payout mode and 1% fee stay the same.</p>
           <details class="payout-note">
             <summary>How to connect with SV2</summary>
             <ol>
               <li>Choose a coin, select a mining mode, then choose SV2 next to the Stratum address on the pool dashboard.</li>
-              <li>In your miner’s settings, select Stratum V2 and Standard Channels. Copy the SV2 endpoint and authority key from the dashboard. The key lets your miner verify the pool.</li>
+              <li>In your miner’s settings, select Stratum V2 and Standard Channels or Extended Channels. Copy the SV2 endpoint and authority key from the dashboard. The key lets your miner verify the pool.</li>
               <li>Enter the payout address and worker name as shown on the dashboard. Start mining and check for accepted shares. If your miner only supports SV1, select SV1 instead.</li>
             </ol>
           </details>

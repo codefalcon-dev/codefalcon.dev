@@ -232,7 +232,7 @@
   "using the public key on the": "Используйте общественный ключ на",
   "On supported coins, SV2 encrypts mining jobs and shares between your miner and the pool. Your payout mode and 1% fee stay the same.": "Для поддерживаемых монет SV2 шифрует задания и шары между майнером и пулом. Режим выплат и комиссия 1% не меняются.",
   "How to connect with SV2": "Как подключиться по SV2",
-  "In your miner’s settings, select Stratum V2 and Standard Channels. Copy the SV2 endpoint and authority key from the dashboard. The key lets your miner verify the pool.": "В настройках майнера выберите Stratum V2 и Standard Channels. Скопируйте адрес SV2 и ключ авторизации из панели. Этот ключ позволяет майнеру проверить подлинность пула.",
+  "In your miner’s settings, select Stratum V2 and Standard Channels or Extended Channels. Copy the SV2 endpoint and authority key from the dashboard. The key lets your miner verify the pool.": "В настройках майнера выберите Stratum V2 и Standard Channels или Extended Channels. Скопируйте адрес SV2 и ключ авторизации из панели. Этот ключ позволяет майнеру проверить подлинность пула.",
   "Enter the payout address and worker name as shown on the dashboard. Start mining and check for accepted shares. If your miner only supports SV1, select SV1 instead.": "Введите адрес выплат и имя воркера, как показано в панели. Запустите майнинг и проверьте принятые шары. Если майнер поддерживает только SV1, выберите SV1.",
   "Choose a coin, select a mining mode, then choose SV2 next to the Stratum address on the pool dashboard.": "Выберите монету, затем режим майнинга и нажмите SV2 рядом с адресом Stratum в панели пула.",
   "Open SV2": "Открыть SV2",

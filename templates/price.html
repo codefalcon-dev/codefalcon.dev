@@ -61,7 +61,7 @@
     .btn.coffee{border-color:#3a1a1a; background:linear-gradient(135deg, rgba(239,68,68,.30), rgba(127,29,29,.18))}
     .btn.coffee:hover{background:linear-gradient(135deg, rgba(239,68,68,.40), rgba(127,29,29,.28))}
     .btn.active{background:linear-gradient(135deg, rgba(239,68,68,.22), rgba(127,29,29,.22)); border-color:#3a1a1a}
-  </style>
+  body{margin:0;background:#050d14;color:#eff8ff} .wrap{box-sizing:border-box;width:100%} .grid>*{min-width:0} .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))} .controls{flex-wrap:wrap} canvas{max-width:100%}</style>
 
   <style>
     :root{ --bg:#000; --card:#0b0b0b; --ring:#1a1a1a; --text:#fff; --muted:#c8c8c8; --red:#ef4444; --chip:#111; }
@@ -101,31 +101,12 @@
   <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
   <link rel="stylesheet" href="/assets/language.css?v=151">
   <script defer src="/assets/language.js?v=151"></script>
+<link rel="stylesheet" href="/assets/signature.css?v=1130">
 </head>
-<body>
+<body id="top">
 
-  <div class="wrap">          <header>
-    <a class="brand" href="/" aria-label="Home">
-      <div class="logo">
-                  <img class="brandmark" src="/assets/cf-logo.png" alt="CodeFalcon logo" width="44" height="44" loading="eager">
-              </div>
-      <div>
-        <h1>CodeFalcon</h1>
-        <div class="tag">Blockchain • Explorers • API • Tools</div>
-      </div>
-    </a>
-
-    <div class="actions">{% include 'languages.html' %}
-              <a class="btn active" href="/">Home</a>
-
-              <button class="btn coffee" type="button"
-                onclick="window.openDonate ? openDonate() : (location.href='/?donate=1')"
-                aria-haspopup="dialog" aria-controls="donate-modal">
-          Buy me a coffee
-        </button>
-          </div>
-  </header>
-
+  <header class="cfTop cfProduct cfPrices">{% include 'wordmark.html' %}<span class="cfTitle">Prices</span><div class="cfRight"><a href="/">Home</a><a href="/?donate=1">Buy me a beer</a>{% include 'languages.html' %}</div></header>
+  <div class="wrap">
     <section class="controls">
       <span class="chip">Historical prices (USD)</span>
       <label>Days:
@@ -143,8 +124,8 @@
 
     <section class="grid" id="grid"></section>
 
-    <footer class="muted" style="margin-top:18px">© {% now "Y" %} CodeFalcon — price charts</footer>
   </div>
+  {% include 'product_footer.html' %}
   <script>
     const COINS  = [{"ticker":"PEP","name":"Pepecoin"},{"ticker":"SHIC","name":"Shibacoin"},{"ticker":"BC2","name":"Bitcoin II"},{"ticker":"FIX","name":"Fixedcoin"},{"ticker":"BBLU","name":"Bitcoin Blu"},{"ticker":"NITO","name":"Nito"}];
     const grid   = document.getElementById('grid');

@@ -31,12 +31,13 @@
   <script type="module" src="/assets/home-events.js?v=1"></script>
   <link rel="stylesheet" href="/assets/language.css?v=151">
   <script defer src="/assets/language.js?v=1120"></script>
+<link rel="stylesheet" href="/assets/signature.css?v=1130">
 </head>
-<body>
+<body id="top">
   <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol></svg>
-  <header>
-    <a class="brand" href="#home" aria-label="CodeFalcon home"><span>Code<span>Falcon</span></span></a>
-    <nav aria-label="Sections"><a href="#pool">Pool</a><a href="#explorers">Explorers</a><a href="#software">Software</a><a href="#tangem">Tangem</a><a href="#friends">Friends</a></nav>
+  <header class="cfTop">
+    {% include 'wordmark.html' with home_url='#home' %}
+    <nav class="cfNav" aria-label="Sections"><a href="#pool">Pool</a><a href="#explorers">Explorers</a><a href="#software">Software</a><a href="#tangem">Tangem</a><a href="#friends">Friends</a></nav>
     <div class="header-tools">
       <button id="support" aria-label="Buy me a beer" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8v12q0 2 2 2h9q2 0 2-2V8M17 10h3q2 0 2 2v4q0 2-2 2h-3M8 11v7m5-7v7M5 8a3 3 0 1 1 1-5.8 4 4 0 0 1 7 0A3.5 3.5 0 1 1 16 8Z"/></svg>
@@ -229,11 +230,15 @@
     </section>
   </main>
   <dialog id="zoom" aria-label="Software preview"><form method="dialog"><button aria-label="Close preview">✕</button></form><img alt=""></dialog>
-  <footer>
+  <footer class="cfFoot">
+    {% include 'wordmark.html' with home_url='#home' %}
+    <div class="cfLinks">
     <a class="service-link" href="https://status.codefalcon.dev/" target="_blank" rel="noopener noreferrer">Status ↗</a>
-    <span>© {% now "Y" %} CodeFalcon <a class="version" href="https://github.com/codefalcon-dev/codefalcon.dev/blob/v{{ version }}/CHANGELOG.md" title="Changelog">v{{ version }}</a></span>
     <a class="source" href="https://github.com/codefalcon-dev/codefalcon.dev" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>Open source ↗</a>
+    </div>
+    <span class="cfEnd">© {% now "Y" %} <a class="version" href="https://github.com/codefalcon-dev/codefalcon.dev/blob/v{{ version }}/CHANGELOG.md" title="Changelog">v{{ version }}</a></span>
     <span class="clock"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><time></time></span>
+    <a class="cfUp" href="#home" aria-label="Back to top">↑</a>
   </footer>
   <dialog id="donate-dialog" aria-labelledby="donate-title">
     <form method="dialog"><button aria-label="Close">✕</button></form>

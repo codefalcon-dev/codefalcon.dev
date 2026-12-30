@@ -28,13 +28,10 @@
 <script defer src="/assets/products/preview.js?v={{ version }}"></script>
   <link rel="stylesheet" href="/assets/language.css?v=151">
   <script defer src="/assets/language.js?v=1110"></script>
+<link rel="stylesheet" href="/assets/signature.css?v=1130">
 </head>
-<body>
-<header><nav>
- <a class="brand" href="/"><img src="/assets/products/codefalcon.png?v={{ version }}" alt="">CODE<b>FALCON</b></a>
- <a href="/#software">← Software</a>
-{% include 'languages.html' %}
-</nav></header>
+<body id="top">
+{% include 'product_header.html' with product='FalconLink' %}
 <main>
  <section class="hero"><div class="wrap">
   <small>/// Signature &nbsp; / &nbsp; BLAKE2b v2 · SHA3-256T</small>
@@ -113,6 +110,6 @@
  <form method="dialog"><small id="preview-title">FalconLink dashboard</small><button aria-label="Close preview" autofocus>×</button></form>
  <div class="preview-scroll"><button class="preview-zoom" aria-label="Zoom to actual size" aria-pressed="false"></button></div>
 </dialog>
-<footer><nav><a href="https://pool.codefalcon.dev/?coin=xbt&amp;mode=falconlink#dashboard">CodeFalcon Pool</a><a href="/falconminer/">FalconMiner</a><a href="https://pool.codefalcon.dev/guide/">Pool guide →</a></nav></footer>
+{% include 'product_footer.html' with product='falconlink' %}
 </body>
 </html>

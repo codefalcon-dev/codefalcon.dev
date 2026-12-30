@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.13.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.13.0) · 2026-12-30
+
+- Unify Signature navigation and compact footers on Home, FalconLink, FalconMiner and Prices.
+
 ## [1.12.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.12.0) · 2026-12-30
 
 - Link to service status and hide unavailable pool and explorer readings while keeping the site usable.

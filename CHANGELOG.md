@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.10.1](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.10.1) · 2026-12-30
+
+- Show BC3Hash and the BitcoinIII logo in the FalconLink social preview.
+
 ## [1.10.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.10.0) · 2026-12-30
 
 - Added BitcoinIII (BC3) to the FalconLink guide with TIDES and Surge ports.

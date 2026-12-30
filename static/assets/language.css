@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 CodeFalcon | SPDX-License-Identifier: MIT */
 .header-tools{display:flex;align-items:center;gap:12px;justify-self:end}
 #languages{position:relative;flex:none;color:#f4fbff;font:700 13px/17px Chakra,Arial,sans-serif;direction:ltr;letter-spacing:normal;text-transform:none}
 #languages summary,#languages button{display:flex;align-items:center;gap:8px;cursor:pointer;justify-content:flex-start;color:inherit}

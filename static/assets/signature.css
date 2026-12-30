@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 CodeFalcon | SPDX-License-Identifier: MIT */
 /* Signature navigation and condensed footer. */
 @font-face{font-family:Signature;src:url(/assets/chakra-bold.ttf);font-display:swap;font-weight:700}
 :root{--cf-side:clamp(16px,3.5vw,70px);--cf-ink:#54f5ff;--cf-font:Signature,system-ui,sans-serif}

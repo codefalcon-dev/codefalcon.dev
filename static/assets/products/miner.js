@@ -1,3 +1,5 @@
+// Copyright (c) 2026 CodeFalcon
+// SPDX-License-Identifier: MIT
 'use strict';
 const coins={fjar:{solo:8758,tides:8858,surge:9058},bc3:{solo:8757,tides:8857,surge:9057}};
 const hints={

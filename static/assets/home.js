@@ -1,3 +1,5 @@
+// Copyright (c) 2026 CodeFalcon
+// SPDX-License-Identifier: MIT
 import {displayBalance} from './amount.js?v=120';
 import {confirmedBalance} from "/assets/confirmed-balance.js?v=2";
 const clock = document.querySelector('time');

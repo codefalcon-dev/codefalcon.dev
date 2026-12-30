@@ -1,3 +1,5 @@
+# Copyright (c) 2026 CodeFalcon
+# SPDX-License-Identifier: MIT
 """Homepage stories. The template derives navigation and slide numbers from this list."""
 from typing import NamedTuple
 

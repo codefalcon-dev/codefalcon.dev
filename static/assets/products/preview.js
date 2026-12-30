@@ -1,3 +1,5 @@
+// Copyright (c) 2026 CodeFalcon
+// SPDX-License-Identifier: MIT
 (() => {
  const trigger = document.querySelector('.preview-open');
  const dialog = document.querySelector('.preview-dialog');

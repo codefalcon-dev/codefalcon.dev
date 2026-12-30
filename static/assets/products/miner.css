@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 CodeFalcon | SPDX-License-Identifier: MIT */
 .downloads,.modes{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .downloads,.version,.answers p{font-size:14px}
 .version{margin-top:10px}

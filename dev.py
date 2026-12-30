@@ -1,3 +1,5 @@
+# Copyright (c) 2026 CodeFalcon
+# SPDX-License-Identifier: MIT
 """Loopback-only development server with static assets."""
 from wsgiref.simple_server import make_server
 

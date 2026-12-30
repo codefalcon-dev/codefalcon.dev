@@ -1,3 +1,4 @@
+<!-- Copyright (c) 2026 CodeFalcon | SPDX-License-Identifier: MIT -->
 # Changelog
 
 ## [1.13.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.13.0) · 2026-12-30

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 CodeFalcon
+# SPDX-License-Identifier: MIT
 EXPLORERS = [
     ('Bitcoin', 'BTC', 'btc', 'https://btcblocks.net/', '#ffab3d'),
     ('Bitcoin Cash', 'BCH', 'bch', 'https://bchblocks.net/', '#23e4af'),

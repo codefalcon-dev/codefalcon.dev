@@ -1,3 +1,5 @@
+// Copyright (c) 2026 CodeFalcon
+// SPDX-License-Identifier: MIT
 const surge = document.querySelector('#surge');
 const surgePorts = { BC3: 28929, FJAR: 28926, XBT: 28925, XBTC: 28927, ESF: 28928 };
 const ports = { BC3: 28919, FJAR: 28916, XBT: 28915, XBTC: 28917, ESF: 28918 };

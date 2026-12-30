@@ -1,3 +1,5 @@
+// Copyright (c) 2026 CodeFalcon
+// SPDX-License-Identifier: MIT
 // Only send the predefined destination label, never the URL or search field.
 export function countDestination(label) {
   if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;

@@ -1,3 +1,5 @@
+// Copyright (c) 2026 CodeFalcon
+// SPDX-License-Identifier: MIT
 // BTC and DOGE: prefer our indexed explorers, then try a public provider.
 export async function confirmedBalance(network, address, signal) {
   const options = {signal, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error'};

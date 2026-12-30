@@ -1,3 +1,5 @@
+# Copyright (c) 2026 CodeFalcon
+# SPDX-License-Identifier: MIT
 """CodeFalcon Signature Explorers — Django WSGI application."""
 import json
 import math

@@ -1,3 +1,5 @@
+// Copyright (c) 2026 CodeFalcon
+// SPDX-License-Identifier: MIT
 (() => {
   const languages = [
     ['en','us','English'],['is','is','Íslenska'],['es','es','Español'],

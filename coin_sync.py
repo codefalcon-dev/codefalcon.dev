@@ -1,3 +1,5 @@
+# Copyright (c) 2026 CodeFalcon
+# SPDX-License-Identifier: MIT
 """Read public catalog data without executing third-party JavaScript."""
 import hashlib
 import io

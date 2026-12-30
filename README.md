@@ -1,3 +1,4 @@
+<!-- Copyright (c) 2026 CodeFalcon | SPDX-License-Identifier: MIT -->
 <div align="center">
 
 <img src="static/assets/products/codefalcon.png" width="68" alt="CodeFalcon">

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 CodeFalcon
+# SPDX-License-Identifier: MIT
 """First-party daily counters. No URLs, cookies, wallet strings or raw IPs in storage."""
 import hmac
 import ipaddress

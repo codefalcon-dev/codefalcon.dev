@@ -1,3 +1,5 @@
+# Copyright (c) 2026 CodeFalcon
+# SPDX-License-Identifier: MIT
 asgiref==3.14.0
 certifi==2026.11.20
 charset-normalizer==3.5.3

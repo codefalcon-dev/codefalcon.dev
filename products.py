@@ -1,3 +1,5 @@
+# Copyright (c) 2026 CodeFalcon
+# SPDX-License-Identifier: MIT
 """Cache public product metadata for the pool website, without GitHub credentials."""
 import os
 import hashlib

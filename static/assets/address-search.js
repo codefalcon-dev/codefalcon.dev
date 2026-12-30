@@ -1,3 +1,5 @@
+// Copyright (c) 2026 CodeFalcon
+// SPDX-License-Identifier: MIT
 import {displayBalance} from './amount.js?v=120';
 import {countDestination} from './home-events.js?v=1';
 import {confirmedBalance} from './confirmed-balance.js?v=2';

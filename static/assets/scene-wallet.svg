@@ -1,3 +1,4 @@
+<!-- Copyright (c) 2026 CodeFalcon | SPDX-License-Identifier: MIT -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 170" fill="none" stroke="#53f5b2" stroke-linejoin="round">
  <defs>
   <radialGradient id="halo"><stop stop-color="#53f5b2" stop-opacity=".27"/><stop offset="1" stop-color="#5272ff" stop-opacity="0"/></radialGradient>

@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.12.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.12.0) · 2026-12-30
+
+- Link to service status and hide unavailable pool and explorer readings while keeping the site usable.
+
 ## [1.11.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.11.0) · 2026-12-30
 
 - Choose FalconLink TIDES or Surge for BC3 and FJAR in the FalconMiner connection guide. Updated both product previews.

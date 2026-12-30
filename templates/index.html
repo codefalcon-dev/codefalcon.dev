@@ -27,10 +27,10 @@
   <meta name="twitter:image:alt" content="CodeFalcon Signature Explorers — a robotic falcon above a neon city.">
 
   <link rel="preload" href="/assets/chakra-bold.ttf" as="font" crossorigin>
-  <link rel="stylesheet" href="/assets/home.css?v=190">
+  <link rel="stylesheet" href="/assets/home.css?v=1120">
   <script type="module" src="/assets/home-events.js?v=1"></script>
   <link rel="stylesheet" href="/assets/language.css?v=151">
-  <script defer src="/assets/language.js?v=1100"></script>
+  <script defer src="/assets/language.js?v=1120"></script>
 </head>
 <body>
   <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol></svg>
@@ -45,6 +45,7 @@
       {% include 'languages.html' %}
     </div>
   </header>
+  <aside id="service-notice" role="status" hidden><span></span><a href="https://status.codefalcon.dev/" target="_blank" rel="noopener noreferrer">Status ↗</a></aside>
   <main>
     <section id="home" aria-label="CodeFalcon highlights" aria-roledescription="carousel">
       <h1 class="sr">CodeFalcon — Mining pool, explorers and software</h1>
@@ -229,6 +230,7 @@
   </main>
   <dialog id="zoom" aria-label="Software preview"><form method="dialog"><button aria-label="Close preview">✕</button></form><img alt=""></dialog>
   <footer>
+    <a class="service-link" href="https://status.codefalcon.dev/" target="_blank" rel="noopener noreferrer">Status ↗</a>
     <span>© {% now "Y" %} CodeFalcon <a class="version" href="https://github.com/codefalcon-dev/codefalcon.dev/blob/v{{ version }}/CHANGELOG.md" title="Changelog">v{{ version }}</a></span>
     <a class="source" href="https://github.com/codefalcon-dev/codefalcon.dev" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>Open source ↗</a>
     <span class="clock"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><time></time></span>
@@ -251,6 +253,6 @@
     <p>I self-host all CodeFalcon services on my own servers. A 10 Gbit/s dark fiber connection links them to the internet through Cisco routers, switches and a Cisco firewall.</p>
     <aside><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 2 21h20Z M12 10v4m0 3v.2"/></svg><span>Downtime can happen. <b>Always configure a backup pool on every miner.</b></span></aside>
   </dialog>
-  <script type="module" src="/assets/home.js?v=190"></script>
+  <script type="module" src="/assets/home.js?v=1120"></script>
 </body>
 </html>

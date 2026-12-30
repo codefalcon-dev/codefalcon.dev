@@ -1,4 +1,8 @@
 {
+  "Live data is temporarily unavailable.": "ライブデータを取得できません。",
+  "Pool statistics are temporarily unavailable.": "プール統計を取得できません。",
+  "Explorer data unavailable:": "データを取得できないエクスプローラー：",
+  "Status ↗": "稼働状況 ↗",
   "CodeFalcon home": "CodeFalcon · ホーム >",
   "Sections": "セクション",
   "Pool": "プール",

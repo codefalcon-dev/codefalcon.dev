@@ -188,15 +188,34 @@ async function refreshStats() {
   } finally {
     refreshing = false;
   }
+  const missing = [];
+  const unavailable = !Array.isArray(stats.pools) || stats.poolsStale;
   for (const element of readouts) {
     const network = element.dataset.network;
     const price = stats.prices?.[network];
     const height = stats[network];
+    element.hidden = !Number.isSafeInteger(height);
+    if (element.hidden) missing.push(network);
     element.querySelector('.price').textContent = Number.isFinite(price) && price > 0
       ? (price < 1e-8 ? '<$0.00000001' : usd.format(price)) : '';
     element.querySelector('.height').textContent = Number.isSafeInteger(height) ? '#' + height.toLocaleString('en-US') : '';
   }
   renderPools(stats.pools, stats.poolsStale, stats.minersOnline);
+  document.querySelector('.metrics').hidden = unavailable;
+  document.querySelector('#pool-coins').hidden = !directory.length;
+  const notice = document.querySelector('#service-notice');
+  const messages = [];
+  if (!stats.prices) messages.push('Live data is temporarily unavailable.');
+  else {
+    if (unavailable) messages.push('Pool statistics are temporarily unavailable.');
+    if (missing.length) messages.push('Explorer data unavailable:', missing.join(', '));
+  }
+  notice.hidden = !messages.length;
+  notice.querySelector('span').replaceChildren(...messages.map(text => {
+    const span = document.createElement('span');
+    span.textContent = text;
+    return span;
+  }));
   renderFriends(stats);
 }
 renderPools();

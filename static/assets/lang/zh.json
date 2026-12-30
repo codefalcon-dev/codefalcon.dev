@@ -236,5 +236,6 @@
   "Enter the payout address and worker name as shown on the dashboard. Start mining and check for accepted shares. If your miner only supports SV1, select SV1 instead.": "按面板提示输入收款地址和矿工名。启动挖矿，确认工作份额已被接受。如果矿机仅支持 SV1，请选择 SV1。",
   "Choose a coin, select a mining mode, then choose SV2 next to the Stratum address on the pool dashboard.": "先选择币种，再选择挖矿模式，最后在矿池面板的 Stratum 地址旁选择 SV2。",
   "Open SV2": "打开 SV2",
-  "Every coin and mining mode supports IPv4 and IPv6. Use the same hostname and port for either.": "所有币种和挖矿模式均支持 IPv4 和 IPv6。两者使用相同的主机名和端口。"
+  "Every coin and mining mode supports IPv4 and IPv6. Use the same hostname and port for either.": "所有币种和挖矿模式均支持 IPv4 和 IPv6。两者使用相同的主机名和端口。",
+  "Choose SSL on the pool dashboard to encrypt Stratum V1 on any supported coin and payout mode. Your miner must support TLS.": "在矿池面板中选择 SSL，即可为所有支持的币种和支付模式加密 Stratum V1。矿机必须支持 TLS。"
 }

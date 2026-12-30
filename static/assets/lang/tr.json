@@ -236,5 +236,6 @@
   "Enter the payout address and worker name as shown on the dashboard. Start mining and check for accepted shares. If your miner only supports SV1, select SV1 instead.": "Ödeme adresini ve işçi adını panelde gösterildiği gibi girin. Madenciliği başlatıp kabul edilen payları kontrol edin. Madenciniz yalnızca SV1 destekliyorsa SV1 seçin.",
   "Choose a coin, select a mining mode, then choose SV2 next to the Stratum address on the pool dashboard.": "Önce coini, ardından madencilik modunu seçin. Son olarak havuz panelinde Stratum adresinin yanındaki SV2 seçeneğine basın.",
   "Open SV2": "SV2’yi aç",
-  "Every coin and mining mode supports IPv4 and IPv6. Use the same hostname and port for either.": "Tüm coinler ve madencilik modları IPv4 ve IPv6 destekler. Her ikisi için de aynı sunucu adını ve bağlantı noktasını kullanın."
+  "Every coin and mining mode supports IPv4 and IPv6. Use the same hostname and port for either.": "Tüm coinler ve madencilik modları IPv4 ve IPv6 destekler. Her ikisi için de aynı sunucu adını ve bağlantı noktasını kullanın.",
+  "Choose SSL on the pool dashboard to encrypt Stratum V1 on any supported coin and payout mode. Your miner must support TLS.": "Desteklenen tüm coin ve ödeme modlarında Stratum V1 bağlantısını şifrelemek için havuz panelinde SSL seçin. Madenciniz TLS desteklemelidir."
 }

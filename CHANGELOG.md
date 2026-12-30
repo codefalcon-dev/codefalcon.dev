@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.8.1](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.8.1) · 2026-12-30
+
+- Link to Stratum SSL setup for TLS-capable Stratum V1 miners.
+
 ## [1.8.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.8.0) · 2026-12-29
 
 - Explain IPv4 and IPv6 support across all CodeFalcon Pool coins and mining modes.

@@ -236,5 +236,6 @@
   "Enter the payout address and worker name as shown on the dashboard. Start mining and check for accepted shares. If your miner only supports SV1, select SV1 instead.": "表示に従って受取アドレスとワーカー名を入力します。マイニングを開始し、シェアが承認されることを確認します。SV1 のみに対応する場合は SV1 を選択してください。",
   "Choose a coin, select a mining mode, then choose SV2 next to the Stratum address on the pool dashboard.": "通貨、マイニングモードの順に選び、プールのダッシュボードで Stratum アドレスの横にある SV2 を選択します。",
   "Open SV2": "SV2 を開く",
-  "Every coin and mining mode supports IPv4 and IPv6. Use the same hostname and port for either.": "すべての通貨とマイニングモードで IPv4 と IPv6 に対応しています。どちらも同じホスト名とポートで接続できます。"
+  "Every coin and mining mode supports IPv4 and IPv6. Use the same hostname and port for either.": "すべての通貨とマイニングモードで IPv4 と IPv6 に対応しています。どちらも同じホスト名とポートで接続できます。",
+  "Choose SSL on the pool dashboard to encrypt Stratum V1 on any supported coin and payout mode. Your miner must support TLS.": "プールのダッシュボードで SSL を選ぶと、対応するすべての通貨と支払いモードで Stratum V1 を暗号化できます。マイナーは TLS に対応している必要があります。"
 }

@@ -236,5 +236,6 @@
   "Enter the payout address and worker name as shown on the dashboard. Start mining and check for accepted shares. If your miner only supports SV1, select SV1 instead.": "Informe o endereço de pagamento e o nome do worker conforme o painel. Inicie a mineração e verifique as shares aceitas. Se o minerador só for compatível com SV1, selecione SV1.",
   "Choose a coin, select a mining mode, then choose SV2 next to the Stratum address on the pool dashboard.": "Escolha uma moeda, selecione o modo de mineração e depois escolha SV2 ao lado do endereço Stratum no painel do pool.",
   "Open SV2": "Abrir SV2",
-  "Every coin and mining mode supports IPv4 and IPv6. Use the same hostname and port for either.": "Todas as moedas e modos de mineração aceitam IPv4 e IPv6. Use o mesmo nome de host e a mesma porta para ambos."
+  "Every coin and mining mode supports IPv4 and IPv6. Use the same hostname and port for either.": "Todas as moedas e modos de mineração aceitam IPv4 e IPv6. Use o mesmo nome de host e a mesma porta para ambos.",
+  "Choose SSL on the pool dashboard to encrypt Stratum V1 on any supported coin and payout mode. Your miner must support TLS.": "Escolha SSL no painel do pool para criptografar o Stratum V1 em todas as moedas e modos de pagamento compatíveis. Seu minerador deve aceitar TLS."
 }

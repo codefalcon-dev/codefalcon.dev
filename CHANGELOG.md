@@ -1,6 +1,10 @@
 <!-- Copyright (c) 2026 CodeFalcon | SPDX-License-Identifier: MIT -->
 # Changelog
 
+## [1.13.1](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.13.1) · 2026-12-31
+
+- Add Crypto-Éire and BitcoinIII logo watermarks to the Friends cards.
+
 ## [1.13.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.13.0) · 2026-12-30
 
 - Unify Signature navigation and compact footers on Home, FalconLink, FalconMiner and Prices.

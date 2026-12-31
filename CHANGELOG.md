@@ -1,6 +1,11 @@
 <!-- Copyright (c) 2026 CodeFalcon | SPDX-License-Identifier: MIT -->
 # Changelog
 
+## [1.14.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.14.0) · 2026-12-31
+
+- Serve mining statistics, explorer heights and historical price cards in HTML before scripts load.
+- Publish a sitemap, crawler rules and canonical metadata for the four public pages.
+
 ## [1.13.3](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.13.3) · 2026-12-31
 
 - Keep direct links to Friends and other sections aligned while live pool data loads.

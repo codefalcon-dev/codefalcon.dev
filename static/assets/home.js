@@ -190,6 +190,14 @@ async function refreshStats() {
   } finally {
     refreshing = false;
   }
+  if (Number.isFinite(stats.poolsUpdated)) poolList.dataset.updated = stats.poolsUpdated;
+  if (!stats.prices && !Array.isArray(stats.pools) && poolList.childElementCount &&
+      Math.abs(Date.now()/1000 - Number(poolList.dataset.updated)) <= 120) {
+    const notice = document.querySelector('#service-notice');
+    notice.hidden = false;
+    notice.querySelector('span').textContent = 'Live data is temporarily unavailable.';
+    return;
+  }
   const missing = [];
   const unavailable = !Array.isArray(stats.pools) || stats.poolsStale;
   for (const element of readouts) {
@@ -202,9 +210,13 @@ async function refreshStats() {
       ? (price < 1e-8 ? '<$0.00000001' : usd.format(price)) : '';
     element.querySelector('.height').textContent = Number.isSafeInteger(height) ? '#' + height.toLocaleString('en-US') : '';
   }
-  renderPools(stats.pools, stats.poolsStale, stats.minersOnline);
+  if (!Array.isArray(stats.pools) && !directory.length && poolList.childElementCount) {
+    for (const metrics of poolList.querySelectorAll('.pool-metrics')) metrics.hidden = true;
+  } else {
+    renderPools(stats.pools, stats.poolsStale, stats.minersOnline);
+  }
   document.querySelector('.metrics').hidden = unavailable;
-  document.querySelector('#pool-coins').hidden = !directory.length;
+  document.querySelector('#pool-coins').hidden = !poolList.childElementCount;
   const notice = document.querySelector('#service-notice');
   const messages = [];
   if (!stats.prices) messages.push('Live data is temporarily unavailable.');
@@ -220,8 +232,7 @@ async function refreshStats() {
   }));
   renderFriends(stats);
 }
-renderPools();
-poolStatus.textContent = 'Updating pool statistics…';
+// Keep the server-rendered cards until fresh data is available.
 const initialStats = refreshStats();
 setInterval(() => {
   if (!document.hidden) refreshStats();

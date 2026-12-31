@@ -5,7 +5,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <link rel="icon" href="/assets/cf-logo.png" sizes="48x48" />
-  <title>Prices — CodeFalcon</title>
+  <title>Historical cryptocurrency prices in USD | CodeFalcon</title>
+  <meta name="description" content="Explore archived USD prices for Pepecoin, Shibacoin, Bitcoin II, Fixedcoin, Bitcoin Blu and Nito. Each chart ends at the last recorded price for that coin.">
+  <link rel="canonical" href="https://codefalcon.dev/price.php">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Historical cryptocurrency prices | CodeFalcon">
+  <meta property="og:description" content="View six historical USD price charts and the last observation date for each coin.">
+  <meta property="og:url" content="https://codefalcon.dev/price.php">
+  <meta property="og:image" content="https://codefalcon.dev/assets/signature-eight.jpg">
 
     <style>
     :root{
@@ -109,7 +116,7 @@
   <header class="cfTop cfProduct cfPrices">{% include 'wordmark.html' %}<span class="cfTitle">Prices</span><div class="cfRight"><a href="/">Home</a><a href="/?donate=1">Buy me a beer</a>{% include 'languages.html' %}</div></header>
   <div class="wrap">
     <section class="controls">
-      <span class="chip">Historical prices (USD)</span>
+      <h1 class="chip">Historical prices (USD)</h1>
       <label>Days:
         <select id="days" class="sel" aria-label="Days lookback">
                       <option value="7" {% if days == 7 %}selected{% endif %}>7</option>
@@ -123,42 +130,30 @@
       </label>
     </section>
 
-    <section class="grid" id="grid"></section>
+    <p class="muted">Archive only. Each period ends on the last recorded date for that coin, not today.</p>
+    <section class="grid" id="grid">
+      {% for card in cards %}
+      <article class="card" id="c_{{ card.ticker }}" data-ticker="{{ card.ticker }}">
+        <div class="head"><h2 class="title">{{ card.name }} <span class="muted">({{ card.ticker }})</span></h2>
+          <div class="badge" id="c_{{ card.ticker }}_last">{{ card.price|default:"Unavailable" }}</div>
+        </div>
+        {% if card.date %}<p class="muted">Last recorded: {{ card.date }} UTC</p>{% endif %}
+        <div class="canvas-wrap" hidden><canvas id="c_{{ card.ticker }}_canvas" aria-label="{{ card.name }} price chart" role="img"></canvas></div>
+        <div class="muted" id="c_{{ card.ticker }}_note"></div>
+      </article>
+      {% endfor %}
+    </section>
 
   </div>
   {% include 'product_footer.html' %}
   <script>
-    const COINS  = [{"ticker":"PEP","name":"Pepecoin"},{"ticker":"SHIC","name":"Shibacoin"},{"ticker":"BC2","name":"Bitcoin II"},{"ticker":"FIX","name":"Fixedcoin"},{"ticker":"BBLU","name":"Bitcoin Blu"},{"ticker":"NITO","name":"Nito"}];
-    const grid   = document.getElementById('grid');
+    const COINS = document.querySelectorAll('#grid [data-ticker]');
     const daysEl = document.getElementById('days');
     const charts = {};
-
-    // ALWAYS 8 decimals + $ prefix
-    function fmtFixed8(n){
-      if (typeof n !== 'number' || !isFinite(n)) return '--';
-      return '$' + n.toFixed(8);
-    }
-
-    function cardTemplate(ticker, name){
-      const id = 'c_' + ticker;
-      return `
-        <article class="card" id="${id}">
-          <div class="head">
-            <h3 class="title">${name} <span class="muted">(${ticker})</span></h3>
-            <div class="badge" id="${id}_last">--</div>
-          </div>
-          <div class="canvas-wrap"><canvas id="${id}_canvas" aria-label="${name} price chart" role="img"></canvas></div>
-          <div class="muted" id="${id}_note"></div>
-        </article>
-      `;
-    }
-
-    function buildCards(){
-      grid.innerHTML = COINS.map(c => cardTemplate(c.ticker, c.name)).join('');
-    }
+    const fmtFixed8 = n => Number.isFinite(n) ? '$'+n.toFixed(8) : '--';
 
     async function fetchSeries(ticker, days){
-      const url = `./price.php?data=1&ticker=${encodeURIComponent(ticker)}&days=${days}`;
+      const url = `./price.php?data=1&archive=1&ticker=${encodeURIComponent(ticker)}&days=${days}`;
       const res = await fetch(url, {cache:'no-store'});
       if (!res.ok) throw new Error(await res.text());
       const j = await res.json();
@@ -168,7 +163,9 @@
 
     function upsertChart(ticker, points){
       const id  = 'c_' + ticker;
-      const ctx = document.getElementById(id + '_canvas').getContext('2d');
+      const canvas = document.getElementById(id + '_canvas');
+      canvas.parentElement.hidden = false;
+      const ctx = canvas.getContext('2d');
 
       const labels = points.map(p => new Date(p.t));
       const values = points.map(p => p.y);
@@ -216,21 +213,19 @@
         charts[ticker] = new Chart(ctx, { type:'line', data, options:opts });
       }
 
-      const last = points.length ? points[points.length-1].y : null;
-      document.getElementById(id + '_last').textContent = (typeof last === 'number') ? fmtFixed8(last) : '--';
-      document.getElementById(id + '_note').textContent  =
-        points.length ? `Points: ${points.length}, from ${new Date(points[0].t).toLocaleDateString()}` : 'No data';
+      document.getElementById(id + '_note').textContent = points.length
+        ? 'Points: '+points.length+' · From '+new Date(points[0].t).toLocaleDateString('en-GB',{timeZone:'UTC'}) : 'No data';
     }
 
     async function loadAll(){
       const days = parseInt(daysEl.value || '{{ days }}', 10);
-      for (const c of COINS) {
+      for (const {dataset:c} of COINS) {
         try {
           const pts = await fetchSeries(c.ticker, days);
           upsertChart(c.ticker, pts);
         } catch (e) {
           console.error(c.ticker, e);
-          upsertChart(c.ticker, []);
+          document.getElementById('c_'+c.ticker+'_note').textContent = 'Chart unavailable';
         }
       }
     }
@@ -238,7 +233,7 @@
     daysEl.addEventListener('change', loadAll);
 
     (async function init(){
-      buildCards();
+      if (!window.Chart) return;
       await loadAll();
     })();
   </script>

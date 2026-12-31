@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#030910">
   <title>CodeFalcon — Mining Pool, Explorers &amp; Software</title>
-  <meta name="description" content="Explore blockchains, mine with CodeFalcon Pool and run open-source mining software with FalconLink and FalconMiner.">
+  <meta name="description" content="Compare mining pool hashrates, explore Bitcoin and other blockchains, and set up FalconLink or FalconMiner. CodeFalcon Pool offers direct payouts with a 1% fee.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"CodeFalcon","url":"https://codefalcon.dev/"}</script>
   <link rel="canonical" href="https://codefalcon.dev/">
   <link rel="icon" type="image/png" sizes="180x180" href="/assets/cf-neon.png">
   <link rel="apple-touch-icon" href="/assets/cf-neon.png">
@@ -15,7 +16,7 @@
   <meta property="og:site_name" content="CodeFalcon">
   <meta property="og:url" content="https://codefalcon.dev/">
   <meta property="og:title" content="CodeFalcon — Mining Pool, Explorers &amp; Software">
-  <meta property="og:description" content="Explore blockchains, mine with CodeFalcon Pool and run open-source mining software with FalconLink and FalconMiner.">
+  <meta property="og:description" content="Compare mining pool hashrates, explore Bitcoin and other blockchains, and set up FalconLink or FalconMiner. CodeFalcon Pool offers direct payouts with a 1% fee.">
   <meta property="og:image" content="https://codefalcon.dev/assets/signature-eight.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
@@ -23,7 +24,7 @@
   <meta property="og:image:alt" content="CodeFalcon Signature Explorers — a robotic falcon above a neon city.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="CodeFalcon — Mining Pool, Explorers &amp; Software">
-  <meta name="twitter:description" content="Explore blockchains, mine with CodeFalcon Pool and run open-source mining software with FalconLink and FalconMiner.">
+  <meta name="twitter:description" content="Compare mining pool hashrates, explore Bitcoin and other blockchains, and set up FalconLink or FalconMiner. CodeFalcon Pool offers direct payouts with a 1% fee.">
   <meta name="twitter:image" content="https://codefalcon.dev/assets/signature-eight.jpg">
   <meta name="twitter:image:alt" content="CodeFalcon Signature Explorers — a robotic falcon above a neon city.">
 
@@ -54,7 +55,7 @@
       <div class="showcase">
         {% for slide in slides %}
         <article {% if not forloop.first %}hidden {% endif %}style="--tone:{{ slide.tone }}" aria-label="{{ forloop.counter }} / {{ slides|length }}">
-          <img class="art" alt="" src="/assets/scene-{{ slide.scene }}.svg?v=190">
+          <img class="art" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} alt="" src="/assets/scene-{{ slide.scene }}.svg?v=190">
           <div class="eyebrow">{{ forloop.counter|stringformat:"02d" }} / {{ slides|length }} &nbsp; · &nbsp; <span>{% if slide.scene == 'tangem' %}Partner offer{% else %}CodeFalcon{% endif %}</span></div>
           <h2{% if slide.scene != 'secure' and slide.scene != 'gateway' and slide.scene != 'gpu' and slide.scene != 'tangem' and slide.scene != 'explorers' %} data-heading="{{ slide.title }} {{ slide.accent }}"{% endif %}>{{ slide.title }} <em>{{ slide.accent }}</em></h2>
           <p>{{ slide.copy }}</p>
@@ -139,8 +140,17 @@
         </div>
       </div>
       <div id="pool-coins"><div class="eyebrow">Live pool data</div><h3 data-heading="Choose a coin">Choose a <em>coin</em></h3></div>
-      <div class="metrics"><span id="pool-status" role="status">Updating pool statistics…</span><span>Miners online <b id="miners">—</b></span><span>Mining now <b id="active">—</b></span></div>
-      <div class="pool-list"></div>
+      <div class="metrics"{% if not fresh %} hidden{% endif %}><span id="pool-status" role="status">{{ pools|length }} mining pools · Select a coin to open its dashboard.</span><span>Miners online <b id="miners">{{ miners|default_if_none:"" }}</b></span><span>Mining now <b id="active">{% if fresh %}{{ active }}{% endif %}</b></span></div>
+      <div class="pool-list" data-updated="{{ updated }}">
+        {% for pool in pools %}
+        <a href="https://pool.codefalcon.dev/?coin={{ pool.coin }}{% if pool.mode %}&amp;mode={{ pool.mode }}{% endif %}" title="{{ pool.name }}" data-destination="pool" rel="noopener noreferrer" target="_blank"{% if not pool.active %} data-idle{% endif %}>
+          <span class="pool-head"><img loading="lazy" src="{{ pool.image }}" alt=""><span><b>{{ pool.coin|upper }}</b><small>{{ pool.name }}</small></span></span>
+          <span class="pool-algo"><span class="algorithm">{{ pool.algo }}</span><span class="modes"></span><svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          <span class="pool-metrics"{% if not fresh %} hidden{% endif %}><strong>{{ pool.speed }}</strong><span>{% if fresh and pool.online %}{{ pool.miners }} miner{{ pool.miners|pluralize }}{% endif %}</span></span>
+        </a>
+        {% endfor %}
+      </div>
+      <noscript><p>{% if fresh %}Refresh for new pool statistics.{% else %}Live statistics are unavailable.{% endif %} <a href="https://pool.codefalcon.dev/guide/">Mining guide ↗</a></p></noscript>
     </section>
     <section id="explorers" class="chapter">
       <div class="eyebrow">02 / Blockchain data</div>
@@ -159,15 +169,15 @@
       <script type="module" src="/assets/address-search.js?v=160"></script>
     </div>
     <section class="grid" aria-label="Choose a network">
-      {% for name,ticker,logo,url,accent in explorers %}
+      {% for name,ticker,logo,url,accent,height,price in explorers %}
         <a class="card" data-destination="explorer:{{ ticker }}" href="{{ url }}" style="--accent:{{ accent }}" target="_blank" rel="noopener noreferrer">
           <div class="ticker">
-            <img src="/assets/{{ logo }}.png" alt="">
+            <img loading="lazy" src="/assets/{{ logo }}.png" alt="">
             <div><h3>{{ name }}</h3><span>{{ ticker }}</span></div>
           </div>
           <div class="readout" data-network="{{ ticker }}">
-            <span class="price" title="Latest price (USD)"></span>
-            <span class="height" title="Latest block height"></span>
+            <span class="price" title="Latest price (USD)">{{ price }}</span>
+            <span class="height" title="Latest block height">{% if height %}#{{ height }}{% endif %}</span>
           </div>
           <div class="launch">Open explorer <svg aria-hidden="true"><use href="#arrow"/></svg></div>
         </a>
@@ -217,14 +227,14 @@
           <div class="coin-stack" data-logos="{{ coin_logos }}" aria-hidden="true"></div>
           <h3>Crypto-Éire</h3>
           <p>Explore multiple coins in one place. Compare network difficulty and pool hashrate, then check recent blocks and miner statistics for your chosen coin.</p>
-          <div class="friend-data"><span>Coins <b id="eire-coins">See pool for current listings</b></span></div>
+          <div class="friend-data"><span>Coins <b id="eire-coins">{% if eire %}{{ eire|join:" · " }}{% else %}See pool for current listings{% endif %}</b></span></div>
           <a class="cta" href="https://crypto-eire.com/" target="_blank" rel="noopener noreferrer">Visit Crypto-Éire ↗</a>
         </article>
         <article id="bc3pool">
           <div class="coin-stack"><img src="/assets/pools/bc3.webp" alt="BitcoinIII"></div>
           <h3>BC3Pool</h3>
           <p>A dedicated BitcoinIII pool for CPU and GPU miners. Mine solo for the chance to earn a full block, or share rewards with other miners through cPPLNS.</p>
-          <div class="friend-data"><span>BC3Hash · 5 min <b id="bc3-rate">—</b></span><span>Miners <b id="bc3-miners">—</b></span></div>
+          <div class="friend-data"><span>BC3Hash · 5 min <b id="bc3-rate">{{ friend_rate|default:"Unavailable" }}</b></span><span>Miners <b id="bc3-miners">{{ friend_miners|default_if_none:"Unavailable" }}</b></span></div>
           <a class="cta" href="https://bc3pool.org/" target="_blank" rel="noopener noreferrer">Visit BC3Pool ↗</a>
         </article>
       </div>
@@ -259,6 +269,6 @@
     <p>I self-host all CodeFalcon services on my own servers. A 10 Gbit/s dark fiber connection links them to the internet through Cisco routers, switches and a Cisco firewall.</p>
     <aside><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 2 21h20Z M12 10v4m0 3v.2"/></svg><span>Downtime can happen. <b>Always configure a backup pool on every miner.</b></span></aside>
   </dialog>
-  <script type="module" src="/assets/home.js?v=1133"></script>
+  <script type="module" src="/assets/home.js?v=1140"></script>
 </body>
 </html>

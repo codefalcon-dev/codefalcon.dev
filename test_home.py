@@ -26,6 +26,32 @@ class HomeTest(unittest.TestCase):
         cls.app = app
         cls.client = Client(HTTP_HOST='localhost')
 
+    def test_public_search_pages(self):
+        import xml.etree.ElementTree as ET
+        self.assertIn(b'Sitemap: https://codefalcon.dev/sitemap.xml', self.client.get('/robots.txt').content)
+        urls = ET.fromstring(self.client.get('/sitemap.xml').content).findall('.//{*}loc')
+        self.assertEqual(len(urls), 4)
+        for node in urls:
+            response = self.client.get(node.text.removeprefix('https://codefalcon.dev'))
+            self.assertEqual(response.status_code, 200)
+            self.assertNotIn('X-Robots-Tag', response)
+            self.assertIn('rel="canonical" href="'+node.text+'"', response.content.decode())
+        for path in ('/health/', '/api/stats/', '/price.php?data=1&ticker=BAD'):
+            self.assertEqual(self.client.get(path)['X-Robots-Tag'], 'noindex')
+
+    def test_server_rendered_directory(self):
+        pool = dict(coin='btc', name='Bitcoin', algo='SHA256D', online=True,
+                    rate=100e12, miners=2, modeMiners={'SOLO':2})
+        sample = dict(BTC=982399, prices={'BTC':51000}, pools=[pool], minersOnline=2)
+        with patch.object(self.app,'stats',return_value=sample):
+            body = self.client.get('/').content.decode()
+        for label in ('100.00 TH/s','2 miners','#982,399','$51,000.00000000','?coin=btc&amp;mode=solo'):
+            self.assertIn(label,body)
+        with patch.object(self.app,'stats',return_value=dict(pools=[pool],poolsStale=True)):
+            self.assertNotIn('100.00 TH/s',self.client.get('/').content.decode())
+        with patch.object(self.app,'stats',side_effect=OSError):
+            self.assertEqual(self.client.get('/').status_code,200)
+
     def test_languages_and_card_order(self):
         assets = Path(__file__).parent / 'static' / 'assets'
         script = (assets / 'language.js').read_text()

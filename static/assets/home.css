@@ -387,17 +387,17 @@ footer{position:fixed;inset:auto 0 0;z-index:10;gap:22px;height:var(--foot);padd
 .friend-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:32px}
 #bc3pool{--tone:#ffad4b}
 .friend-grid article{position:relative;isolation:isolate;overflow:hidden;container-type:inline-size}
-.friend-grid article::before{content:"";position:absolute;z-index:-1;pointer-events:none;background:center/contain no-repeat;opacity:.5}
-#eire::before{background-image:url("pools/crypto-eire.png");width:min(36cqi,270px);aspect-ratio:872/574;right:1%;top:4px;clip-path:inset(2% 3.2% 3%);mask-image:linear-gradient(#000 44%,transparent 99%)}
-#bc3pool::before{background-image:url("products/logos/bc3.png");width:min(30cqi,218px);aspect-ratio:1;right:4%;top:max(-4cqi,-30px);mask-image:linear-gradient(#000 40%,transparent 96%)}
+.friend-grid article::before{content:"";position:absolute;z-index:-1;pointer-events:none;background:center/contain no-repeat;opacity:.7}
+#eire::before{background-image:url("pools/crypto-eire.png");width:min(43cqi,320px);aspect-ratio:872/574;right:-.8%;top:max(-3.2cqi,-24px);clip-path:inset(2% 3.2% 3%);mask-image:linear-gradient(#000 44%,transparent 99%)}
+#bc3pool::before{background-image:url("products/logos/bc3.png");width:min(36cqi,260px);aspect-ratio:1;right:-3%;top:max(-8cqi,-64px);mask-image:linear-gradient(#000 40%,transparent 96%)}
 @container (max-width:700px){
  #eire .coin-stack{max-width:75%}
  #eire .coin-stack span{max-width:10%}
 }
 @container (max-width:390px){
  #eire .coin-stack{max-width:100%}
- #eire::before{top:55px;width:29cqi;right:2%;mask-image:linear-gradient(#000 48%,transparent 84%)}
- #bc3pool::before{top:0;width:34cqi}
+ #eire::before{top:52px;width:34cqi;right:-3%;mask-image:linear-gradient(#000 48%,transparent 84%)}
+ #bc3pool::before{top:-5cqi;width:39cqi}
  .friend-grid article h3{font-size:min(8.5cqi,32px)}
 }
 .friend-grid article{display:flex;flex-direction:column;align-items:start;padding:clamp(20px,2.5vw,46px);border:1px solid color-mix(in srgb,var(--tone) 32%,#102231);border-radius:14px;background:radial-gradient(ellipse at 0 0,color-mix(in srgb,var(--tone) 11%,transparent),transparent 65%),#091520}

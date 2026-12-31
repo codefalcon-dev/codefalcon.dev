@@ -164,9 +164,9 @@
         <button type="submit">Search</button>
         <span id="address-feedback" role="status"></span>
         <div id="balances" role="group" aria-label="Balances by network" hidden></div>
-        <span id="network-hint" class="network-hint">Supported networks: BTC, BCH, FJAR, XBTC, DOGE, PEP, XRO, ESF, AUR, BC3, BCH2, DORK</span>
+        <span id="network-hint" class="network-hint">Supported networks: BTC, BCH, FJAR, XBT, XBTC, DOGE, PEP, XRO, ESF, AUR, BC3, BCH2, DORK</span>
       </form>
-      <script type="module" src="/assets/address-search.js?v=160"></script>
+      <script type="module" src="/assets/address-search.js?v={{ version }}"></script>
     </div>
     <section class="grid" aria-label="Choose a network">
       {% for name,ticker,logo,url,accent,height,price in explorers %}

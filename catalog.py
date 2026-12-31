@@ -4,6 +4,7 @@ EXPLORERS = [
     ('Bitcoin', 'BTC', 'btc', 'https://btcblocks.net/', '#ffab3d'),
     ('Bitcoin Cash', 'BCH', 'bch', 'https://bchblocks.net/', '#23e4af'),
     ('FJARCODE', 'FJAR', 'fjar', 'https://explorer.fjarcode.com', '#ff5664'),
+    ('Bitcoin Knots', 'XBT', 'pools/xbt', 'https://xbtexplorer.com/', '#ff982b'),
     ('Bitcoin Knots Cash', 'XBTC', 'xbtc', 'https://xbtcexplorer.com/', '#a6e85a'),
     ('Dogecoin', 'DOGE', 'doge', 'https://dogecoinexplorer.com/', '#efcf66'),
     ('Pepecoin', 'PEP', 'pepecoin', 'https://pepecoinexplorer.com', '#54ec97'),

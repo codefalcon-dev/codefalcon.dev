@@ -88,7 +88,7 @@ async function showBalance(network, address, output, request) {
 function candidates([kind, address]) {
   if (kind === 'DOGE') return [['DOGE', address], ['DORK', address]];
   if (kind === 'doge-script') return [['DOGE', address], ['PEP', address]];
-  if (kind === 'segwit') return [['BTC', address], ['XBTC', address], ['BC3', address]];
+  if (kind === 'segwit') return [['BTC', address], ['XBT', address], ['XBTC', address], ['BC3', address]];
   if (kind !== 'legacy') return [[kind, address]];
 
   // Query the same legacy script using each Cash network's native address.
@@ -96,7 +96,7 @@ function candidates([kind, address]) {
   const cash = prefix => encodeCashAddressFormat({
     prefix, payload: bytes.slice(1), version: bytes[0] === 0 ? 0 : 8
   }).address;
-  const matches = [['BTC', address], ['BCH', cash('bitcoincash')], ['FJAR', cash('fjarcode')], ['XBTC', address]];
+  const matches = [['BTC', address], ['BCH', cash('bitcoincash')], ['FJAR', cash('fjarcode')], ['XBT', address], ['XBTC', address]];
   if (bytes[0] === 5) matches.push(['AUR', address]);
   matches.push(['BC3', address], ['BCH2', cash('bitcoincashii')]);
   return matches;
@@ -161,7 +161,13 @@ function updateNetwork() {
     amount.setAttribute('aria-live', 'polite');
     link.append(card.querySelector('img').cloneNode(), network, amount, card.querySelector('svg').cloneNode(true));
     results.append(link);
-    showBalance(network, address, amount, lookup);
+    // XBT balances are snapshots, not live balances.
+    if (network === 'XBT') {
+      amount.classList.remove('pending');
+      amount.textContent = 'Open explorer';
+    } else {
+      showBalance(network, address, amount, lookup);
+    }
   }
   toggleResults(true);
 }

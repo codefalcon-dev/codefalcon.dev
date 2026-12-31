@@ -113,6 +113,8 @@ class HomeTest(unittest.TestCase):
             self.assertIn(f'data-tool="{project}"', html)
             self.assertIn(f'href="/{project}/"', html)
         self.assertEqual(html.count('data-destination="explorer:'), len(self.app.EXPLORERS))
+        self.assertIn('data-destination="explorer:XBT" href="https://xbtexplorer.com/"', html)
+        self.assertIn('data-destination="explorer:XBTC" href="https://xbtcexplorer.com/"', html)
         self.assertNotIn('pool-dialog', html)
 
     def test_support(self):

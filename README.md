@@ -5,7 +5,7 @@
 
 # CodeFalcon · Pool, Explorers & Software
 
-**Live pool statistics, a single search across 11 block explorers and two open-source mining tools.**
+**Live pool statistics, a single search across 13 block explorers and two open-source mining tools.**
 
 [![Website](https://img.shields.io/badge/codefalcon.dev-Visit_site-4df2ff?style=flat-square)](https://codefalcon.dev/)
 [![Version](https://img.shields.io/github/v/tag/codefalcon-dev/codefalcon.dev?label=version&color=54e8b5&style=flat-square)](CHANGELOG.md)
@@ -32,7 +32,8 @@ Balances come from explorer APIs. Some requests go directly from the browser, ot
 | DOGE · Dogecoin | [dogecoinexplorer.com](https://dogecoinexplorer.com/) | PEP · Pepecoin | [pepecoinexplorer.com](https://pepecoinexplorer.com/) |
 | XRO · XeroCoin | [xerocoinexplorer.com](https://xerocoinexplorer.com/) | ESF · ElevenSeventyFive | [1175explorer.com](https://1175explorer.com/) |
 | AUR · Auroracoin | [aurexplorer.com](https://aurexplorer.com/) | BC3 · Bitcoin III | [bc3explorer.com](https://bc3explorer.com/) |
-| BCH2 · Bitcoin Cash II | [bch2explorer.com](https://bch2explorer.com/) | | |
+| BCH2 · Bitcoin Cash II | [bch2explorer.com](https://bch2explorer.com/) | DORK · Dorkcoin | [dorkexplorer.com](https://dorkexplorer.com/) |
+| XBT · Bitcoin Knots | [xbtexplorer.com](https://xbtexplorer.com/) | | |
 
 ## Mining tools
 

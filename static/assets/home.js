@@ -222,7 +222,7 @@ async function refreshStats() {
 }
 renderPools();
 poolStatus.textContent = 'Updating pool statistics…';
-refreshStats();
+const initialStats = refreshStats();
 setInterval(() => {
   if (!document.hidden) refreshStats();
 }, 30000);
@@ -358,6 +358,36 @@ function markSection() {
 addEventListener('scroll',markSection,{passive:true});
 addEventListener('resize',markSection);
 markSection();
+
+// The pool directory and product previews can grow after native fragment navigation.
+function alignInitialSection() {
+  const target = sections.find(section => '#'+section.id === location.hash);
+  if (!target || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+  const controller = new AbortController();
+  const {signal} = controller;
+  const align = () => {
+    if (signal.aborted || location.hash !== '#'+target.id) return;
+    target.scrollIntoView({block:'start',behavior:'instant'});
+    markSection();
+  };
+  const observer = new ResizeObserver(align);
+  const stop = () => {
+    controller.abort();
+    observer.disconnect();
+    clearTimeout(timeout);
+  };
+  const timeout = setTimeout(stop, 12000);
+  for (const event of ['wheel','touchstart','pointerdown','keydown','hashchange','pagehide']) {
+    addEventListener(event,stop,{signal,passive:true});
+  }
+  sections.slice(0,sections.indexOf(target)+1).forEach(section=>observer.observe(section));
+  const loaded = document.readyState === 'complete' ? Promise.resolve()
+    : new Promise(resolve=>addEventListener('load',resolve,{once:true}));
+  Promise.allSettled([initialStats, document.fonts.ready, loaded]).then(()=>{
+    requestAnimationFrame(()=>{align();stop()});
+  });
+}
+alignInitialSection();
 
 const zoom = document.querySelector('#zoom');
 for (const tool of document.querySelectorAll('[data-tool]')) {

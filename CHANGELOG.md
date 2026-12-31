@@ -1,6 +1,10 @@
 <!-- Copyright (c) 2026 CodeFalcon | SPDX-License-Identifier: MIT -->
 # Changelog
 
+## [1.13.3](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.13.3) · 2026-12-31
+
+- Keep direct links to Friends and other sections aligned while live pool data loads.
+
 ## [1.13.2](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.13.2) · 2026-12-31
 
 - Enlarge and brighten both Friends logos with an offset crop at the card edges.

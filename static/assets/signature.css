@@ -50,3 +50,10 @@ footer.cfFoot .source{color:inherit;font:inherit}
 @media(min-width:370px) and (max-width:480px){.cfProduct:not(.cfPrices) .brand.cfLogo .cfWord{display:inline-block}}
 @media(max-width:420px){footer.cfFoot .cfLinks{font-size:11px;gap:6px}footer.cfFoot .cfLinks a{font-size:inherit}}
 @media(max-width:380px){.cfProduct .cfRight a{font-size:11px}}
+
+.cfTitle.cfTicker,.cfTicker{width:auto;height:auto;position:relative;isolation:isolate;display:inline-block;vertical-align:middle;white-space:nowrap;text-transform:uppercase;font-style:normal;font-weight:700;line-height:1.15;letter-spacing:.075em;border:0;border-radius:0;padding:.22em .5em;color:#45f4ff;background:#26a4ab;clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
+.cfTicker::before{content:"";position:absolute;inset:1px;background:#0b2330;clip-path:inherit;z-index:-1}
+.cfTop.cfProduct .cfTicker,.cfFoot .cfTicker{font-size:11px}
+#pool h2 .cfTicker,h3 .cfTicker{font:700 .48em/1.15 var(--cf-font);vertical-align:middle}
+#pool h2 .wordAccent,h3 .wordAccent{color:#45f4ff}
+@media(max-width:760px){.cfTop.cfProduct .cfTicker,.cfFoot .cfLogo .cfTicker{display:none}}

@@ -1,6 +1,10 @@
 <!-- Copyright (c) 2026 CodeFalcon | SPDX-License-Identifier: MIT -->
 # Changelog
 
+## [1.15.1](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.15.1) · 2027-01-01
+
+- Sort explorers alphabetically by name and match product badges to the pool ticker.
+
 ## [1.15.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.15.0) · 2026-12-31
 
 - Add Bitcoin Knots (XBT) to the explorer directory and wallet search. Open the explorer for timestamped balance snapshots.

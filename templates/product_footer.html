@@ -1,6 +1,6 @@
 <!-- Copyright (c) 2026 CodeFalcon | SPDX-License-Identifier: MIT -->
 <footer class="cfFoot">
- {% include 'wordmark.html' %}
+ {% include 'wordmark.html' with badge=product|default:'Prices' %}
  <div class="cfLinks"><a href="https://pool.codefalcon.dev/">Pool ↗</a>
  {% if product != 'falconlink' %}<a href="/falconlink/">FalconLink</a>{% endif %}
  {% if product != 'falconminer' %}<a href="/falconminer/">FalconMiner</a>{% endif %}

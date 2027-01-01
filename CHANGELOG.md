@@ -1,6 +1,10 @@
 <!-- Copyright (c) 2026 CodeFalcon | SPDX-License-Identifier: MIT -->
 # Changelog
 
+## [1.15.2](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.15.2) · 2027-01-01
+
+- Match the CODEFALCON wordmark and clipped POOL badge across navigation, product pages and social previews.
+
 ## [1.15.1](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.15.1) · 2027-01-01
 
 - Sort explorers alphabetically by name and match product badges to the pool ticker.

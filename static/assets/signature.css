@@ -5,7 +5,7 @@
 header.cfTop,footer.cfFoot{box-sizing:border-box;width:100%;display:flex;align-items:center;gap:clamp(12px,1.4vw,28px);padding-inline:var(--cf-side);font:700 14px/1.35 var(--cf-font);color:#edf7ff;letter-spacing:0}
 header.cfTop{position:sticky;top:0;z-index:40;height:64px;min-height:64px;background:#050d14fa;border-bottom:1px solid #18303d;box-shadow:0 5px 22px #0004;margin:0}
 .cfTop a,.cfFoot a{color:inherit;text-decoration:none}
-.cfTop .brand.cfLogo,.cfFoot .cfLogo{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;flex:none;color:#f4fbff;font:700 18px/1 var(--cf-font);letter-spacing:.065em;text-transform:uppercase;padding:0;line-height:1}
+.cfTop .brand.cfLogo,.cfFoot .cfLogo{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;flex:none;color:#f4fbff;font:700 18px/1 var(--cf-font);letter-spacing:-.035em;text-transform:uppercase;padding:0;line-height:1}
 .cfTop .brand.cfLogo:before,.cfFoot .cfLogo:before{content:none}
 .cfLogo img,.cfTop .brand.cfLogo img{display:block;margin:0;width:34px;height:34px;filter:drop-shadow(0 0 8px #14f2ff30)}
 .cfTop .brand.cfLogo .cfWord,.cfFoot .cfWord{position:relative;display:inline-block;font:inherit;color:inherit}
@@ -57,3 +57,6 @@ footer.cfFoot .source{color:inherit;font:inherit}
 #pool h2 .cfTicker,h3 .cfTicker{font:700 .48em/1.15 var(--cf-font);vertical-align:middle}
 #pool h2 .wordAccent,h3 .wordAccent{color:#45f4ff}
 @media(max-width:760px){.cfTop.cfProduct .cfTicker,.cfFoot .cfLogo .cfTicker{display:none}}
+
+#pool h2:has(.wordAccent),h3:has(.wordAccent){font-family:var(--cf-font);font-weight:700;letter-spacing:-.055em}
+@media(max-width:520px){#pool h2:has(.wordAccent){font-size:clamp(23px,7.6vw,37px)}}

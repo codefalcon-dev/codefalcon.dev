@@ -139,3 +139,6 @@ details p{max-width:80ch;margin:0 0 18px}
 }
 
 #gatewayPlan{appearance:auto;font:700 14px Space,sans-serif;color:var(--ice);border:1px solid #315869;border-radius:5px;background:#071722;padding:9px;cursor:pointer}
+#gatewayPlan:has(option[value=solo]:checked),#gatewayPlan option[value=solo]{color:#39e5b5}
+#gatewayPlan:has(option[value=tides]:checked),#gatewayPlan option[value=tides]{color:#57c8fc}
+#gatewayPlan:has(option[value=surge]:checked),#gatewayPlan option[value=surge]{color:#ffc566}

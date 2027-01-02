@@ -7,9 +7,9 @@
 .modes{margin:16px 0 8px;gap:6px}
 .modes button,.route button{display:block;padding:7px 12px;font-weight:700}
 .modes button{color:var(--mode,var(--ice))}
-[data-mode$=solo]{--mode:#43e9b5}
-[data-mode$=tides]{--mode:#51c9ff}
-[data-mode$=surge]{--mode:#ffc267}
+[data-mode$=solo]{--mode:#39e5b5}
+[data-mode$=tides]{--mode:#57c8fc}
+[data-mode$=surge]{--mode:#ffc566}
 .modes button[aria-pressed=true]{border-color:currentColor;background:#182c39}
 #dashboard{margin-top:16px}
 .answers{display:block}

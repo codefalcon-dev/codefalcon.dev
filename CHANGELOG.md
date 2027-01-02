@@ -1,6 +1,10 @@
 <!-- Copyright (c) 2026 CodeFalcon | SPDX-License-Identifier: MIT -->
 # Changelog
 
+## [1.16.2](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.16.2) · 2027-01-02
+
+- Match FalconLink payout colors to the pool in setup and mining mode labels.
+
 ## [1.16.1](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.16.1) · 2027-01-02
 
 - Show FalconLink SOLO before TIDES and SURGE throughout setup and social previews.

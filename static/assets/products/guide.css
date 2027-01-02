@@ -53,7 +53,7 @@ input:focus-visible+i{outline:2px solid white;outline-offset:3px}
 label:has(:disabled){opacity:.5;cursor:not-allowed}
 label:has(:checked){color:var(--violet)}
 article{position:relative;padding-right:16px;font-size:15px}
-svg{display:block;width:44px;padding:10px;background:#10313e;border:1px solid #226577;border-radius:50%;stroke:var(--ice);stroke-width:1.6;fill:none;stroke-linejoin:round;margin-bottom:14px}
+.flow > article > svg{display:block;width:44px;padding:10px;background:#10313e;border:1px solid #226577;border-radius:50%;stroke:var(--ice);stroke-width:1.6;fill:none;stroke-linejoin:round;margin-bottom:14px}
 article:not(:last-child):after{content:"";position:absolute;top:22px;left:56px;right:-4px;height:2px;background:repeating-linear-gradient(90deg,#3293a5 0 6px,transparent 6px 12px)}
 @media(prefers-reduced-motion:no-preference){article:after{animation:signal 1s linear infinite}}
 @keyframes signal{to{background-position:12px 0}}
@@ -101,7 +101,7 @@ details p{max-width:80ch;margin:0 0 18px}
  .coins,.flow,.route{margin-top:12px}
  .route{padding:8px 12px}
  article{padding-left:46px}
- svg{position:absolute;left:0;top:2px;width:36px;padding:8px}
+ .flow > article > svg{position:absolute;left:0;top:2px;width:36px;padding:8px}
  article:not(:last-child):after{display:none}
  article p{margin-left:-46px}
  h3{margin-top:2px;font-size:18px}
@@ -129,7 +129,7 @@ details p{max-width:80ch;margin:0 0 18px}
  .brand small{display:none}
  button{padding:10px 14px}
  article{padding:0 0 14px 58px}
- svg{position:absolute;left:0}
+ .flow > article > svg{position:absolute;left:0}
  article:not(:last-child):after{left:21px;width:2px;top:52px;bottom:-2px;height:auto;background:repeating-linear-gradient(#3293a5 0 6px,transparent 6px 12px);animation:none}
  .route{align-items:flex-start;flex-direction:column}
  .route{margin:8px 0 0;padding:14px;overflow-wrap:anywhere}

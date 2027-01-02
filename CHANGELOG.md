@@ -1,6 +1,10 @@
 <!-- Copyright (c) 2026 CodeFalcon | SPDX-License-Identifier: MIT -->
 # Changelog
 
+## [1.16.3](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.16.3) · 2027-01-02
+
+- Keep FalconLink diagram styling off mobile header icons on both product pages.
+
 ## [1.16.2](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.16.2) · 2027-01-02
 
 - Match FalconLink payout colors to the pool in setup and mining mode labels.

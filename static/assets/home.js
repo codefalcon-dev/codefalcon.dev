@@ -57,7 +57,7 @@ function poolHashrate(pool) {
   return Number.isFinite(pool.rate) ? formatRate(pool.rate) : '—';
 }
 
-const modeName = mode => mode === 'FALCONLINK-TIDES' ? 'FalconLink TIDES' : mode === 'FALCONLINK-SOLO' ? 'FalconLink SOLO' : mode === 'FALCONLINK-SURGE' ? 'FalconLink Surge' : mode;
+const modeName = mode => mode === 'FALCONLINK-TIDES' ? 'FalconLink TIDES' : mode === 'FALCONLINK-SOLO' ? 'FalconLink SOLO' : mode === 'FALCONLINK-SURGE' ? 'FalconLink SURGE' : mode;
 function activeModes(pool) {
   return needsPoolRefresh ? [] : Object.keys(pool?.modeMiners ?? {}).filter(mode => pool.modeMiners[mode] > 0);
 }

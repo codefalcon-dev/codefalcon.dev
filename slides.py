@@ -40,7 +40,7 @@ SLIDES = (
     Slide('wallet', '#53f5b2', 'Wallet', 'lookup',
           'Paste a public address to find matching networks and balances. Open an explorer to see the full transaction history.',
           'Search', '#address-search'),
-    Slide('surge', '#ffc566', 'Surge', 'rewards',
+    Slide('surge', '#ffc566', 'SURGE', 'rewards',
           'The finder earns 45%. The top two other wallets by work earn 20% and 12%. All wallets share 22% by work.',
           'Mining modes', '#pool-modes'),
     Slide('blocks', '#53f5b2', 'Block', 'details',

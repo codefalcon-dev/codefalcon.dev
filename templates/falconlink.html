@@ -47,7 +47,7 @@
  <div class="wrap">
   <section class="panel">
    <h2>Supported coins</h2>
-   <p>Pick a primary coin to preview your setup. Choose FalconLink TIDES, SOLO or Surge in Settings.</p>
+   <p>Pick a primary coin to preview your setup. Choose FalconLink SOLO, TIDES or SURGE in Settings.</p>
    <div class="coins" role="group" aria-label="Primary coin">
     <button data-coin="XBT" aria-pressed="true"><img src="/assets/products/logos/xbt.png?v={{ version }}" alt=""><strong>XBT</strong>Bitcoin Knots</button>
     <button data-coin="XBTC" aria-pressed="false"><img src="/assets/products/logos/xbtc.png?v={{ version }}" alt=""><strong>XBTC</strong>Bitcoin Knots Cash</button>
@@ -57,9 +57,9 @@
    </div>
    <div class="option">
     <label>Primary payout <select id="gatewayPlan">
-     <option value="tides">FalconLink TIDES</option>
      <option value="solo">FalconLink SOLO</option>
-     <option value="surge">FalconLink Surge</option>
+     <option value="tides" selected>FalconLink TIDES</option>
+     <option value="surge">FalconLink SURGE</option>
     </select></label>
     <label><input id="merge" type="checkbox"><i></i>Merge mine ESF</label>
     <span id="hint">Optional · Use the same hashrate on two chains.</span>
@@ -100,9 +100,9 @@
     <p>Only work accepted on ESF counts toward ESF rewards. If the ESF connection drops, primary mining continues.</p>
    </details>
    <details><summary>How are rewards split?</summary>
-    <p><strong>TIDES</strong> (default) shares 99% by accepted work. Each coin has its own rolling window of up to 8 × network difficulty. New work replaces older work; finding a block does not reset the window. Shares are not a balance.</p>
-    <p><strong>Surge</strong> pays 45% to the finder, 20% and 12% to the top two other wallets by work, and 22% by work across the round. Ties split prizes. Unused prizes return to the shared portion. With no prior work the finder gets 99%. Each coin has its own FalconLink round, separate from Stratum. A confirmed FalconLink Surge block starts a new round.</p>
     <p><strong>FalconLink SOLO</strong> pays the block finder directly: 99% of the block value, including transaction fees. No shared round or window. On XBT and XBTC, optional merged ESF uses its own SOLO payout address. Requires FalconLink-Gateway v0.19.0 or newer.</p>
+    <p><strong>TIDES</strong> (default) shares 99% by accepted work. Each coin has its own rolling window of up to 8 × network difficulty. New work replaces older work; finding a block does not reset the window. Shares are not a balance.</p>
+    <p><strong>SURGE</strong> pays 45% to the finder, 20% and 12% to the top two other wallets by work, and 22% by work across the round. Ties split prizes. Unused prizes return to the shared portion. With no prior work the finder gets 99%. Each coin has its own FalconLink round, separate from Stratum. A confirmed FalconLink SURGE block starts a new round.</p>
     <p>All three plans have a 1% fee. Choose Settings → Primary payout. Each plan uses a dedicated port with the same pool key. Merged ESF follows your primary mode. Rewards are calculated separately for each chain. DATUM uses TIDES.</p>
    </details>
    <details><summary>Can I use a DATUM gateway?</summary>

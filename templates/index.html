@@ -95,24 +95,24 @@
           <dd><b>99% shared by recent work</b>Once the rolling window fills, new shares replace older work. If you contributed 10% of the work in that window when a block is found, you get 10% of the miners’ share. The window doesn’t reset.</dd>
         </div>
         <div data-mode="SURGE">
-          <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v5c0 10-12 10-12 0zM6 5H2q0 7 5 7M18 5h4q0 7-5 7M12 16v5m-5 0h10"/></svg>Surge</dt>
+          <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v5c0 10-12 10-12 0zM6 5H2q0 7 5 7M18 5h4q0 7-5 7M12 16v5m-5 0h10"/></svg>SURGE</dt>
           <dd><b>Finder and work prizes per round</b>The finder gets 45%. Of the remaining wallets, the top two by work get 20% and 12%. All wallets share 22% by work, and the pool takes 1%. Ties split prizes. Unclaimed prizes go back to the shared portion.</dd>
         </div>
         <div data-mode="MERGED">
           <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Merged mining</dt>
           <dd><b>One hashrate, multiple chains</b>Use the same work to mine a primary coin and compatible auxiliary coins. Set a payout address for each chain. A share can find a block on one chain without finding one on the others.</dd>
         </div>
-        <div data-mode="FALCONLINK-TIDES">
-          <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6"/></svg>FalconLink TIDES</dt>
-          <dd><b>Decentralized mining · Rolling rewards</b>Build your own blocks with your own node. FalconLink sends work to your miner. The pool verifies shares and splits 99% by work over a rolling window of 8 × network difficulty.</dd>
-        </div>
         <div data-mode="FALCONLINK-SOLO">
           <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6"/></svg>FalconLink SOLO</dt>
           <dd><b>Your node, your block</b>Build the block locally. Only the finder is paid: 99% of the block value, including fees. Merged ESF uses SOLO too and pays its own address.</dd>
         </div>
+        <div data-mode="FALCONLINK-TIDES">
+          <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6"/></svg>FalconLink TIDES</dt>
+          <dd><b>Decentralized mining · Rolling rewards</b>Build your own blocks with your own node. FalconLink sends work to your miner. The pool verifies shares and splits 99% by work over a rolling window of 8 × network difficulty.</dd>
+        </div>
         <div data-mode="FALCONLINK-SURGE">
-          <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM13 6l-5 7h4l-1 4 5-7h-4z"/></svg>FalconLink Surge</dt>
-          <dd><b>Decentralized mining · Round rewards</b>Build your own blocks locally with your node and compete for the same prizes as in Surge. Each coin runs its own FalconLink round, separate from regular Surge. A confirmed FalconLink Surge block starts the next round.</dd>
+          <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM13 6l-5 7h4l-1 4 5-7h-4z"/></svg>FalconLink SURGE</dt>
+          <dd><b>Decentralized mining · Round rewards</b>Build your own blocks locally with your node and compete for the same prizes as in SURGE. Each coin runs its own FalconLink round, separate from regular SURGE. A confirmed FalconLink SURGE block starts the next round.</dd>
         </div>
       </dl>
       <div class="gateway-strip"><a href="/falconlink/">How FalconLink works →</a><p>Available on XBT, XBTC, ESF, FJAR and BC3. Merge mine ESF with XBT or XBTC using your own ESF node. ESF follows your payout mode and pays separately.</p></div>
@@ -137,7 +137,7 @@
           <div class="sv2-modes" role="group" aria-labelledby="sv2-mode-label">
             <button data-sv2="SOLO" aria-pressed="true">SOLO</button>
             <button data-sv2="TIDES" aria-pressed="false">TIDES</button>
-            <button data-sv2="SURGE" aria-pressed="false">Surge</button>
+            <button data-sv2="SURGE" aria-pressed="false">SURGE</button>
             <button data-sv2="MERGED" aria-pressed="false">Merged mining</button>
           </div>
           <div class="sv2-launch"><div class="sv2-step"><b>03</b><strong id="sv2-selected" aria-live="polite" translate="no"></strong></div><a class="cta" data-destination="pool" target="_blank" rel="noopener noreferrer" id="sv2-open"><span>Open SV2</span> ↗</a></div>

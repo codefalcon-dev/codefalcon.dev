@@ -57,7 +57,7 @@ function poolHashrate(pool) {
   return Number.isFinite(pool.rate) ? formatRate(pool.rate) : '—';
 }
 
-const modeName = mode => mode === 'FALCONLINK' ? 'FalconLink' : mode === 'FALCONLINK-SURGE' ? 'FalconLink Surge' : mode;
+const modeName = mode => mode === 'FALCONLINK-TIDES' ? 'FalconLink TIDES' : mode === 'FALCONLINK-SOLO' ? 'FalconLink SOLO' : mode === 'FALCONLINK-SURGE' ? 'FalconLink Surge' : mode;
 function activeModes(pool) {
   return needsPoolRefresh ? [] : Object.keys(pool?.modeMiners ?? {}).filter(mode => pool.modeMiners[mode] > 0);
 }
@@ -164,7 +164,7 @@ function renderPools(pools, stale = false, minersOnline = null) {
     else url.searchParams.delete('mode');
     link.href = url;
     link.querySelector('.algorithm').textContent = algo;
-    const badges = modes.length ? modes : pool.modeMiners?.FALCONLINK !== undefined ? ['FALCONLINK'] : [];
+    const badges = modes.length ? modes : pool.modeMiners?.['FALCONLINK-TIDES'] !== undefined ? ['FALCONLINK-TIDES'] : [];
     link.querySelector('.modes').replaceChildren(...badges.map(key => {
       const badge = document.createElement('span');
       badge.dataset.mode = key;

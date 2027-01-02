@@ -98,7 +98,7 @@ class HomeTest(unittest.TestCase):
 
     def test_pool_guide(self):
         html = self.client.get('/').content.decode().split('id="pool"', 1)[1].split('</section>', 1)[0]
-        for mode in ('SOLO', 'TIDES', 'SURGE', 'MERGED', 'FALCONLINK', 'FALCONLINK-SURGE'):
+        for mode in ('SOLO', 'TIDES', 'SURGE', 'MERGED', 'FALCONLINK-TIDES', 'FALCONLINK-SOLO', 'FALCONLINK-SURGE'):
             self.assertEqual(html.count(f'data-mode="{mode}"'), 1)
         self.assertIn('Direct payouts', html)
         self.assertIn('Older DATUM', html)

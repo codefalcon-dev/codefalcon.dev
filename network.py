@@ -40,7 +40,7 @@ def pools(batch):
         if time.time()-frame['now'] > 120 or not re.fullmatch('[a-z0-9_-]{1,24}',coin):
             raise ValueError('stale dashboard')
         modes = dict.fromkeys(c['mining_mode'] for c in frame['connections']
-                              if c['mining_mode'] in ('SOLO','SURGE','TIDES','FALCONLINK','FALCONLINK-SURGE')
+                              if c['mining_mode'] in ('SOLO','SURGE','TIDES','FALCONLINK-TIDES','FALCONLINK-SOLO','FALCONLINK-SURGE')
                               or (c['mining_mode']=='MERGED' and c.get('parent')==coin))
         if not modes:
             raise ValueError('missing modes')
@@ -50,7 +50,7 @@ def pools(batch):
                if c.get('stratum_version') == 'SV2' and c['mining_mode'] in modes
                and c['mining_mode'] in ('SOLO','TIDES','SURGE','MERGED')
                and (c['mining_mode'] != 'MERGED' or c.get('parent') == coin)}
-        primary = 'SOLO' if 'SOLO' in modes else 'FALCONLINK'
+        primary = 'SOLO' if 'SOLO' in modes else 'FALCONLINK-TIDES'
         rate = 0
         for mode in modes:
             view = frame if mode==primary else frame['views'][mode]

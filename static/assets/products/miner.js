@@ -15,7 +15,7 @@ function update(){
  for(const button of document.querySelectorAll('[data-mode]')){
   button.setAttribute('aria-pressed',button.dataset.mode===mode);
  }
- byId('help').textContent=gateway?'Choose FalconLink '+(mode==='falconlink'?'TIDES':'Surge')+' in your gateway. Use its actual LAN IP and local port below.':hints[mode];
+ byId('help').textContent=gateway?'Choose FalconLink '+({'falconlink-tides':'TIDES','falconlink-solo':'SOLO (v0.19.0+)','falconlink-surge':'Surge'})[mode]+' in your gateway. Use its actual LAN IP and local port below.':hints[mode];
  byId('endpoint').textContent='stratum+tcp://'+(gateway?'YOUR_GATEWAY_IP:3333':'stratum.codefalcon.dev:'+coins[coin][mode]);
  byId('worker').textContent='YOUR_'+symbol+'_ADDRESS.rig01';
  byId('dashboard').href='https://pool.codefalcon.dev/?coin='+coin+'&mode='+mode+'#dashboard';

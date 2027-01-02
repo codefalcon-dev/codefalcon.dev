@@ -1,6 +1,10 @@
 <!-- Copyright (c) 2026 CodeFalcon | SPDX-License-Identifier: MIT -->
 # Changelog
 
+## [1.16.0](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.16.0) · 2027-01-02
+
+- Add FalconLink SOLO, merged ESF and explicit TIDES links to mining setup and previews.
+
 ## [1.15.2](https://github.com/codefalcon-dev/codefalcon.dev/tree/v1.15.2) · 2027-01-01
 
 - Match the CODEFALCON wordmark and clipped POOL badge across navigation, product pages and social previews.

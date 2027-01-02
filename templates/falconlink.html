@@ -47,7 +47,7 @@
  <div class="wrap">
   <section class="panel">
    <h2>Supported coins</h2>
-   <p>Pick a primary coin to preview your setup. Choose FalconLink TIDES or FalconLink Surge in Settings.</p>
+   <p>Pick a primary coin to preview your setup. Choose FalconLink TIDES, SOLO or Surge in Settings.</p>
    <div class="coins" role="group" aria-label="Primary coin">
     <button data-coin="XBT" aria-pressed="true"><img src="/assets/products/logos/xbt.png?v={{ version }}" alt=""><strong>XBT</strong>Bitcoin Knots</button>
     <button data-coin="XBTC" aria-pressed="false"><img src="/assets/products/logos/xbtc.png?v={{ version }}" alt=""><strong>XBTC</strong>Bitcoin Knots Cash</button>
@@ -56,7 +56,11 @@
     <button data-coin="BC3" aria-pressed="false"><img src="/assets/products/logos/bc3.png?v={{ version }}" alt=""><strong>BC3</strong>BitcoinIII</button>
    </div>
    <div class="option">
-    <label><input id="surge" type="checkbox"><i></i>FalconLink Surge</label>
+    <label>Primary payout <select id="gatewayPlan">
+     <option value="tides">FalconLink TIDES</option>
+     <option value="solo">FalconLink SOLO</option>
+     <option value="surge">FalconLink Surge</option>
+    </select></label>
     <label><input id="merge" type="checkbox"><i></i>Merge mine ESF</label>
     <span id="hint">Optional · Use the same hashrate on two chains.</span>
    </div>
@@ -79,7 +83,7 @@
      </article>
     </div>
     <div class="route"><div><small>Outbound TCP · falconlink.codefalcon.dev</small><code id="ports">XBT :28915</code></div>
-     <a class="button" id="dashboard" href="https://pool.codefalcon.dev/?coin=xbt&amp;mode=falconlink#dashboard">Open XBT dashboard →</a>
+     <a class="button" id="dashboard" href="https://pool.codefalcon.dev/?coin=xbt&amp;mode=falconlink-tides#dashboard">Open XBT dashboard →</a>
     </div>
    </div>
   </section>
@@ -98,11 +102,12 @@
    <details><summary>How are rewards split?</summary>
     <p><strong>TIDES</strong> (default) shares 99% by accepted work. Each coin has its own rolling window of up to 8 × network difficulty. New work replaces older work; finding a block does not reset the window. Shares are not a balance.</p>
     <p><strong>Surge</strong> pays 45% to the finder, 20% and 12% to the top two other wallets by work, and 22% by work across the round. Ties split prizes. Unused prizes return to the shared portion. With no prior work the finder gets 99%. Each coin has its own FalconLink round, separate from Stratum. A confirmed FalconLink Surge block starts a new round.</p>
-    <p>Both plans have a 1% fee. Choose Settings → Primary payout. Surge uses a dedicated port with the same pool key. Merged ESF follows your primary mode. Rewards are calculated separately for each chain. DATUM uses TIDES.</p>
+    <p><strong>FalconLink SOLO</strong> pays the block finder directly: 99% of the block value, including transaction fees. No shared round or window. On XBT and XBTC, optional merged ESF uses its own SOLO payout address. Requires FalconLink-Gateway v0.19.0 or newer.</p>
+    <p>All three plans have a 1% fee. Choose Settings → Primary payout. Each plan uses a dedicated port with the same pool key. Merged ESF follows your primary mode. Rewards are calculated separately for each chain. DATUM uses TIDES.</p>
    </details>
    <details><summary>Can I use a DATUM gateway?</summary>
     <p>Yes, you can use your own DATUM gateway for XBT, but we recommend <a href="https://github.com/codefalcon-dev/falconlink-gateway">FalconLink-Gateway ↗</a>. It supports XBT, XBTC, ESF, FJAR and BC3 and is required for ESF merged mining.</p>
-    <p>Already using CONVOY DATUM Gateway? <a href="https://github.com/CONVOYMining/datum_gateway/releases/latest">Version v0.5.0beta or later ↗</a> is compatible with XBT. Connect to <code>falconlink.codefalcon.dev:28915</code> using the public key on the <a href="https://pool.codefalcon.dev/?coin=xbt&amp;mode=falconlink#dashboard">XBT dashboard →</a>. Both gateways share the XBT TIDES window.</p>
+    <p>Already using CONVOY DATUM Gateway? <a href="https://github.com/CONVOYMining/datum_gateway/releases/latest">Version v0.5.0beta or later ↗</a> is compatible with XBT. Connect to <code>falconlink.codefalcon.dev:28915</code> using the public key on the <a href="https://pool.codefalcon.dev/?coin=xbt&amp;mode=falconlink-tides#dashboard">XBT dashboard →</a>. Both gateways share the XBT TIDES window.</p>
    </details>
   </section>
  </div>
